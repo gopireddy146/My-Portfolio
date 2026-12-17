@@ -1,17 +1,425 @@
-# Gopi Reddy — portfolio
+# Gopi Reddy — Automation Test Engineer Portfolio
 
-Static site: open `index.html`. No build step.
+Personal portfolio of **Gopi Reddy**, automation test engineer (SDET).
+It shows my skills, experience, test-automation projects and framework design, and has a working contact form.
 
-## Put it online (GitHub Pages, free)
-1. On github.com, create a new **public** repository, e.g. `portfolio`.
-2. **Add file → Upload files**: drag in `index.html` and the `css`, `js` and `img` folders. Commit.
-3. **Settings → Pages**: Source = *Deploy from a branch*, Branch = `main`, folder `/ (root)`. Save.
-4. After a minute the site is at `https://<your-username>.github.io/portfolio/`.
+The site is also built as a **practice target for test automation**: every element has a stable `id` and `data-testid`, so you can point Selenium or Playwright at it and write real tests.
 
-## Turn on the contact form (one time)
-The form sends every message to gopireddy1426@gmail.com through FormSubmit (formsubmit.co), free, no sign-up.
-1. Open your live site and send yourself one test message.
-2. FormSubmit emails gopireddy1426@gmail.com an **Activate Form** link. Click it.
-3. From then on, every message arrives in Gmail with all the details in a table. Press **Reply** to answer the visitor.
+- **Live site:** https://gopireddy146.github.io/My-Portfolio/ (after GitHub Pages is turned on, see [Deploy](#deploy-to-github-pages))
+- **Email:** gopireddy1426@gmail.com
+- **GitHub:** https://github.com/gopireddy146
 
-Until the form is activated (and inside Claude, where pages cannot reach other sites), Send opens the visitor's email app instead.
+---
+
+## Contents
+
+1. [What's on the site](#whats-on-the-site)
+2. [Tech stack](#tech-stack)
+3. [Project structure](#project-structure)
+4. [Run it locally](#run-it-locally)
+5. [Deploy to GitHub Pages](#deploy-to-github-pages)
+6. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+7. [Form rules (validation)](#form-rules-validation)
+8. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+9. [Test scenarios to practise](#test-scenarios-to-practise)
+10. [Customising the content](#customising-the-content)
+11. [Accessibility and browser support](#accessibility-and-browser-support)
+12. [Author](#author)
+
+---
+
+## What's on the site
+
+| Section | What it shows |
+|---|---|
+| **Home** | My name, role (Automation test engineer · SDET), a short summary, core stack, photo, a CI pipeline and a terminal test run |
+| **About** | How I moved from manual testing to automation, testing types I cover, and my process from story to green build |
+| **Skills** | UI automation, languages, frameworks and patterns, API testing, CI/CD, reporting and process |
+| **Experience** | Timeline of roles and what I delivered in each |
+| **Projects** | Test suites I've built, with filters (All, Web UI, API, Mobile, CI/CD), a live count and a details pop-up for each project |
+| **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
+| **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
+| **Contact** | Contact details and a contact form that emails the message to me |
+
+Other features: sticky navigation that highlights the current section, mobile menu, back-to-top button, light and dark themes (follows the device setting).
+
+---
+
+## Tech stack
+
+- **HTML, CSS and plain JavaScript**: no framework, no build step, no npm packages
+- **Fonts:** Inter and Inter Tight from Google Fonts
+- **Contact form delivery:** [FormSubmit](https://formsubmit.co), a free form-to-email service (no account, no server code)
+- **Hosting:** GitHub Pages (free)
+
+---
+
+## Project structure
+
+```
+My-Portfolio/
+├── index.html            All page content and sections
+├── css/
+│   └── style.css         Styles, light/dark theme, responsive layout
+├── js/
+│   └── main.js           Menu, filters, dialog, tabs, copy buttons, contact form logic
+├── img/
+│   └── gopi-portrait.jpg Photo in the hero section
+└── README.md
+```
+
+---
+
+## Run it locally
+
+Option 1: open `index.html` in a browser.
+
+Option 2 (recommended, behaves like the live site): start a small local server in the project folder.
+
+```bash
+# Python 3
+python -m http.server 8000
+# then open http://localhost:8000
+```
+
+```bash
+# Node.js
+npx serve .
+```
+
+---
+
+## Deploy to GitHub Pages
+
+1. The repository must be **public** (GitHub Pages is free only for public repositories).
+2. On GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and folder `/ (root)`. Click **Save**.
+4. After a minute or two the site is live at **https://gopireddy146.github.io/My-Portfolio/**.
+5. Every new push to `main` updates the live site automatically.
+
+---
+
+## Contact form: how messages reach me
+
+When a visitor presses **Send message**:
+
+1. The form checks every field (see [Form rules](#form-rules-validation)).
+2. The message is sent to **FormSubmit**, which emails it to **gopireddy1426@gmail.com**.
+3. The email contains all the details in a table: name, subject, preferred reply, email or phone and best time to call, and the message.
+4. The email's **Reply-To** is the visitor's address, so pressing **Reply** in Gmail answers them directly.
+5. The visitor sees: *"Thanks, \<name\>! Your message has been sent to my inbox."* and the form clears.
+
+### One-time activation (required)
+
+FormSubmit needs the receiving address to be confirmed once:
+
+1. Open the live site and send yourself one test message.
+2. FormSubmit emails **gopireddy1426@gmail.com** an **Activate Form** link. Click it.
+3. From then on, every message is delivered to the inbox.
+
+### Fallback
+
+If the message cannot be sent (form not activated yet, no internet, or the page is opened somewhere that blocks other sites, such as inside Claude), **Send** opens the visitor's own email app with my address, a subject and their message filled in. The page also shows **Open email app** and **Copy message** buttons. It never claims the message was sent unless FormSubmit confirms it.
+
+### Change the receiving email
+
+The form sends to the address shown in the contact details. To change it, edit this line in `index.html`:
+
+```html
+<dd id="contact-email-text" data-testid="contact-email-text">gopireddy1426@gmail.com</dd>
+```
+
+Then repeat the one-time activation for the new address.
+
+---
+
+## Form rules (validation)
+
+**Send message stays visible but disabled until every required field is filled in correctly.** A hint under it says *"Fill in every field marked \* to enable Send message."* **Clear** empties the form and disables Send again.
+
+| Field | Rule |
+|---|---|
+| **Full name** \* | 2 to 60 characters |
+| **Subject** \* | Choose one: Job opportunity, Freelance project, Framework review, Something else |
+| **Preferred reply** \* | Email or Phone call. Each choice shows its own fields |
+| **Email** \* (reply by email) | Valid format like `name@company.com`, up to 100 characters |
+| **Country** \* (phone) | Searchable list: type a country name, code (IN) or dial code (91) |
+| **Mobile number** \* (phone) | Digits 0–9 only, length set by the country (below) |
+| **Preferred date** \* (phone) | Wheel picker; today up to 90 days ahead |
+| **Preferred time** \* (phone) | From and To, each as hour, minutes (5-minute steps) and AM/PM |
+| **Message** \* | Any text up to 500 characters; cannot be blank or only spaces |
+
+### Mobile number
+
+- Letters, spaces, `+`, `-`, `.` and other symbols are blocked as you type.
+- You cannot type more digits than the selected country allows (India: 10).
+- Pasting `+91 98765 43210` or `098765 43210` is cleaned to `9876543210`.
+- Changing the country trims the number to the new length.
+- For the countries below, a number starting with `0` shows *"Leave out the leading 0."*
+- The `maxlength`, `data-min-digits` and `data-max-digits` attributes update with the country, so tests can assert them.
+
+| Digits | Countries |
+|---|---|
+| 8 | Singapore, Qatar, Kuwait, Oman, Bahrain, Hong Kong |
+| 9 | Australia, UAE, Saudi Arabia, Sri Lanka, France, Spain, Netherlands, Ireland, South Africa, Kenya, Thailand, Vietnam |
+| 10 | India, United States, Canada (and every +1 country), United Kingdom, Pakistan, Bangladesh, Nepal, Japan, Mexico, Nigeria, Philippines, Russia, Kazakhstan, Türkiye, Egypt |
+| 11 | China, Brazil |
+| 9–10 | Italy, Malaysia, South Korea |
+| 10–11 | Germany |
+| 8–10 | New Zealand |
+| 9–12 | Indonesia |
+| 6–14 | Any other country, or no country chosen yet |
+
+### Preferred date (wheel picker)
+
+- Click the date field to open a **Day · Month · Year** wheel picker.
+- Pick by dragging a wheel with the mouse, scrolling, clicking a row, or the keyboard (↑ ↓, Page Up/Down, Home, End, Enter to select, Esc to close).
+- Only dates from **today to 90 days ahead** can be chosen. Other rows are faded (`aria-disabled="true"`); scrolling onto one springs back to the nearest allowed date.
+- **Select** is light grey until you hover it, then turns red.
+- The field shows `dd-mm-yyyy`; the hidden field `callDate` holds `yyyy-mm-dd`.
+
+### Preferred time
+
+- Times are in the visitor's own time zone (shown under the fields).
+- The end time must be at least **15 minutes** after the start.
+- If the date is today, the start must be later than now.
+- Options that can't work are greyed out: past times for today, end times too close to the start, and starts after 11:40 PM.
+
+---
+
+## Testing guide: locators and sample tests
+
+### Locator rules used on every element
+
+1. **Unique element:** `id` and `data-testid` are the same value, e.g. `contact-submit-btn`.
+2. **Repeated element:** shared `data-testid` plus a key, e.g. `data-testid="project-card"` with `data-project="bdd"`.
+3. **Naming pattern:** `section-name-type`, e.g. `contact-email-input`, `nav-projects-link`.
+   Types: `link, btn, input, select, textarea, radio, error, card, title, text, list, tab, panel, dialog, status`.
+4. **Form fields:** `id` + `name` + a label + `aria-describedby` pointing at the field's `…-error` element.
+5. **State is readable:** `aria-expanded`, `aria-pressed`, `aria-selected`, `aria-invalid`, `aria-disabled`, `data-state`, `disabled`, `hidden`.
+6. **CSS classes are for styling only.** Never use them as locators.
+
+Locator priority I follow: **id → data-testid → name → short CSS → XPath (last resort)**.
+
+### Key locators
+
+| Element | id / data-testid | Notes |
+|---|---|---|
+| Mobile menu button | `nav-menu-toggle-btn` | `aria-expanded` true/false |
+| Nav link (Projects) | `nav-projects-link` | `aria-current="location"` on the visible section |
+| Project filter (API) | `projects-filter-api-btn` | `aria-pressed` |
+| Project card (any) | `project-card` | `data-project`, `data-category` |
+| Project count | `projects-count-text` | e.g. "Showing 5 of 5 projects" |
+| Project details button | `project-<key>-details-btn` | opens `project-dialog` |
+| Code sample tab | `snippet-java-tab`, `snippet-playwright-tab` | `aria-selected` |
+| Full name | `contact-name-input` | error: `contact-name-error` |
+| Subject | `contact-subject-select` | values: `job`, `freelance`, `framework`, `other` |
+| Reply by email / phone | `contact-reply-email-radio`, `contact-reply-phone-radio` | |
+| Email | `contact-email-input` | inside `contact-email-panel` |
+| Country button | `contact-country-btn` | `data-value` = ISO code |
+| Country search | `contact-country-search-input` | |
+| Country option | `contact-country-option` | `data-code="IN"`, `data-dial="+91"` |
+| Dial code | `contact-dial-code-text` | e.g. `+91` |
+| Mobile number | `contact-phone-input` | `maxlength`, `data-max-digits` |
+| Date field | `contact-call-date-btn` | `data-value` = `yyyy-mm-dd` |
+| Date wheels | `contact-date-day-wheel`, `contact-date-month-wheel`, `contact-date-year-wheel` | |
+| Date wheel row | `contact-date-day-option` (month, year alike) | `data-value`, `aria-selected`, `aria-disabled` |
+| Date Select button | `contact-date-select-btn` | |
+| Chosen date (hidden) | `contact-call-date-input` | `name="callDate"` |
+| From / To time | `contact-time-from-hour-select`, `…-minute-select`, `…-period-select` (and `to`) | |
+| Message | `contact-message-textarea` | counter: `contact-message-count-text` |
+| Send button | `contact-submit-btn` | `disabled` until valid; `data-state` enabled/disabled/sending |
+| Send hint | `contact-submit-hint` | hidden when Send is enabled |
+| Clear button | `contact-reset-btn` | |
+| Form status | `contact-status` | `data-state`: `sending`, `success` (sent), `handoff` (email app), `error` |
+| Open email app | `contact-email-app-link` | shown on handoff |
+| Copy message | `contact-copy-message-btn` | shown on handoff |
+
+### Sample test: Selenium (Java, TestNG style page object)
+
+```java
+public class ContactPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    public ContactPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public ContactPage fillBasics(String name, String topic, String text) {
+        driver.findElement(By.id("contact-name-input")).sendKeys(name);
+        new Select(driver.findElement(By.id("contact-subject-select"))).selectByVisibleText(topic);
+        driver.findElement(By.id("contact-message-textarea")).sendKeys(text);
+        return this;
+    }
+
+    public ContactPage replyByPhone(String search, String isoCode, String mobile) {
+        driver.findElement(By.id("contact-reply-phone-radio")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("contact-country-btn"))).click();
+        driver.findElement(By.id("contact-country-search-input")).sendKeys(search);
+        By option = By.cssSelector("[data-testid='contact-country-option'][data-code='" + isoCode + "']");
+        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
+        driver.findElement(By.id("contact-phone-input")).sendKeys(mobile);
+        return this;
+    }
+
+    public ContactPage callOn(LocalDate date) {
+        driver.findElement(By.id("contact-call-date-btn")).click();
+        pick("year", date.getYear());
+        pick("month", date.getMonthValue());
+        pick("day", date.getDayOfMonth());
+        driver.findElement(By.id("contact-date-select-btn")).click();
+        return this;
+    }
+
+    private void pick(String wheel, int value) {
+        By row = By.cssSelector("[data-testid='contact-date-" + wheel + "-option'][data-value='" + value + "']");
+        wait.until(ExpectedConditions.elementToBeClickable(row)).click();
+        wait.until(ExpectedConditions.attributeToBe(row, "aria-selected", "true"));
+    }
+
+    public ContactPage between(String fromH, String fromM, String fromP, String toH, String toM, String toP) {
+        select("from", fromH, fromM, fromP);
+        select("to", toH, toM, toP);
+        return this;
+    }
+
+    private void select(String part, String h, String m, String p) {
+        new Select(driver.findElement(By.id("contact-time-" + part + "-hour-select"))).selectByValue(h);
+        new Select(driver.findElement(By.id("contact-time-" + part + "-minute-select"))).selectByValue(m);
+        new Select(driver.findElement(By.id("contact-time-" + part + "-period-select"))).selectByValue(p);
+    }
+
+    public String submit() {
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("contact-submit-btn"))).click();
+        By status = By.id("contact-status");
+        wait.until(d -> !d.findElement(status).getAttribute("data-state").matches("idle|sending"));
+        return driver.findElement(status).getText();
+    }
+}
+
+// new ContactPage(driver)
+//     .fillBasics("Test User", "Job opportunity", "Hello, I would like to talk about a QA role.")
+//     .replyByPhone("ind", "IN", "9876543210")
+//     .callOn(LocalDate.now().plusDays(1))
+//     .between("10", "00", "AM", "11", "30", "AM")
+//     .submit();
+```
+
+### Sample test: Playwright (TypeScript)
+
+```ts
+import { test, expect } from '@playwright/test';
+
+test('Send stays disabled until the form is complete', async ({ page }) => {
+  await page.goto('/#contact');
+  const send = page.getByTestId('contact-submit-btn');
+  await expect(send).toBeDisabled();
+
+  await page.getByTestId('contact-name-input').fill('Test User');
+  await page.getByTestId('contact-subject-select').selectOption('job');
+  await page.getByTestId('contact-reply-email-radio').check();
+  await page.getByTestId('contact-email-input').fill('test.user@example.com');
+  await page.getByTestId('contact-message-textarea').fill('Hello!');
+  await expect(send).toBeEnabled();
+});
+
+test('mobile number follows the country length', async ({ page }) => {
+  await page.goto('/#contact');
+  await page.getByTestId('contact-reply-phone-radio').check();
+  await page.getByTestId('contact-country-btn').click();
+  await page.getByTestId('contact-country-search-input').fill('ind');
+  await page.locator('[data-testid="contact-country-option"][data-code="IN"]').click();
+
+  const phone = page.getByTestId('contact-phone-input');
+  await expect(phone).toHaveAttribute('maxlength', '10');
+  await phone.pressSequentially('98a7.6-5 43210999');
+  await expect(phone).toHaveValue('9876543210');
+});
+
+test('pick tomorrow in the date wheel', async ({ page }) => {
+  const day = new Date();
+  day.setDate(day.getDate() + 1);
+  const iso = day.toLocaleDateString('en-CA');                 // yyyy-mm-dd
+
+  await page.goto('/#contact');
+  await page.getByTestId('contact-reply-phone-radio').check();
+  await page.getByTestId('contact-call-date-btn').click();
+  await page.locator(`[data-testid="contact-date-year-option"][data-value="${day.getFullYear()}"]`).click();
+  await page.locator(`[data-testid="contact-date-month-option"][data-value="${day.getMonth() + 1}"]`).click();
+  await page.locator(`[data-testid="contact-date-day-option"][data-value="${day.getDate()}"]`).click();
+  await page.getByTestId('contact-date-select-btn').click();
+  await expect(page.getByTestId('contact-call-date-input')).toHaveValue(iso);
+});
+```
+
+> Tip: in tests, stop real emails being sent by intercepting FormSubmit, e.g. in Playwright
+> `await page.route('**/formsubmit.co/**', r => r.fulfill({ json: { success: 'true' }, headers: { 'Access-Control-Allow-Origin': '*' } }));`
+
+---
+
+## Test scenarios to practise
+
+**Contact form**
+- Send is disabled on load and enabled only when every visible required field is valid
+- Name with 1 character, 2 characters, 60 characters
+- Invalid emails: `abc`, `abc@`, `abc@mail`, `@mail.com`
+- Message of only spaces is rejected; leading spaces are removed
+- Message counter updates and stops at 500
+- Switching Email ↔ Phone call shows the right fields and re-checks Send
+- Clear empties every field and disables Send
+
+**Mobile number**
+- Letters, `.`, `-`, `+` and spaces are blocked
+- India allows exactly 10 digits; Singapore 8; Indonesia 9 to 12
+- Paste `+91 98765 43210` → `9876543210`
+- Change country from India to Singapore → number trimmed to 8 digits
+- Leading `0` shows the "Leave out the leading 0" message
+
+**Date and time**
+- Past dates and dates more than 90 days ahead are faded and cannot be chosen
+- Drag, scroll, click and keyboard all change the selected row
+- Esc closes the picker without changing the date
+- For today, past start times are greyed out
+- End time less than 15 minutes after start is not allowed
+
+**Other sections**
+- Project filters show the right cards and count
+- Project dialog opens, shows the right project, closes with ✕, Esc and backdrop click
+- Code tabs switch with click and arrow keys; Copy buttons copy the code
+- Mobile menu opens/closes and highlights the current section
+
+---
+
+## Customising the content
+
+These parts are **sample content** and should be replaced with real details in `index.html`:
+
+- **Experience** timeline (roles, companies, dates, bullet points)
+- **Projects** cards and their details (the `<template id="details-…">` blocks)
+- **LinkedIn** and **GitHub** links in the Contact section and footer (currently placeholders `linkedin.com/in/your-profile` and `github.com/your-username`)
+- The note *"Sample content: the experience and project details are placeholders…"* under the hero (delete it once real details are in)
+- Photo: replace `img/gopi-portrait.jpg` (keep the same name, or update the `src` in the hero)
+
+Colours, fonts and spacing are set at the top of `css/style.css` (`:root` variables).
+
+---
+
+## Accessibility and browser support
+
+- Every field has a label and an error message linked with `aria-describedby`
+- Full keyboard support, including the country list and the date wheels
+- Visible focus outlines; animations are turned off for people who prefer reduced motion
+- Light and dark themes follow the device setting
+- Works in current Chrome, Edge, Firefox and Safari, on desktop and mobile
+
+---
+
+## Author
+
+**Gopi Reddy**, Automation Test Engineer · SDET
+Email: gopireddy1426@gmail.com
+GitHub: https://github.com/gopireddy146
+
+© 2026 Gopi Reddy
