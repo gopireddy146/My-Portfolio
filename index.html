@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!--
+  Automation-ready portfolio
+  ===========================
+  Locator rules used on every element (see LOCATORS.md):
+    1. Unique element   -> id and data-testid are the same value.
+    2. Repeated element -> data-testid is shared (e.g. "project-card"),
+                           id is unique, and a data-* key identifies it (data-project, data-skill ...).
+    3. Naming pattern   -> section-name-type   e.g. contact-email-input, nav-projects-link
+       Types: link, btn, input, select, textarea, checkbox, radio, error, card, title, text, list, tab, panel, dialog, status
+    4. Form fields      -> id + name + <label for> + aria-describedby (points at the field's error element)
+    5. State is exposed -> aria-expanded, aria-pressed, aria-selected, aria-current, aria-invalid, data-state, hidden
+    6. CSS classes are for styling only: never use them as test locators.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automation tester portfolio</title>
+  <meta name="claude:search" content="A personal portfolio website for an automation test engineer, covering skills, experience, test automation projects, framework design and a contact form. Every element carries stable ids and data-testid attributes so the site itself can be automated with Selenium or Playwright, and a locator guide lists them. Clean steel-grey and white layout with black bands and red accents; a portrait photo in the hero beside a terminal test run.">
+  <meta name="description" content="Automation test engineer portfolio: Selenium, Playwright, Java, TestNG, REST Assured, Jenkins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="page-body" data-testid="page-body">
+
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+
+  <!-- ========================= HEADER / NAVIGATION ========================= -->
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="#home" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, back to top">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger"
+              aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed">
+        <li><a href="#about"      id="nav-about-link"      data-testid="nav-about-link"      data-section="about">About</a></li>
+        <li><a href="#skills"     id="nav-skills-link"     data-testid="nav-skills-link"     data-section="skills">Skills</a></li>
+        <li><a href="#experience" id="nav-experience-link" data-testid="nav-experience-link" data-section="experience">Experience</a></li>
+        <li><a href="#projects"   id="nav-projects-link"   data-testid="nav-projects-link"   data-section="projects">Projects</a></li>
+        <li><a href="#framework"  id="nav-framework-link"  data-testid="nav-framework-link"  data-section="framework">Framework</a></li>
+        <li><a href="#locators"   id="nav-locators-link"   data-testid="nav-locators-link"   data-section="locators">Locators</a></li>
+        <li><a href="#contact"    id="nav-contact-link"    data-testid="nav-contact-link"    data-section="contact" class="cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" data-testid="main-content">
+
+    <!-- ========================= HERO ========================= -->
+    <section id="home" data-testid="hero-section" class="band hero" aria-labelledby="hero-name-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-name-title" data-testid="hero-name-title">Gopi Reddy</h1>
+          <p id="hero-role-text" data-testid="hero-role-text" class="role"><span class="pulse" aria-hidden="true"></span>Automation test engineer <span class="sep">·</span> <span class="acc">SDET</span></p>
+          <p id="hero-summary-text" data-testid="hero-summary-text" class="lead">
+            I design test automation frameworks for web and API applications with Selenium, Java, TestNG and REST Assured,
+            run them in Jenkins on every build, and report defects the team can act on the same day.
+          </p>
+          <div class="actions">
+            <a href="#projects" id="hero-projects-link" data-testid="hero-projects-link" class="btn solid">View my projects</a>
+            <a href="#contact"  id="hero-contact-link"  data-testid="hero-contact-link"  class="btn line">Contact me</a>
+          </div>
+          <ul id="hero-stack-list" data-testid="hero-stack-list" class="stackline" aria-label="Core stack">
+            <li data-testid="hero-stack-item" data-skill="selenium">Selenium</li>
+            <li data-testid="hero-stack-item" data-skill="java">Java</li>
+            <li data-testid="hero-stack-item" data-skill="testng">TestNG</li>
+            <li data-testid="hero-stack-item" data-skill="playwright">Playwright</li>
+            <li data-testid="hero-stack-item" data-skill="rest-assured">REST Assured</li>
+            <li data-testid="hero-stack-item" data-skill="jenkins">Jenkins</li>
+          </ul>
+          <p id="hero-sample-note" data-testid="hero-sample-note" class="note">Sample content: the experience and project details are placeholders to replace with your own.</p>
+        </div>
+
+        <!-- Hero picture: a portrait photo, the CI pipeline and the test run in a terminal -->
+        <figure id="hero-visual" data-testid="hero-visual" class="rig" aria-label="Photo of Gopi Reddy, a CI pipeline and test results in a terminal">
+          <div class="pipe" aria-hidden="true">
+            <span class="ok">Checkout</span><i></i><span class="ok">Build</span><i></i><span class="bad">Test · 1 failed</span><i></i><span class="ok">Report</span>
+          </div>
+          <div id="hero-portrait" data-testid="hero-portrait" class="portrait hl">
+            <span id="hero-portrait-tag" data-testid="hero-portrait-tag" class="tag" aria-hidden="true">#hero-portrait-img</span>
+            <div class="shot">
+              <img id="hero-portrait-img" data-testid="hero-portrait-img" src="img/gopi-portrait.jpg" width="698" height="554" alt="Gopi Reddy smiling in warm evening light" decoding="async">
+            </div>
+          </div>
+          <div class="term" aria-hidden="true">
+            <div class="t-bar">Terminal — mvn test -Dsuite=regression</div>
+<pre>  <span class="t-ok">✔</span> LoginTest.validUserLandsOnDashboard      1.8s
+  <span class="t-ok">✔</span> LoginTest.lockedUserSeesError            1.1s
+  <span class="t-ok">✔</span> CartTest.addItemUpdatesBadge             2.3s
+  <span class="t-ok">✔</span> OrdersApiTest.postOrderReturns201        0.4s
+  <span class="t-bad">✘ SearchTest.filterByPriceRange           3.0s</span>
+  <span class="t-dim">Tests run: 25, Failures: 1, Skipped: 0</span><span class="caret"></span></pre>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========================= ABOUT ========================= -->
+    <section id="about" data-testid="about-section" class="band" aria-labelledby="about-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="about-title" data-testid="about-title">I turn manual regression packs into stable automated suites</h2>
+          <p id="about-summary-text" data-testid="about-summary-text" class="lead">
+            I started in manual testing, writing test cases and logging defects, and moved into automation once I saw how much
+            time the team lost to repeated regression runs. Today I build frameworks that are easy to read, easy to extend,
+            and quick to tell you exactly what broke and where.
+          </p>
+          <h3 class="sub">Testing I cover</h3>
+          <ul id="about-testing-types-list" data-testid="about-testing-types-list" class="chips">
+            <li data-testid="testing-type-item" data-type="functional">Functional</li>
+            <li data-testid="testing-type-item" data-type="regression">Regression</li>
+            <li data-testid="testing-type-item" data-type="smoke-sanity">Smoke &amp; sanity</li>
+            <li data-testid="testing-type-item" data-type="api">API</li>
+            <li data-testid="testing-type-item" data-type="cross-browser">Cross-browser</li>
+            <li data-testid="testing-type-item" data-type="data-driven">Data-driven</li>
+            <li data-testid="testing-type-item" data-type="end-to-end">End-to-end</li>
+            <li data-testid="testing-type-item" data-type="database">Database (SQL)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="sub">How I take a feature from story to green build</h3>
+          <ol id="about-process-list" data-testid="about-process-list" class="flow">
+            <li id="process-analyse-item"  data-testid="process-step" data-step="analyse"><b>Analyse</b><span>Read the story and acceptance criteria, ask about edge cases, agree what “done” means.</span></li>
+            <li id="process-design-item"   data-testid="process-step" data-step="design"><b>Design tests</b><span>Write scenarios and test data: positive, negative and boundary cases.</span></li>
+            <li id="process-automate-item" data-testid="process-step" data-step="automate"><b>Automate</b><span>Add page objects and tests to the framework with stable locators and explicit waits.</span></li>
+            <li id="process-run-item"      data-testid="process-step" data-step="run"><b>Run in CI</b><span>Trigger on every pull request and nightly across browsers.</span></li>
+            <li id="process-report-item"   data-testid="process-step" data-step="report"><b>Report</b><span>Share reports with screenshots and logs; raise defects in JIRA with clear steps.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= SKILLS ========================= -->
+    <section id="skills" data-testid="skills-section" class="band panel" aria-labelledby="skills-title">
+      <div class="wrap">
+        <h2 id="skills-title" data-testid="skills-title">Tools I use every day</h2>
+        <div id="skills-grid" data-testid="skills-grid" class="grid3">
+
+          <article id="skills-ui-card" data-testid="skill-group-card" data-group="ui" class="card">
+            <h3 id="skills-ui-title">UI automation</h3>
+            <ul class="chips">
+              <li id="skill-selenium-chip"   data-testid="skill-chip" data-skill="selenium">Selenium WebDriver</li>
+              <li id="skill-playwright-chip" data-testid="skill-chip" data-skill="playwright">Playwright</li>
+              <li id="skill-cypress-chip"    data-testid="skill-chip" data-skill="cypress">Cypress</li>
+              <li id="skill-appium-chip"     data-testid="skill-chip" data-skill="appium">Appium</li>
+              <li id="skill-grid-chip"       data-testid="skill-chip" data-skill="selenium-grid">Selenium Grid</li>
+            </ul>
+          </article>
+
+          <article id="skills-languages-card" data-testid="skill-group-card" data-group="languages" class="card">
+            <h3 id="skills-languages-title">Languages</h3>
+            <ul class="chips">
+              <li id="skill-java-chip"       data-testid="skill-chip" data-skill="java">Java</li>
+              <li id="skill-javascript-chip" data-testid="skill-chip" data-skill="javascript">JavaScript</li>
+              <li id="skill-python-chip"     data-testid="skill-chip" data-skill="python">Python</li>
+              <li id="skill-sql-chip"        data-testid="skill-chip" data-skill="sql">SQL</li>
+              <li id="skill-gherkin-chip"    data-testid="skill-chip" data-skill="gherkin">Gherkin</li>
+            </ul>
+          </article>
+
+          <article id="skills-frameworks-card" data-testid="skill-group-card" data-group="frameworks" class="card">
+            <h3 id="skills-frameworks-title">Frameworks &amp; patterns</h3>
+            <ul class="chips">
+              <li id="skill-testng-chip"   data-testid="skill-chip" data-skill="testng">TestNG</li>
+              <li id="skill-junit-chip"    data-testid="skill-chip" data-skill="junit">JUnit</li>
+              <li id="skill-cucumber-chip" data-testid="skill-chip" data-skill="cucumber">Cucumber BDD</li>
+              <li id="skill-pom-chip"      data-testid="skill-chip" data-skill="pom">Page Object Model</li>
+              <li id="skill-ddt-chip"      data-testid="skill-chip" data-skill="data-driven">Data-driven</li>
+              <li id="skill-hybrid-chip"   data-testid="skill-chip" data-skill="hybrid">Hybrid framework</li>
+            </ul>
+          </article>
+
+          <article id="skills-api-card" data-testid="skill-group-card" data-group="api" class="card">
+            <h3 id="skills-api-title">API testing</h3>
+            <ul class="chips">
+              <li id="skill-postman-chip"      data-testid="skill-chip" data-skill="postman">Postman</li>
+              <li id="skill-restassured-chip"  data-testid="skill-chip" data-skill="rest-assured">REST Assured</li>
+              <li id="skill-jsonschema-chip"   data-testid="skill-chip" data-skill="json-schema">JSON schema validation</li>
+              <li id="skill-swagger-chip"      data-testid="skill-chip" data-skill="swagger">Swagger / OpenAPI</li>
+            </ul>
+          </article>
+
+          <article id="skills-cicd-card" data-testid="skill-group-card" data-group="cicd" class="card">
+            <h3 id="skills-cicd-title">CI/CD &amp; build</h3>
+            <ul class="chips">
+              <li id="skill-jenkins-chip"  data-testid="skill-chip" data-skill="jenkins">Jenkins</li>
+              <li id="skill-actions-chip"  data-testid="skill-chip" data-skill="github-actions">GitHub Actions</li>
+              <li id="skill-git-chip"      data-testid="skill-chip" data-skill="git">Git</li>
+              <li id="skill-maven-chip"    data-testid="skill-chip" data-skill="maven">Maven</li>
+              <li id="skill-docker-chip"   data-testid="skill-chip" data-skill="docker">Docker</li>
+            </ul>
+          </article>
+
+          <article id="skills-process-card" data-testid="skill-group-card" data-group="process" class="card">
+            <h3 id="skills-process-title">Reporting &amp; process</h3>
+            <ul class="chips">
+              <li id="skill-extent-chip"   data-testid="skill-chip" data-skill="extent-reports">Extent Reports</li>
+              <li id="skill-allure-chip"   data-testid="skill-chip" data-skill="allure">Allure</li>
+              <li id="skill-jira-chip"     data-testid="skill-chip" data-skill="jira">JIRA</li>
+              <li id="skill-testrail-chip" data-testid="skill-chip" data-skill="testrail">TestRail</li>
+              <li id="skill-agile-chip"    data-testid="skill-chip" data-skill="agile">Agile / Scrum</li>
+              <li id="skill-stlc-chip"     data-testid="skill-chip" data-skill="stlc">STLC &amp; defect life cycle</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= EXPERIENCE ========================= -->
+    <section id="experience" data-testid="experience-section" class="band" aria-labelledby="experience-title">
+      <div class="wrap">
+        <h2 id="experience-title" data-testid="experience-title">From manual testing to framework design</h2>
+        <ol id="experience-list" data-testid="experience-list" class="timeline">
+
+          <li id="exp-senior-item" data-testid="experience-item" data-role="senior-automation" data-current="true">
+            <p class="when">2023 – present</p>
+            <div>
+              <h3 data-testid="experience-role-title">Senior QA automation engineer</h3>
+              <p class="org" data-testid="experience-org-text">Product company · E-commerce platform</p>
+              <ul>
+                <li>Designed a hybrid framework with Selenium WebDriver, Java, TestNG and the Page Object Model.</li>
+                <li>Added REST Assured API tests that run before the UI suite so broken endpoints fail fast.</li>
+                <li>Set up nightly Jenkins runs on Selenium Grid with Extent reports sent to the team channel.</li>
+                <li>Review automation pull requests and coach manual testers on writing their first scripts.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li id="exp-automation-item" data-testid="experience-item" data-role="automation" data-current="false">
+            <p class="when">2021 – 2023</p>
+            <div>
+              <h3 data-testid="experience-role-title">QA automation engineer</h3>
+              <p class="org" data-testid="experience-org-text">IT services · Banking client</p>
+              <ul>
+                <li>Automated customer onboarding and fund-transfer journeys with Cucumber BDD and Selenium.</li>
+                <li>Built data-driven tests reading Excel and JSON test data with Apache POI and Jackson.</li>
+                <li>Validated transactions in the database with SQL queries after each UI step.</li>
+              </ul>
+            </div>
+          </li>
+
+          <li id="exp-qa-item" data-testid="experience-item" data-role="qa" data-current="false">
+            <p class="when">2019 – 2021</p>
+            <div>
+              <h3 data-testid="experience-role-title">QA engineer</h3>
+              <p class="org" data-testid="experience-org-text">Software startup · SaaS product</p>
+              <ul>
+                <li>Wrote and executed functional, regression and smoke test cases for each sprint.</li>
+                <li>Logged and tracked defects in JIRA through the full defect life cycle.</li>
+                <li>Automated the first smoke suite, which became the base of the team's regression pack.</li>
+              </ul>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========================= PROJECTS ========================= -->
+    <section id="projects" data-testid="projects-section" class="band panel" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="headrow">
+          <h2 id="projects-title" data-testid="projects-title">Test suites I've built</h2>
+          <div id="projects-filter-group" data-testid="projects-filter-group" class="filters" role="group" aria-label="Filter projects by type">
+            <button type="button" id="projects-filter-all-btn"    data-testid="projects-filter-btn" data-filter="all"    aria-pressed="true">All</button>
+            <button type="button" id="projects-filter-web-btn"    data-testid="projects-filter-btn" data-filter="web"    aria-pressed="false">Web UI</button>
+            <button type="button" id="projects-filter-api-btn"    data-testid="projects-filter-btn" data-filter="api"    aria-pressed="false">API</button>
+            <button type="button" id="projects-filter-mobile-btn" data-testid="projects-filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button type="button" id="projects-filter-cicd-btn"   data-testid="projects-filter-btn" data-filter="cicd"   aria-pressed="false">CI/CD</button>
+          </div>
+        </div>
+        <p id="projects-count-text" data-testid="projects-count-text" class="count" aria-live="polite">Showing 5 of 5 projects</p>
+
+        <div id="projects-grid" data-testid="projects-grid" class="grid3">
+
+          <article id="project-ecommerce-card" data-testid="project-card" data-project="ecommerce" data-category="web" class="card proj wide">
+            <p class="kind">Web UI</p>
+            <h3 id="project-ecommerce-title" data-testid="project-title">E-commerce regression suite</h3>
+            <p>Search, cart, checkout and account flows automated end to end and run in parallel across Chrome, Firefox and Edge.</p>
+            <ul class="tags"><li>Selenium</li><li>Java</li><li>TestNG</li><li>POM</li></ul>
+            <button type="button" id="project-ecommerce-details-btn" data-testid="project-details-btn" data-project="ecommerce" aria-haspopup="dialog" class="btn small">View details</button>
+          </article>
+
+          <article id="project-banking-api-card" data-testid="project-card" data-project="banking-api" data-category="api" class="card proj">
+            <p class="kind">API</p>
+            <h3 id="project-banking-api-title" data-testid="project-title">Banking REST API suite</h3>
+            <p>Account, payee and transfer endpoints covered with positive, negative and authorisation checks plus schema validation.</p>
+            <ul class="tags"><li>REST Assured</li><li>TestNG</li><li>JSON schema</li></ul>
+            <button type="button" id="project-banking-api-details-btn" data-testid="project-details-btn" data-project="banking-api" aria-haspopup="dialog" class="btn small">View details</button>
+          </article>
+
+          <article id="project-bdd-card" data-testid="project-card" data-project="bdd" data-category="web" class="card proj">
+            <p class="kind">Web UI</p>
+            <h3 id="project-bdd-title" data-testid="project-title">BDD acceptance tests</h3>
+            <p>Business-readable Gherkin features that product owners review, backed by step definitions on Selenium.</p>
+            <ul class="tags"><li>Cucumber</li><li>Gherkin</li><li>Selenium</li></ul>
+            <button type="button" id="project-bdd-details-btn" data-testid="project-details-btn" data-project="bdd" aria-haspopup="dialog" class="btn small">View details</button>
+          </article>
+
+          <article id="project-mobile-card" data-testid="project-card" data-project="mobile" data-category="mobile" class="card proj">
+            <p class="kind">Mobile</p>
+            <h3 id="project-mobile-title" data-testid="project-title">Android app smoke pack</h3>
+            <p>Login, home feed and profile checks on Android emulators, run before every release build is shared.</p>
+            <ul class="tags"><li>Appium</li><li>Java</li><li>TestNG</li></ul>
+            <button type="button" id="project-mobile-details-btn" data-testid="project-details-btn" data-project="mobile" aria-haspopup="dialog" class="btn small">View details</button>
+          </article>
+
+          <article id="project-pipeline-card" data-testid="project-card" data-project="pipeline" data-category="cicd" class="card proj">
+            <p class="kind">CI/CD</p>
+            <h3 id="project-pipeline-title" data-testid="project-title">Nightly test pipeline</h3>
+            <p>Jenkins and GitHub Actions jobs that spin up Selenium Grid in Docker, run the suites and publish reports.</p>
+            <ul class="tags"><li>Jenkins</li><li>GitHub Actions</li><li>Docker</li></ul>
+            <button type="button" id="project-pipeline-details-btn" data-testid="project-details-btn" data-project="pipeline" aria-haspopup="dialog" class="btn small">View details</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Project details (inert templates: copied into the dialog when a "View details" button is clicked) -->
+    <template id="details-ecommerce">
+      <p>Goal: replace a two-day manual regression with an overnight automated run.</p>
+      <h4>What I automated</h4>
+      <ul><li>Product search with filters and sorting</li><li>Add to cart, update quantity, remove item</li><li>Guest and logged-in checkout with test cards</li><li>Account sign-up, login and password reset</li></ul>
+      <h4>How</h4>
+      <ul><li>Page Object Model with a BasePage holding explicit-wait helpers</li><li>ThreadLocal WebDriver for parallel runs from testng.xml</li><li>Screenshots on failure attached to Extent reports</li></ul>
+    </template>
+    <template id="details-banking-api">
+      <p>Goal: catch API breakages before the UI suite even starts.</p>
+      <h4>What I automated</h4>
+      <ul><li>OAuth token generation and reuse across requests</li><li>CRUD on accounts and payees, chained requests for transfers</li><li>Status codes, headers, response time and JSON schema checks</li><li>Negative tests: missing fields, wrong types, expired tokens</li></ul>
+      <h4>How</h4>
+      <ul><li>RequestSpecification builders per environment</li><li>POJO serialisation with Jackson</li><li>TestNG data providers for boundary values</li></ul>
+    </template>
+    <template id="details-bdd">
+      <p>Goal: let product owners read and review acceptance tests in plain language.</p>
+      <h4>What I automated</h4>
+      <ul><li>Feature files for onboarding, login and transfers</li><li>Scenario outlines with example tables</li><li>Tags for smoke, regression and work in progress</li></ul>
+      <h4>How</h4>
+      <ul><li>Step definitions calling page objects, no logic in steps</li><li>Hooks for driver setup, teardown and screenshots</li><li>Cucumber HTML reports published in CI</li></ul>
+    </template>
+    <template id="details-mobile">
+      <p>Goal: a fast go/no-go check before each Android build is shared with testers.</p>
+      <h4>What I automated</h4>
+      <ul><li>Login and logout</li><li>Home feed loading and pull to refresh</li><li>Profile edit and save</li></ul>
+      <h4>How</h4>
+      <ul><li>Appium UiAutomator2 driver on Android emulators</li><li>Accessibility ids agreed with developers as locators</li><li>Shared page-object structure with the web suite</li></ul>
+    </template>
+    <template id="details-pipeline">
+      <p>Goal: every build tested automatically, with results where the team already looks.</p>
+      <h4>What I set up</h4>
+      <ul><li>Pull request job running smoke tests</li><li>Nightly job running full regression across browsers</li><li>Selenium Grid in Docker Compose</li></ul>
+      <h4>How</h4>
+      <ul><li>Jenkinsfile and GitHub Actions workflow with Maven profiles</li><li>Parameterised browser and environment</li><li>Reports archived as build artifacts</li></ul>
+    </template>
+
+    <!-- ========================= FRAMEWORK ========================= -->
+    <section id="framework" data-testid="framework-section" class="band dark" aria-labelledby="framework-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="framework-title" data-testid="framework-title">How my automation framework is layered</h2>
+          <p class="lead">Each layer only talks to the one below it, so a locator change touches one page object and nothing else.</p>
+          <ol id="framework-layer-list" data-testid="framework-layer-list" class="layers">
+            <li id="layer-tests-item"   data-testid="framework-layer" data-layer="tests"><b>Tests</b><span>TestNG classes or Cucumber features: what to check, never how</span></li>
+            <li id="layer-pages-item"   data-testid="framework-layer" data-layer="pages"><b>Page objects</b><span>Locators and actions for each screen</span></li>
+            <li id="layer-base-item"    data-testid="framework-layer" data-layer="base"><b>Base &amp; driver</b><span>DriverFactory, ThreadLocal driver, explicit waits</span></li>
+            <li id="layer-utils-item"   data-testid="framework-layer" data-layer="utils"><b>Utilities</b><span>Config reader, Excel and JSON test data, API clients</span></li>
+            <li id="layer-reports-item" data-testid="framework-layer" data-layer="reports"><b>Reports</b><span>Extent or Allure, screenshots and logs on failure</span></li>
+            <li id="layer-ci-item"      data-testid="framework-layer" data-layer="ci"><b>CI</b><span>Jenkins or GitHub Actions on Selenium Grid</span></li>
+          </ol>
+        </div>
+        <div class="codebox">
+          <div class="codehead">
+            <span>Project structure</span>
+            <button type="button" id="framework-copy-btn" data-testid="framework-copy-btn" class="copy" data-copy="framework-structure-code" data-state="idle">Copy</button>
+          </div>
+<pre id="framework-structure-code" data-testid="framework-structure-code"><code>automation-framework/
+├── pom.xml
+├── testng.xml
+└── src/
+    ├── main/java/com/qa/
+    │   ├── base/        BasePage.java, DriverFactory.java
+    │   ├── pages/       LoginPage.java, CartPage.java
+    │   ├── utils/       ConfigReader, ExcelUtil, WaitUtil
+    │   └── api/         ApiClient.java, specs/
+    └── test/
+        ├── java/com/qa/tests/   LoginTest.java, CartTest.java
+        └── resources/
+            ├── config.properties
+            ├── testdata/        users.json, products.xlsx
+            └── features/        login.feature</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= LOCATORS ========================= -->
+    <section id="locators" data-testid="locators-section" class="band" aria-labelledby="locators-title">
+      <div class="wrap">
+        <h2 id="locators-title" data-testid="locators-title">Every element on this page has a stable locator</h2>
+        <p class="lead narrow">This site is built the way I ask developers to build theirs: unique ids, <code>data-testid</code> hooks, labelled form fields and visible state. Use it as a practice target for Selenium or Playwright.</p>
+
+        <div class="two top">
+          <div>
+            <h3 class="sub">Locator priority I follow</h3>
+            <ol id="locators-priority-list" data-testid="locators-priority-list" class="prio">
+              <li data-testid="locator-priority-item" data-strategy="id"         style="--w:100%"><b>id</b><code>#contact-email-input</code><span>Fastest and unique</span></li>
+              <li data-testid="locator-priority-item" data-strategy="data-testid" style="--w:88%"><b>data-testid</b><code>[data-testid="project-card"]</code><span>Built for tests, survives redesigns</span></li>
+              <li data-testid="locator-priority-item" data-strategy="name"       style="--w:72%"><b>name</b><code>[name="email"]</code><span>Good for form fields</span></li>
+              <li data-testid="locator-priority-item" data-strategy="css"        style="--w:56%"><b>CSS selector</b><code>#projects-grid article</code><span>Short structural paths only</span></li>
+              <li data-testid="locator-priority-item" data-strategy="xpath"      style="--w:40%"><b>XPath</b><code>//h3[text()='Banking REST API suite']</code><span>Last resort: text or axes</span></li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="sub">Naming convention</h3>
+            <p class="pattern"><code>section</code> – <code>name</code> – <code>type</code></p>
+            <ul id="locators-rules-list" data-testid="locators-rules-list" class="rules">
+              <li>Unique elements use the same value for <code>id</code> and <code>data-testid</code>, such as <code>contact-submit-btn</code>.</li>
+              <li>Repeated elements share one <code>data-testid</code>, such as <code>project-card</code>, and add a key like <code>data-project="bdd"</code>.</li>
+              <li>Form fields have <code>id</code>, <code>name</code>, a <code>&lt;label for&gt;</code> and an error element named <code>…-error</code>.</li>
+              <li>State is readable: <code>aria-expanded</code>, <code>aria-pressed</code>, <code>aria-selected</code>, <code>aria-invalid</code>, <code>data-state</code>.</li>
+              <li>CSS classes are for styling only and never used as locators.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub">Key elements</h3>
+        <div class="scroll tablewrap">
+          <table id="locators-table" data-testid="locators-table">
+            <thead>
+              <tr><th scope="col">Element</th><th scope="col">id / data-testid</th><th scope="col">CSS</th><th scope="col">XPath</th></tr>
+            </thead>
+            <tbody>
+              <tr data-testid="locator-row" data-element="menu-toggle"><td>Mobile menu button</td><td><code>nav-menu-toggle-btn</code></td><td><code>#nav-menu-toggle-btn</code></td><td><code>//button[@id='nav-menu-toggle-btn']</code></td></tr>
+              <tr data-testid="locator-row" data-element="nav-link"><td>Nav link (Projects)</td><td><code>nav-projects-link</code></td><td><code>a[data-section='projects']</code></td><td><code>//nav//a[text()='Projects']</code></td></tr>
+              <tr data-testid="locator-row" data-element="portrait"><td>Hero photo</td><td><code>hero-portrait-img</code></td><td><code>#hero-visual img</code></td><td><code>//img[@alt='Gopi Reddy smiling in warm evening light']</code></td></tr>
+              <tr data-testid="locator-row" data-element="filter-btn"><td>Project filter (API)</td><td><code>projects-filter-api-btn</code></td><td><code>button[data-filter='api']</code></td><td><code>//button[@data-filter='api']</code></td></tr>
+              <tr data-testid="locator-row" data-element="project-card"><td>Project card (any)</td><td><code>project-card</code></td><td><code>[data-testid='project-card']</code></td><td><code>//article[@data-testid='project-card']</code></td></tr>
+              <tr data-testid="locator-row" data-element="count"><td>Project count text</td><td><code>projects-count-text</code></td><td><code>#projects-count-text</code></td><td><code>//p[@id='projects-count-text']</code></td></tr>
+              <tr data-testid="locator-row" data-element="details-btn"><td>Details button (BDD)</td><td><code>project-bdd-details-btn</code></td><td><code>#project-bdd-details-btn</code></td><td><code>//article[@data-project='bdd']//button</code></td></tr>
+              <tr data-testid="locator-row" data-element="dialog"><td>Project dialog</td><td><code>project-dialog</code></td><td><code>dialog#project-dialog[open]</code></td><td><code>//dialog[@id='project-dialog']</code></td></tr>
+              <tr data-testid="locator-row" data-element="tab"><td>Snippet tab (Playwright)</td><td><code>snippet-playwright-tab</code></td><td><code>[role='tab'][aria-selected='true']</code></td><td><code>//button[@role='tab' and text()='Playwright']</code></td></tr>
+              <tr data-testid="locator-row" data-element="name-input"><td>Name field</td><td><code>contact-name-input</code></td><td><code>input[name='name']</code></td><td><code>//label[starts-with(normalize-space(),'Full name')]/following-sibling::input</code></td></tr>
+              <tr data-testid="locator-row" data-element="subject-select"><td>Subject dropdown</td><td><code>contact-subject-select</code></td><td><code>select[name='subject']</code></td><td><code>//select[@id='contact-subject-select']</code></td></tr>
+              <tr data-testid="locator-row" data-element="reply-radio"><td>Reply by phone radio</td><td><code>contact-reply-phone-radio</code></td><td><code>input[name='reply'][value='phone']</code></td><td><code>//input[@type='radio' and @value='phone']</code></td></tr>
+              <tr data-testid="locator-row" data-element="country-btn"><td>Country dropdown</td><td><code>contact-country-btn</code></td><td><code>button[aria-controls='contact-country-popup']</code></td><td><code>//button[@id='contact-country-btn']</code></td></tr>
+              <tr data-testid="locator-row" data-element="country-search"><td>Country search box</td><td><code>contact-country-search-input</code></td><td><code>input[name='countrySearch']</code></td><td><code>//input[@placeholder='Search country or code']</code></td></tr>
+              <tr data-testid="locator-row" data-element="country-option"><td>Country option (India)</td><td><code>contact-country-option-in</code></td><td><code>[data-testid='contact-country-option'][data-code='IN']</code></td><td><code>//li[@role='option' and @data-code='IN']</code></td></tr>
+              <tr data-testid="locator-row" data-element="phone-input"><td>Mobile number</td><td><code>contact-phone-input</code></td><td><code>input[name='phone']</code></td><td><code>//input[@type='tel']</code></td></tr>
+              <tr data-testid="locator-row" data-element="date-btn"><td>Call date picker</td><td><code>contact-call-date-btn</code></td><td><code>button[aria-controls='contact-date-popup']</code></td><td><code>//button[@id='contact-call-date-btn']</code></td></tr>
+              <tr data-testid="locator-row" data-element="date-option"><td>Date wheel row (day 19)</td><td><code>contact-date-day-option</code></td><td><code>[data-testid='contact-date-day-option'][data-value='19']</code></td><td><code>//ul[@id='contact-date-day-wheel']/li[@data-value='19']</code></td></tr>
+              <tr data-testid="locator-row" data-element="date-select"><td>Date Select button</td><td><code>contact-date-select-btn</code></td><td><code>#contact-date-popup button</code></td><td><code>//div[@id='contact-date-popup']//button[text()='Select']</code></td></tr>
+              <tr data-testid="locator-row" data-element="date-value"><td>Chosen date (yyyy-mm-dd)</td><td><code>contact-call-date-input</code></td><td><code>input[name='callDate']</code></td><td><code>//input[@name='callDate']</code></td></tr>
+              <tr data-testid="locator-row" data-element="time-select"><td>From hour</td><td><code>contact-time-from-hour-select</code></td><td><code>select[name='fromHour']</code></td><td><code>//select[@name='fromHour']</code></td></tr>
+              <tr data-testid="locator-row" data-element="error"><td>Email error</td><td><code>contact-email-error</code></td><td><code>#contact-email-error</code></td><td><code>//*[@id='contact-email-error']</code></td></tr>
+              <tr data-testid="locator-row" data-element="submit"><td>Send button</td><td><code>contact-submit-btn</code></td><td><code>button[type='submit']</code></td><td><code>//button[text()='Send message']</code></td></tr>
+              <tr data-testid="locator-row" data-element="status"><td>Form status</td><td><code>contact-status</code></td><td><code>#contact-status[data-state='success']</code></td><td><code>//*[@role='status']</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Use them in a test</h3>
+        <div class="codebox light">
+          <div class="codehead">
+            <div id="snippet-tablist" data-testid="snippet-tablist" role="tablist" aria-label="Code samples">
+              <button type="button" role="tab" id="snippet-java-tab"       data-testid="snippet-java-tab"       aria-selected="true"  aria-controls="snippet-java-panel"       tabindex="0">Selenium Java</button>
+              <button type="button" role="tab" id="snippet-playwright-tab" data-testid="snippet-playwright-tab" aria-selected="false" aria-controls="snippet-playwright-panel" tabindex="-1">Playwright</button>
+            </div>
+            <button type="button" id="snippet-copy-btn" data-testid="snippet-copy-btn" class="copy" data-copy="snippet-java-code" data-state="idle">Copy</button>
+          </div>
+          <div id="snippet-java-panel" data-testid="snippet-java-panel" role="tabpanel" aria-labelledby="snippet-java-tab" tabindex="0">
+<pre id="snippet-java-code" data-testid="snippet-java-code"><code>public class ContactPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+
+    private final By nameInput     = By.id("contact-name-input");
+    private final By subject       = By.id("contact-subject-select");
+    private final By replyByEmail  = By.id("contact-reply-email-radio");
+    private final By replyByPhone  = By.id("contact-reply-phone-radio");
+    private final By emailInput    = By.id("contact-email-input");
+    private final By countryBtn    = By.id("contact-country-btn");
+    private final By countrySearch = By.id("contact-country-search-input");
+    private final By phoneInput    = By.id("contact-phone-input");
+    private final By dateBtn       = By.id("contact-call-date-btn");
+    private final By dateSelectBtn = By.id("contact-date-select-btn");
+    private final By message       = By.id("contact-message-textarea");
+    private final By submitBtn     = By.cssSelector("[data-testid='contact-submit-btn']");
+    private final By status        = By.id("contact-status");
+
+    public ContactPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public ContactPage fillBasics(String name, String topic, String text) {
+        driver.findElement(nameInput).sendKeys(name);
+        new Select(driver.findElement(subject)).selectByVisibleText(topic);
+        driver.findElement(message).sendKeys(text);
+        return this;
+    }
+
+    public ContactPage replyByEmail(String email) {
+        driver.findElement(replyByEmail).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput)).sendKeys(email);
+        return this;
+    }
+
+    public ContactPage replyByPhone(String searchText, String isoCode, String mobile) {
+        driver.findElement(replyByPhone).click();
+        wait.until(ExpectedConditions.elementToBeClickable(countryBtn)).click();
+        driver.findElement(countrySearch).sendKeys(searchText);
+        By option = By.cssSelector("[data-testid='contact-country-option'][data-code='" + isoCode + "']");
+        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
+        driver.findElement(phoneInput).sendKeys(mobile);
+        return this;
+    }
+
+    public ContactPage callOn(LocalDate date) {
+        // Wheel picker: open it, pick year, then month, then day, and press Select
+        driver.findElement(dateBtn).click();
+        pickDate("year", date.getYear());
+        pickDate("month", date.getMonthValue());
+        pickDate("day", date.getDayOfMonth());
+        driver.findElement(dateSelectBtn).click();
+        wait.until(ExpectedConditions.attributeToBe(dateBtn, "data-value", date.toString()));
+        return this;
+    }
+
+    private void pickDate(String wheel, int value) {
+        By option = By.cssSelector("[data-testid='contact-date-" + wheel + "-option'][data-value='" + value + "']");
+        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
+        wait.until(ExpectedConditions.attributeToBe(option, "aria-selected", "true"));
+    }
+
+    public ContactPage between(String fromHour, String fromMin, String fromAmPm,
+                               String toHour, String toMin, String toAmPm) {
+        selectTime("from", fromHour, fromMin, fromAmPm);
+        selectTime("to", toHour, toMin, toAmPm);
+        return this;
+    }
+
+    private void selectTime(String part, String hour, String minute, String amPm) {
+        new Select(driver.findElement(By.id("contact-time-" + part + "-hour-select"))).selectByValue(hour);
+        new Select(driver.findElement(By.id("contact-time-" + part + "-minute-select"))).selectByValue(minute);
+        new Select(driver.findElement(By.id("contact-time-" + part + "-period-select"))).selectByValue(amPm);
+    }
+
+    public String submit() {
+        // Send stays disabled until every required field is valid
+        wait.until(ExpectedConditions.elementToBeClickable(submitBtn)).click();
+        wait.until(ExpectedConditions.attributeToBe(status, "data-state", "success"));
+        return driver.findElement(status).getText();
+    }
+}
+
+// Usage
+// String result = new ContactPage(driver)
+//     .fillBasics("Test User", "Job opportunity", "Hello, I would like to talk about a QA role.")
+//     .replyByPhone("ind", "IN", "9876543210")
+//     .callOn(LocalDate.now().plusDays(1))
+//     .between("10", "00", "AM", "11", "30", "AM")
+//     .submit();</code></pre>
+          </div>
+          <div id="snippet-playwright-panel" data-testid="snippet-playwright-panel" role="tabpanel" aria-labelledby="snippet-playwright-tab" tabindex="0" hidden>
+<pre id="snippet-playwright-code" data-testid="snippet-playwright-code"><code>import { test, expect } from '@playwright/test';
+
+test('reply by email shows the email field and succeeds', async ({ page }) => {
+  await page.goto('/#contact');
+  await page.getByTestId('contact-name-input').fill('Test User');
+  await page.getByTestId('contact-subject-select').selectOption('job');
+  await page.getByTestId('contact-reply-email-radio').check();
+  await expect(page.getByTestId('contact-email-panel')).toBeVisible();
+  await page.getByTestId('contact-email-input').fill('test.user@example.com');
+  await page.getByTestId('contact-message-textarea').fill('Hello, I would like to talk about a QA automation role.');
+  await page.getByTestId('contact-submit-btn').click();
+  await expect(page.getByTestId('contact-status')).toHaveAttribute('data-state', 'success');
+});
+
+test('request a call with country search, date and time range', async ({ page }) => {
+  const day = new Date();
+  day.setDate(day.getDate() + 1);
+  const tomorrow = day.toLocaleDateString('en-CA');          // yyyy-mm-dd
+
+  await page.goto('/#contact');
+  await page.getByTestId('contact-name-input').fill('Test User');
+  await page.getByTestId('contact-subject-select').selectOption('job');
+  await page.getByTestId('contact-reply-phone-radio').check();
+
+  await page.getByTestId('contact-country-btn').click();
+  await page.getByTestId('contact-country-search-input').fill('ind');
+  await page.locator('[data-testid="contact-country-option"][data-code="IN"]').click();
+  await expect(page.getByTestId('contact-dial-code-text')).toHaveText('+91');
+  await page.getByTestId('contact-phone-input').fill('9876543210');
+
+  await page.getByTestId('contact-call-date-btn').click();
+  await page.locator(`[data-testid="contact-date-year-option"][data-value="${day.getFullYear()}"]`).click();
+  await page.locator(`[data-testid="contact-date-month-option"][data-value="${day.getMonth() + 1}"]`).click();
+  await page.locator(`[data-testid="contact-date-day-option"][data-value="${day.getDate()}"]`).click();
+  await page.getByTestId('contact-date-select-btn').click();
+  await expect(page.getByTestId('contact-call-date-input')).toHaveValue(tomorrow);
+  await page.getByTestId('contact-time-from-hour-select').selectOption('10');
+  await page.getByTestId('contact-time-from-minute-select').selectOption('00');
+  await page.getByTestId('contact-time-from-period-select').selectOption('AM');
+  await page.getByTestId('contact-time-to-hour-select').selectOption('11');
+  await page.getByTestId('contact-time-to-minute-select').selectOption('30');
+  await page.getByTestId('contact-time-to-period-select').selectOption('AM');
+
+  await page.getByTestId('contact-message-textarea').fill('Hello, I would like to talk about a QA automation role.');
+  await page.getByTestId('contact-submit-btn').click();
+  await expect(page.getByTestId('contact-status')).toContainText('between 10:00 AM and 11:30 AM');
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= CONTACT ========================= -->
+    <section id="contact" data-testid="contact-section" class="band panel" aria-labelledby="contact-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="contact-title" data-testid="contact-title">Let's talk about your test automation</h2>
+          <p class="lead">Open to QA automation and SDET roles, and to helping teams set up or fix a framework.</p>
+          <dl id="contact-details-list" data-testid="contact-details-list" class="facts">
+            <dt>Email</dt>
+            <dd id="contact-email-text" data-testid="contact-email-text">gopireddy1426@gmail.com</dd>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/" id="contact-linkedin-link" data-testid="contact-linkedin-link" target="_blank" rel="noopener">linkedin.com/in/your-profile</a></dd>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/" id="contact-github-link" data-testid="contact-github-link" target="_blank" rel="noopener">github.com/your-username</a></dd>
+          </dl>
+          <h3 class="sub">Roles I'm open to</h3>
+          <ul id="contact-roles-list" data-testid="contact-roles-list" class="chips onpanel">
+            <li data-testid="contact-role-item" data-role="qa-automation">QA automation engineer</li>
+            <li data-testid="contact-role-item" data-role="sdet">SDET</li>
+            <li data-testid="contact-role-item" data-role="test-lead">Automation test lead</li>
+            <li data-testid="contact-role-item" data-role="api-tester">API test engineer</li>
+          </ul>
+          <h3 class="sub">What happens after you send a message</h3>
+          <ol id="contact-next-list" data-testid="contact-next-list" class="flow">
+            <li data-testid="contact-next-step" data-step="read"><b>I read it</b><span>Usually within two working days.</span></li>
+            <li data-testid="contact-next-step" data-step="call"><b>Short call</b><span>Fifteen minutes to understand your product and test setup.</span></li>
+            <li data-testid="contact-next-step" data-step="plan"><b>Clear next step</b><span>An interview slot, a framework review plan or a proposal.</span></li>
+          </ol>
+        </div>
+
+        <form id="contact-form" data-testid="contact-form" class="card form" novalidate aria-labelledby="contact-title">
+          <div class="field">
+            <label for="contact-name-input" id="contact-name-label">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="contact-name-input" data-testid="contact-name-input" name="name" autocomplete="name"
+                   required minlength="2" maxlength="60" aria-describedby="contact-name-error" aria-invalid="false" placeholder="e.g. Priya Sharma">
+            <p class="error" id="contact-name-error" data-testid="contact-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="contact-subject-select" id="contact-subject-label">Subject <span class="req" aria-hidden="true">*</span></label>
+            <select id="contact-subject-select" data-testid="contact-subject-select" name="subject" required
+                    aria-describedby="contact-subject-error" aria-invalid="false">
+              <option value="">Choose a subject</option>
+              <option value="job">Job opportunity</option>
+              <option value="freelance">Freelance project</option>
+              <option value="framework">Framework review</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="error" id="contact-subject-error" data-testid="contact-subject-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset id="contact-reply-group" data-testid="contact-reply-group" class="field radios" aria-describedby="contact-reply-error" aria-invalid="false">
+            <legend>Preferred reply <span class="req" aria-hidden="true">*</span></legend>
+            <label for="contact-reply-email-radio"><input type="radio" id="contact-reply-email-radio" data-testid="contact-reply-email-radio" name="reply" value="email" aria-controls="contact-email-panel"> Email</label>
+            <label for="contact-reply-phone-radio"><input type="radio" id="contact-reply-phone-radio" data-testid="contact-reply-phone-radio" name="reply" value="phone" aria-controls="contact-call-panel"> Phone call</label>
+            <p class="error" id="contact-reply-error" data-testid="contact-reply-error" aria-live="polite"></p>
+          </fieldset>
+
+          <!-- Shown only when "Email" is chosen -->
+          <div class="reveal" id="contact-email-panel" data-testid="contact-email-panel" data-state="hidden" hidden>
+            <div class="field">
+              <label for="contact-email-input" id="contact-email-label">Email <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="contact-email-input" data-testid="contact-email-input" name="email" autocomplete="email"
+                     maxlength="100" aria-describedby="contact-email-error" aria-invalid="false" placeholder="name@company.com">
+              <p class="error" id="contact-email-error" data-testid="contact-email-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Shown only when "Phone call" is chosen -->
+          <fieldset class="reveal" id="contact-call-panel" data-testid="contact-call-panel" data-state="hidden" hidden>
+            <legend class="sr">Call details</legend>
+
+            <div class="callrow">
+              <div class="field">
+                <span class="lbl" id="contact-country-label">Country <span class="req" aria-hidden="true">*</span></span>
+                <div class="combo" id="contact-country-combobox" data-testid="contact-country-combobox" data-state="closed">
+                  <button type="button" id="contact-country-btn" data-testid="contact-country-btn" class="combo-btn"
+                          aria-haspopup="listbox" aria-expanded="false" aria-controls="contact-country-popup"
+                          aria-labelledby="contact-country-label contact-country-selected-text" aria-describedby="contact-country-error" aria-invalid="false" data-value="">
+                    <span id="contact-country-selected-text" data-testid="contact-country-selected-text">Select</span>
+                  </button>
+                  <div class="combo-pop" id="contact-country-popup" data-testid="contact-country-popup" hidden>
+                    <label for="contact-country-search-input" class="sr">Search countries</label>
+                    <input type="search" id="contact-country-search-input" data-testid="contact-country-search-input" name="countrySearch"
+                           role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="contact-country-listbox" aria-activedescendant=""
+                           autocomplete="off" spellcheck="false" placeholder="Search country or code">
+                    <!-- Options are built from the country list in js/main.js:
+                         <li role="option" id="contact-country-option-in" data-testid="contact-country-option" data-code="IN" data-dial="+91" data-name="India" aria-selected="false"> -->
+                    <ul id="contact-country-listbox" data-testid="contact-country-listbox" role="listbox" aria-label="Countries"></ul>
+                    <p class="empty" id="contact-country-empty-text" data-testid="contact-country-empty-text" hidden></p>
+                  </div>
+                  <input type="hidden" id="contact-country-value" data-testid="contact-country-value" name="countryCode" value="">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="contact-phone-input" id="contact-phone-label">Mobile number <span class="req" aria-hidden="true">*</span></label>
+                <div class="tel">
+                  <span class="dial" id="contact-dial-code-text" data-testid="contact-dial-code-text" aria-hidden="true">+</span>
+                  <input type="tel" id="contact-phone-input" data-testid="contact-phone-input" name="phone" autocomplete="tel-national" inputmode="numeric"
+                         pattern="[0-9]*" maxlength="14" data-min-digits="6" data-max-digits="14" aria-describedby="contact-phone-error" aria-invalid="false" placeholder="6 to 14 digits">
+                </div>
+              </div>
+            </div>
+            <p class="error" id="contact-country-error" data-testid="contact-country-error" aria-live="polite"></p>
+            <p class="error" id="contact-phone-error" data-testid="contact-phone-error" aria-live="polite"></p>
+
+            <div class="field">
+              <span class="lbl" id="contact-call-date-label">Preferred date <span class="req" aria-hidden="true">*</span></span>
+              <div class="combo datepick" id="contact-call-date-combobox" data-testid="contact-call-date-combobox" data-state="closed">
+                <button type="button" id="contact-call-date-btn" data-testid="contact-call-date-btn" class="combo-btn date-btn"
+                        aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-date-popup"
+                        aria-labelledby="contact-call-date-label contact-call-date-text" aria-describedby="contact-call-date-error" aria-invalid="false" data-value="">
+                  <span id="contact-call-date-text" data-testid="contact-call-date-text">dd-mm-yyyy</span>
+                  <svg class="cal" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <!-- Wheel picker: rows are built by js/main.js. Dates before today or more than 90 days ahead
+                     are shown faded with aria-disabled="true" and cannot be chosen:
+                     <li role="option" id="contact-date-day-option-19" data-testid="contact-date-day-option" data-value="19" aria-selected="true" aria-disabled="false"> -->
+                <div class="wheel-pop" id="contact-date-popup" data-testid="contact-date-popup" role="dialog" aria-label="Choose a date" hidden>
+                  <div class="wheels" id="contact-date-wheels" data-testid="contact-date-wheels">
+                    <div class="wband" aria-hidden="true"></div>
+                    <div class="wcol">
+                      <p class="whead" id="contact-date-day-label">Day</p>
+                      <ul class="wheel" id="contact-date-day-wheel" data-testid="contact-date-day-wheel" data-part="day"
+                          role="listbox" tabindex="0" aria-labelledby="contact-date-day-label" aria-activedescendant=""></ul>
+                    </div>
+                    <div class="wcol">
+                      <p class="whead" id="contact-date-month-label">Month</p>
+                      <ul class="wheel" id="contact-date-month-wheel" data-testid="contact-date-month-wheel" data-part="month"
+                          role="listbox" tabindex="0" aria-labelledby="contact-date-month-label" aria-activedescendant=""></ul>
+                    </div>
+                    <div class="wcol">
+                      <p class="whead" id="contact-date-year-label">Year</p>
+                      <ul class="wheel" id="contact-date-year-wheel" data-testid="contact-date-year-wheel" data-part="year"
+                          role="listbox" tabindex="0" aria-labelledby="contact-date-year-label" aria-activedescendant=""></ul>
+                    </div>
+                  </div>
+                  <button type="button" id="contact-date-select-btn" data-testid="contact-date-select-btn" class="wheel-select">Select</button>
+                </div>
+                <input type="hidden" id="contact-call-date-input" data-testid="contact-call-date-input" name="callDate" value="">
+              </div>
+              <p class="error" id="contact-call-date-error" data-testid="contact-call-date-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset class="field" id="contact-call-time-group" data-testid="contact-call-time-group" aria-describedby="contact-call-time-error contact-timezone-text" aria-invalid="false">
+              <legend>Preferred time <span class="req" aria-hidden="true">*</span></legend>
+              <div class="trow" id="contact-time-from-row" data-testid="contact-time-from-row">
+                <span class="tlabel" id="contact-time-from-label">From</span>
+                <label for="contact-time-from-hour-select" class="sr">From hour</label>
+                <select id="contact-time-from-hour-select" data-testid="contact-time-from-hour-select" name="fromHour" aria-describedby="contact-call-time-error">
+                  <option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                </select>
+                <label for="contact-time-from-minute-select" class="sr">From minutes</label>
+                <select id="contact-time-from-minute-select" data-testid="contact-time-from-minute-select" name="fromMinute" aria-describedby="contact-call-time-error">
+                  <option value="">Min</option><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                </select>
+                <label for="contact-time-from-period-select" class="sr">From AM or PM</label>
+                <select id="contact-time-from-period-select" data-testid="contact-time-from-period-select" name="fromPeriod" aria-describedby="contact-call-time-error">
+                  <option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option>
+                </select>
+              </div>
+              <div class="trow" id="contact-time-to-row" data-testid="contact-time-to-row">
+                <span class="tlabel" id="contact-time-to-label">To</span>
+                <label for="contact-time-to-hour-select" class="sr">To hour</label>
+                <select id="contact-time-to-hour-select" data-testid="contact-time-to-hour-select" name="toHour" aria-describedby="contact-call-time-error">
+                  <option value="">Hour</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                </select>
+                <label for="contact-time-to-minute-select" class="sr">To minutes</label>
+                <select id="contact-time-to-minute-select" data-testid="contact-time-to-minute-select" name="toMinute" aria-describedby="contact-call-time-error">
+                  <option value="">Min</option><option value="00">00</option><option value="05">05</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option><option value="35">35</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="55">55</option>
+                </select>
+                <label for="contact-time-to-period-select" class="sr">To AM or PM</label>
+                <select id="contact-time-to-period-select" data-testid="contact-time-to-period-select" name="toPeriod" aria-describedby="contact-call-time-error">
+                  <option value="">AM/PM</option><option value="AM">AM</option><option value="PM">PM</option>
+                </select>
+              </div>
+              <p class="hint" id="contact-timezone-text" data-testid="contact-timezone-text">Times are in your local time zone.</p>
+              <p class="error" id="contact-call-time-error" data-testid="contact-call-time-error" aria-live="polite"></p>
+            </fieldset>
+          </fieldset>
+
+          <div class="field">
+            <label for="contact-message-textarea" id="contact-message-label">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="contact-message-textarea" data-testid="contact-message-textarea" name="message" rows="5" required
+                      maxlength="500" aria-describedby="contact-message-error contact-message-count-text" aria-invalid="false"
+                      placeholder="Tell me about the role or project"></textarea>
+            <div class="row">
+              <p class="error" id="contact-message-error" data-testid="contact-message-error" aria-live="polite"></p>
+              <p class="counter" id="contact-message-count-text" data-testid="contact-message-count-text">0 / 500</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" id="contact-submit-btn" data-testid="contact-submit-btn" class="btn solid" disabled data-state="disabled" aria-describedby="contact-submit-hint">Send message</button>
+            <button type="reset"  id="contact-reset-btn"  data-testid="contact-reset-btn"  class="btn line">Clear</button>
+          </div>
+          <p class="hint" id="contact-submit-hint" data-testid="contact-submit-hint">Fill in every field marked <span class="req">*</span> to enable Send message.</p>
+
+          <div id="contact-status" data-testid="contact-status" class="status" role="status" aria-live="polite" data-state="idle"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================= PROJECT DIALOG ========================= -->
+  <dialog id="project-dialog" data-testid="project-dialog" aria-labelledby="project-dialog-title" data-project="">
+    <div class="dlg-head">
+      <h3 id="project-dialog-title" data-testid="project-dialog-title">Project</h3>
+      <button type="button" id="project-dialog-close-btn" data-testid="project-dialog-close-btn" class="x" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="project-dialog-body" data-testid="project-dialog-body" class="dlg-body"></div>
+  </dialog>
+
+  <!-- ========================= FOOTER ========================= -->
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© <span id="footer-year-text" data-testid="footer-year-text">2026</span> Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="https://www.linkedin.com/" id="footer-linkedin-link" data-testid="footer-linkedin-link" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/"       id="footer-github-link"   data-testid="footer-github-link"   target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#locators"                 id="footer-locators-link" data-testid="footer-locators-link">Locator guide</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top-btn" data-testid="back-to-top-btn" class="totop" aria-label="Back to top" data-state="hidden">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
