@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The defect life cycle, severity and priority · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 14 of the free Manual Testing: Beginner to Advanced course: The defect life cycle, severity and priority. Every status a bug goes through, who moves it, severity vs priority with real examples for each combination, and how bug triage works.">
+  <meta name="description" content="Every status a bug goes through, who moves it, severity vs priority with real examples for each combination, and how bug triage works.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle" aria-current="page"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="defect-life-cycle">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 14</li></ol></nav>
+    <p class="kicker">Module 14 of 22 · Part 3 · Planning, execution and defects · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">The defect life cycle, severity and priority</h1>
+    <p class="lesson-sum">Every status a bug goes through, who moves it, severity vs priority with real examples for each combination, and how bug triage works.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#what-is-a-defect">What is a defect?</a></li><li><a href="#the-defect-life-cycle">The defect life cycle</a></li><li><a href="#severity-and-priority">Severity and priority</a></li><li><a href="#bug-triage">Bug triage</a></li><li><a href="#defect-metrics-youll-hear">Defect metrics you&#x27;ll hear</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="what-is-a-defect">What is a defect?</h2>
+<p>A <strong>defect (bug)</strong> is any difference between the expected result and the actual result. Expected comes from the requirement, the design, standards, or common sense when the requirement is silent (a page should not show a server error).</p>
+<h2 id="the-defect-life-cycle">The defect life cycle</h2>
+<div class="hl"><pre><span></span><code>             ┌──────────── Rejected / Not a bug / Duplicate
+             │
+New ──► Assigned ──► Open (In progress) ──► Fixed ──► Ready for retest ──► Retest ──► Verified ──► Closed
+             │                                                              │
+             └── Deferred (fix later)                                       └──► Reopened (fix didn't work) ──► Assigned
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+<th>Who sets it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>Bug just reported</td>
+<td>Tester</td>
+</tr>
+<tr>
+<td><strong>Assigned</strong></td>
+<td>Given to a developer</td>
+<td>Lead / triage</td>
+</tr>
+<tr>
+<td><strong>Open / In progress</strong></td>
+<td>Developer is working on it</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td><strong>Fixed / Resolved</strong></td>
+<td>Code changed</td>
+<td>Developer</td>
+</tr>
+<tr>
+<td><strong>Ready for retest / In QA</strong></td>
+<td>Fix deployed to QA</td>
+<td>Developer / DevOps</td>
+</tr>
+<tr>
+<td><strong>Retest</strong></td>
+<td>Tester is verifying</td>
+<td>Tester</td>
+</tr>
+<tr>
+<td><strong>Verified</strong></td>
+<td>Fix works</td>
+<td>Tester</td>
+</tr>
+<tr>
+<td><strong>Closed</strong></td>
+<td>Done</td>
+<td>Tester / lead</td>
+</tr>
+<tr>
+<td><strong>Reopened</strong></td>
+<td>Fix didn't work or the bug came back</td>
+<td>Tester</td>
+</tr>
+<tr>
+<td><strong>Rejected / Not a bug</strong></td>
+<td>Works as designed, or can't be reproduced</td>
+<td>Developer / lead (with reason)</td>
+</tr>
+<tr>
+<td><strong>Duplicate</strong></td>
+<td>Same as an existing bug</td>
+<td>Lead / developer (link to the original)</td>
+</tr>
+<tr>
+<td><strong>Deferred / Postponed</strong></td>
+<td>Real bug, fixed in a later release</td>
+<td>Product owner / triage</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each company names the statuses a little differently in Jira or Azure DevOps, but the flow is the same.</p>
+<div class="admonition tip">
+<p class="admonition-title">When a developer rejects your bug</p>
+<p>Don't argue in comments. Check: is there a requirement or a design that says what should happen? Can you reproduce it again, with a video? If it's still a problem, discuss it calmly with the BA or product owner, who decides the expected behaviour. Sometimes the right outcome is a new story, not a bug.</p>
+</div>
+<h2 id="severity-and-priority">Severity and priority</h2>
+<p>These two fields cause more confusion than any other.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Severity</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td><strong>How bad is the impact</strong> on the system?</td>
+<td><strong>How soon</strong> must it be fixed?</td>
+</tr>
+<tr>
+<td>Decided by</td>
+<td>Tester (technical impact)</td>
+<td>Product owner / lead (business need)</td>
+</tr>
+<tr>
+<td>Values</td>
+<td>Critical / Blocker, Major / High, Minor / Medium, Trivial / Low</td>
+<td>P1 / Urgent, P2 / High, P3 / Medium, P4 / Low</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="severity-levels">Severity levels</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Critical / Blocker</strong></td>
+<td>The system or a main function doesn't work; no workaround; data loss or security breach</td>
+<td>Bills can't be saved; the app crashes on login; a cashier can cancel any bill via the API</td>
+</tr>
+<tr>
+<td><strong>Major / High</strong></td>
+<td>A main function works wrongly; a workaround may exist</td>
+<td>GST calculated on the amount before discount; stock not reduced after sale</td>
+</tr>
+<tr>
+<td><strong>Minor / Medium</strong></td>
+<td>A non-main function is wrong, or a main one has a small problem</td>
+<td>Report filter "Last month" includes the 1st of this month</td>
+</tr>
+<tr>
+<td><strong>Trivial / Low</strong></td>
+<td>Cosmetic: spelling, alignment, colour</td>
+<td>"Recieved" instead of "Received" on a label</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-four-combinations-interview-favourite">The four combinations (interview favourite)</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>High priority</strong></th>
+<th><strong>Low priority</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>High severity</strong></td>
+<td>Payment fails for all UPI users on the main checkout</td>
+<td>The app crashes when a user enters 10,000 items in one bill (no real user does that)</td>
+</tr>
+<tr>
+<td><strong>Low severity</strong></td>
+<td>The company name or logo is misspelled on the home page or on every printed invoice</td>
+<td>A spelling mistake on an old help page few people visit</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Why the logo is 'low severity, high priority'</p>
+<p>The system works perfectly (low severity), but the wrong spelling of the client's name on every invoice is embarrassing and visible to every customer, so the business wants it fixed today (high priority).</p>
+</div>
+<h2 id="bug-triage">Bug triage</h2>
+<p><strong>Triage</strong> is a regular meeting (daily near a release, or a few times a week) where the lead, product owner, developers and testers review new bugs and decide:</p>
+<ol>
+<li>Is it a valid bug? (or duplicate, not a bug, needs more info)</li>
+<li>Severity and <strong>priority</strong>.</li>
+<li>Who fixes it, and in which sprint or release.</li>
+<li>Which bugs are <strong>deferred</strong> and the risk accepted.</li>
+</ol>
+<p>As a tester, come to triage ready to show the bug quickly: the steps, the video, and why it matters to the business.</p>
+<h2 id="defect-metrics-youll-hear">Defect metrics you'll hear</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defect density</td>
+<td>Defects ÷ size (per module, per 1,000 lines, per story point)</td>
+<td>Which modules are weakest</td>
+</tr>
+<tr>
+<td>Defect leakage</td>
+<td>Bugs found in UAT/production ÷ total bugs</td>
+<td>How many escaped testing</td>
+</tr>
+<tr>
+<td>Defect removal efficiency (DRE)</td>
+<td>Bugs found before release ÷ total bugs × 100</td>
+<td>Testing effectiveness</td>
+</tr>
+<tr>
+<td>Reopen rate</td>
+<td>Reopened ÷ fixed</td>
+<td>Quality of fixes</td>
+</tr>
+<tr>
+<td>Defect age</td>
+<td>Days from New to Closed</td>
+<td>Speed of fixing</td>
+</tr>
+<tr>
+<td>Rejection rate</td>
+<td>Rejected ÷ reported</td>
+<td>Quality of bug reports (yours!)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>Write one real-looking bug for each of the four severity/priority combinations, for a <strong>food delivery app</strong>, and say why you chose each value.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Explain the defect life cycle.</p>
+<p>"A bug starts as New, is Assigned to a developer, Open while being fixed, then Fixed and deployed for retest. I retest: if it works it's Verified and Closed; if not, Reopened. It can also be Rejected, Duplicate, or Deferred to a later release."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Severity vs priority? Give examples of all combinations.</p>
+<p>"Severity is the impact on the system, set by the tester; priority is the urgency of the fix, set by the business. High-high: payment fails at checkout. High severity, low priority: a crash on a rare, extreme input. Low severity, high priority: the company name misspelled on invoices. Low-low: a typo on an old help page."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you do if a developer says your bug is not reproducible?</p>
+<p>"I try it again on the same build and data, add a screen recording, the exact test data, browser, user role and the network response or logs, and offer to show it live. If it really doesn't happen any more, I note the conditions and close it with a comment, and watch for it in regression."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is defect leakage?</p>
+<p>"The share of defects found after testing, in UAT or production, compared with all defects. Low leakage means testing caught most problems."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="test-data-and-environments.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Test data and test environments</b></a><a href="writing-bug-reports.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Writing bug reports developers can fix in one try</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

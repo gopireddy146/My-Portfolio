@@ -1,0 +1,43 @@
+[
+  {
+    "slug": "manual-testing",
+    "title": "Manual Testing: Beginner to Advanced",
+    "level": "Start here · No experience needed",
+    "color": "#e8251a",
+    "summary": "Everything a tester needs before automation: what testing is, how real IT teams test, how to design test cases, report bugs and work in Agile, explained with real-time examples from real projects.",
+    "covers": ["SDLC & STLC", "Testing types", "Test design", "Test cases", "Bug reports", "Agile", "API & SQL basics", "Interview prep"],
+    "learn": [
+      "Explain what testing is, why it matters, and where a tester fits in a real IT team",
+      "Read a user story, find the gaps, and ask the right questions before testing starts",
+      "Design test cases with boundary values, equivalence classes, decision tables and state transitions",
+      "Write test cases, bug reports and test summary reports the way companies expect",
+      "Work in Agile sprints: refinement, story testing, regression and sign-off",
+      "Test web pages, mobile apps, APIs (Postman) and databases (SQL) by hand",
+      "Answer manual testing interview questions with confidence and explain your project"
+    ],
+    "who": [
+      "Freshers who want their first job as a software tester",
+      "People moving into IT from another field",
+      "Developers or support staff who need to test properly",
+      "Testers who learned on the job and want the complete picture before learning automation"
+    ]
+  },
+  {
+    "slug": "selenium-java",
+    "title": "Selenium with Java: Zero to Framework",
+    "level": "Automation · After manual testing",
+    "color": "#2e7d32",
+    "soon": "Next · being written now",
+    "summary": "Install Java, Eclipse and Maven step by step, learn the Java you need for Selenium, then WebDriver, TestNG, Page Object Model, data-driven and hybrid frameworks, SQL with JDBC, REST Assured, Jenkins and interview preparation.",
+    "covers": ["Setup & downloads", "Core Java for testers", "WebDriver", "Locators & waits", "TestNG", "POM framework", "JDBC & SQL", "REST Assured", "Jenkins & Grid"]
+  },
+  {
+    "slug": "playwright-typescript",
+    "title": "Playwright with TypeScript: Zero to Senior",
+    "level": "Automation · Modern stack",
+    "color": "#2f5fbf",
+    "soon": "Coming after Selenium",
+    "summary": "Install Node.js, VS Code and Playwright, learn the TypeScript you need, then locators, auto-waiting, fixtures, API testing, network mocking, visual and accessibility checks, a full framework, CI with GitHub Actions and AI-assisted testing.",
+    "covers": ["Setup & downloads", "TypeScript for testers", "Locators", "Fixtures", "API testing", "Mocking", "UI/UX checks", "Framework", "CI & AI"]
+  }
+]

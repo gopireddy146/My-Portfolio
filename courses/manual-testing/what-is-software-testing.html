@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is software testing? · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 2 of the free Manual Testing: Beginner to Advanced course: What is software testing?. What testing really is, why companies pay testers, what a tester does all day, and the words you must use correctly from day one.">
+  <meta name="description" content="What testing really is, why companies pay testers, what a tester does all day, and the words you must use correctly from day one.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing" aria-current="page"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="what-is-software-testing">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 2</li></ol></nav>
+    <p class="kicker">Module 2 of 22 · Part 1 · Foundations · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">What is software testing?</h1>
+    <p class="lesson-sum">What testing really is, why companies pay testers, what a tester does all day, and the words you must use correctly from day one.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#software-in-one-minute">Software, in one minute</a></li><li><a href="#what-is-software-testing">What is software testing?</a></li><li><a href="#why-companies-pay-for-testing">Why companies pay for testing</a></li><li><a href="#what-does-a-tester-do-all-day">What does a tester do all day?</a></li><li><a href="#manual-testing-and-automation-testing">Manual testing and automation testing</a></li><li><a href="#words-you-must-use-correctly">Words you must use correctly</a></li><li><a href="#qualities-of-a-good-tester">Qualities of a good tester</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="software-in-one-minute">Software, in one minute</h2>
+<p><strong>Software</strong> is a set of instructions that tells a computer what to do. The billing screen in a jewellery shop, the UPI app on your phone, the website where you book train tickets: all are software.</p>
+<p>Software is written by people, and people make mistakes. A developer may forget a rule, misunderstand the requirement, or change one screen and break another. <strong>Testing exists because mistakes are normal.</strong></p>
+<h2 id="what-is-software-testing">What is software testing?</h2>
+<blockquote>
+<p><strong>Software testing</strong> is checking that software does what it should, does not do what it should not, and finding the problems before the customer does.</p>
+</blockquote>
+<p>There are two halves to that sentence:</p>
+<ol>
+<li><strong>Verification of the requirement:</strong> does the feature work as written? (A 10% discount on ₹50,000 gives ₹45,000.)</li>
+<li><strong>Finding problems nobody wrote down:</strong> what happens with a 0% discount, a 100% discount, a negative discount, the letter "A" in the discount box, or two cashiers applying a discount to the same bill at the same time?</li>
+</ol>
+<p>A good tester does both. The second half is where most real bugs are found.</p>
+<h2 id="why-companies-pay-for-testing">Why companies pay for testing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Without testing</th>
+<th>Real cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A billing app calculates GST wrongly</td>
+<td>The shop pays penalties and must correct hundreds of invoices</td>
+</tr>
+<tr>
+<td>A bank app shows another customer's balance</td>
+<td>Loss of customer trust, regulator action</td>
+</tr>
+<tr>
+<td>An e-commerce sale page crashes at 12:00 on sale day</td>
+<td>Lost sales worth crores in one hour</td>
+</tr>
+<tr>
+<td>A hospital app records the wrong dose unit</td>
+<td>Risk to a patient's life</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is also a simple money rule: <strong>the later a bug is found, the more it costs to fix.</strong></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Bug found during</th>
+<th>Relative cost to fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement review</td>
+<td>1× (change a sentence)</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>~5× (change code)</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>~10× (change code, retest, re-deploy to QA)</td>
+</tr>
+<tr>
+<td>Production (live)</td>
+<td>30–100× (hotfix, customer support, data correction, reputation)</td>
+</tr>
+</tbody>
+</table></div>
+<p>That is why testers are now involved from the very first requirement meeting, not only at the end. This is called <strong>shift-left testing</strong>.</p>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: a jewellery ERP</p>
+<p>The story says: "Staff incentive = 1% of the sale amount." The tester asks in the review meeting: <em>Is the sale amount before or after GST? Before or after discount? What if the bill is cancelled the next day? Is the incentive for the salesperson or for the cashier who billed it?</em> Four questions in a 30-minute meeting prevent four bugs that would each take days to find and fix after release.</p>
+</div>
+<h2 id="what-does-a-tester-do-all-day">What does a tester do all day?</h2>
+<p>A typical day for a tester in an Agile team:</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10:00</td>
+<td><strong>Daily stand-up</strong> (15 min): what I tested yesterday, what I test today, what is blocking me</td>
+</tr>
+<tr>
+<td>10:15</td>
+<td>Retest bugs that developers fixed yesterday</td>
+</tr>
+<tr>
+<td>11:00</td>
+<td>Test a new story: run the test cases, explore around them</td>
+</tr>
+<tr>
+<td>13:00</td>
+<td>Lunch</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Report the bugs found, with steps, screenshots and network details</td>
+</tr>
+<tr>
+<td>15:00</td>
+<td><strong>Refinement meeting</strong>: read the next sprint's stories and ask questions</td>
+</tr>
+<tr>
+<td>16:00</td>
+<td>Write test cases for the next stories</td>
+</tr>
+<tr>
+<td>17:00</td>
+<td>Run the regression checklist on the build that will go to UAT</td>
+</tr>
+<tr>
+<td>18:00</td>
+<td>Send the daily status: what was tested, bugs found, what is pending</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="manual-testing-and-automation-testing">Manual testing and automation testing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Manual testing</th>
+<th>Automation testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who runs the test</td>
+<td>A person, using the application</td>
+<td>A program (Selenium, Playwright)</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>New features, exploring, usability, one-time checks</td>
+<td>Regression: the same checks on every build</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slow for repeated checks</td>
+<td>Very fast once written</td>
+</tr>
+<tr>
+<td>Finds</td>
+<td>New, unexpected bugs</td>
+<td>Bugs in things that used to work</td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>Testing knowledge</td>
+<td>Testing knowledge <strong>plus</strong> programming</td>
+</tr>
+</tbody>
+</table></div>
+<p>Automation does not replace manual testing; it replaces <strong>repetition</strong>. Every good automation tester is first a good manual tester, because a program can only check what a person decided to check. That is why this course comes before the Selenium and Playwright courses.</p>
+<h2 id="words-you-must-use-correctly">Words you must use correctly</h2>
+<p>Interviewers check these words on purpose. Use them correctly from day one.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Error (mistake)</strong></td>
+<td>A human action that is wrong</td>
+<td>The developer typed <code>&gt;</code> instead of <code>&gt;=</code></td>
+</tr>
+<tr>
+<td><strong>Defect / bug</strong></td>
+<td>The fault in the code or document caused by the error</td>
+<td>The check <code>amount &gt; 200000</code> is in the code</td>
+</tr>
+<tr>
+<td><strong>Failure</strong></td>
+<td>What the user sees when the defect runs</td>
+<td>A bill of exactly ₹2,00,000 in cash is allowed, though the law says it must be blocked</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>"Are we building the product right?" Checking documents and work against the specification, often without running the code (reviews, walkthroughs)</td>
+<td>Reviewing the requirement and the design</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>"Are we building the right product?" Running the software to see that it meets the user's real need</td>
+<td>Testing the billing screen with real-like bills</td>
+</tr>
+<tr>
+<td><strong>QA (Quality Assurance)</strong></td>
+<td>Improving the <strong>process</strong> so fewer defects are made</td>
+<td>Code review rules, definition of done, checklists</td>
+</tr>
+<tr>
+<td><strong>QC (Quality Control)</strong></td>
+<td>Checking the <strong>product</strong> to find defects</td>
+<td>Running test cases, reporting bugs</td>
+</tr>
+<tr>
+<td><strong>Testing</strong></td>
+<td>A QC activity: executing the software to find defects and give information</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">One sentence to remember</p>
+<p>A human makes an <strong>error</strong>, which leaves a <strong>defect</strong> in the code, which causes a <strong>failure</strong> when the user runs it.</p>
+</div>
+<h2 id="qualities-of-a-good-tester">Qualities of a good tester</h2>
+<ul>
+<li><strong>Curious:</strong> "What happens if…?" is your most useful question.</li>
+<li><strong>Detail-minded:</strong> ₹1,99,999.99 and ₹2,00,000 are different test cases.</li>
+<li><strong>A clear writer:</strong> a bug report a developer can reproduce in one try.</li>
+<li><strong>A user's mind:</strong> you think like a cashier who is in a hurry, not like the developer.</li>
+<li><strong>Diplomatic:</strong> you report the bug, not the person. "The total is wrong when…" never "You made a mistake".</li>
+<li><strong>Business knowledge:</strong> a tester who understands GST, old-gold exchange or EMI finds bugs others miss.</li>
+</ul>
+<h2 id="practice-task">Practice task</h2>
+<p>Open any shopping website you use, and in 20 minutes write down:</p>
+<ol>
+<li>Five things the <strong>Search</strong> box should do (the requirement half).</li>
+<li>Ten unusual inputs you would try in it (the finding-problems half). For example: a 300-character text, only spaces, an emoji, <code>&lt;script&gt;</code>, a product code, a misspelled word.</li>
+</ol>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is software testing?</p>
+<p>"Testing is the process of checking that the software meets the requirements and the user's needs, and finding defects before release. It gives the team information about the quality and the risk of releasing."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Why is testing needed?</p>
+<p>"Because people make mistakes. Testing finds them early, when they are cheap to fix; it protects the company's money and reputation, and gives confidence that the product is ready."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is the difference between error, defect and failure?</p>
+<p>"An error is a human mistake, a defect is the fault it leaves in the code, and a failure is the wrong behaviour the user sees when that code runs."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Verification vs validation?</p>
+<p>"Verification asks 'are we building it right?': reviews of documents and design against the specification. Validation asks 'are we building the right thing?': running the software against the user's need."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: QA vs QC?</p>
+<p>"QA improves the process to prevent defects; QC checks the product to find them. Testing is part of QC."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="before-you-start.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Before you start: set up your tester&#x27;s toolkit</b></a><a href="sdlc.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>SDLC: how software is built, and where the tester fits</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

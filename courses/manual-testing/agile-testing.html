@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing in Agile and Scrum · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 17 of the free Manual Testing: Beginner to Advanced course: Testing in Agile and Scrum. How testing really works in a 2-week sprint: the Scrum roles and events, the tester&#x27;s work each day, Definition of Ready and Done, three amigos, shift-left and where automation fits.">
+  <meta name="description" content="How testing really works in a 2-week sprint: the Scrum roles and events, the tester&#x27;s work each day, Definition of Ready and Done, three amigos, shift-left and where automation fits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing" aria-current="page"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="agile-testing">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 17</li></ol></nav>
+    <p class="kicker">Module 17 of 22 · Part 4 · Testing in real projects · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Testing in Agile and Scrum</h1>
+    <p class="lesson-sum">How testing really works in a 2-week sprint: the Scrum roles and events, the tester&#x27;s work each day, Definition of Ready and Done, three amigos, shift-left and where automation fits.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#scrum-in-two-minutes">Scrum in two minutes</a></li><li><a href="#the-scrum-events-and-what-the-tester-does">The Scrum events and what the tester does</a></li><li><a href="#a-testers-2-week-sprint-day-by-day">A tester&#x27;s 2-week sprint, day by day</a></li><li><a href="#definition-of-ready-dor-and-definition-of-done-dod">Definition of Ready (DoR) and Definition of Done (DoD)</a></li><li><a href="#three-amigos">Three amigos</a></li><li><a href="#shift-left-and-shift-right">Shift-left and shift-right</a></li><li><a href="#the-testing-pyramid">The testing pyramid</a></li><li><a href="#agile-testing-quadrants-simple-view">Agile testing quadrants (simple view)</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="scrum-in-two-minutes">Scrum in two minutes</h2>
+<p>Most IT teams today work in <strong>Scrum</strong>, a form of Agile. Work is done in <strong>sprints</strong> of 1–4 weeks (usually 2). At the end of each sprint the team has a working, tested increment of the product.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product owner (PO)</strong></td>
+<td>Owns the product backlog, decides priorities, accepts stories</td>
+</tr>
+<tr>
+<td><strong>Scrum master</strong></td>
+<td>Runs the process, removes blockers, protects the team</td>
+</tr>
+<tr>
+<td><strong>Development team</strong></td>
+<td>Developers, testers, designers: everyone who builds and tests. There is no "QA team" separate from it</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product backlog</strong></td>
+<td>All the work wanted for the product, in priority order</td>
+</tr>
+<tr>
+<td><strong>Sprint backlog</strong></td>
+<td>The stories the team committed to in this sprint, with tasks</td>
+</tr>
+<tr>
+<td><strong>Increment</strong></td>
+<td>The working, tested product at the end of the sprint</td>
+</tr>
+<tr>
+<td><strong>Epic → Story → Task/Sub-task</strong></td>
+<td>A big feature, split into stories (fit in one sprint), split into tasks (dev, test, review)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-scrum-events-and-what-the-tester-does">The Scrum events and what the tester does</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>When / length</th>
+<th>The tester's job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Backlog refinement (grooming)</strong></td>
+<td>Mid-sprint, 1–2 h</td>
+<td>Read upcoming stories, ask questions, make acceptance criteria testable, estimate testing effort</td>
+</tr>
+<tr>
+<td><strong>Sprint planning</strong></td>
+<td>Day 1, 2–4 h</td>
+<td>Help choose what fits; create testing sub-tasks with hours; flag risky stories</td>
+</tr>
+<tr>
+<td><strong>Daily stand-up</strong></td>
+<td>Every day, 15 min</td>
+<td>Yesterday / today / blockers ("BUG-2041 blocks 5 cases; QA environment slow since morning")</td>
+</tr>
+<tr>
+<td><strong>Sprint review (demo)</strong></td>
+<td>Last day, 1 h</td>
+<td>Show tested stories; mention known issues honestly</td>
+</tr>
+<tr>
+<td><strong>Retrospective</strong></td>
+<td>Last day, 1 h</td>
+<td>What went well, what didn't, one improvement (e.g. "stories arrive in QA on day 9: let's merge smaller pieces earlier")</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-testers-2-week-sprint-day-by-day">A tester's 2-week sprint, day by day</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Days</th>
+<th>Testing work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sprint planning; testing sub-tasks; questions on stories</td>
+</tr>
+<tr>
+<td>1–3</td>
+<td>Test scenarios and test cases while developers build; prepare test data; review unit test coverage of risky logic with developers</td>
+</tr>
+<tr>
+<td>3–8</td>
+<td>Stories arrive in QA one by one: smoke, test, report bugs, retest, exploratory sessions</td>
+</tr>
+<tr>
+<td>8–9</td>
+<td>Regression of affected areas (manual + automated suite)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Close stories that meet the Definition of Done; report what's left</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sprint review demo, retrospective; refinement of next sprint's stories</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">The 'mini-waterfall' trap</p>
+<p>If developers hand all stories to QA on day 9, the tester has 1 day to test 2 weeks of work. Ask in planning and retros for <strong>small stories</strong> that reach QA early, and test each story as soon as it's ready. Raise it as a risk early, not on day 10.</p>
+</div>
+<h2 id="definition-of-ready-dor-and-definition-of-done-dod">Definition of Ready (DoR) and Definition of Done (DoD)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Definition of Ready (story can enter a sprint)</th>
+<th>Definition of Done (story is complete)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clear user story and acceptance criteria</td>
+<td>Code complete and peer-reviewed</td>
+</tr>
+<tr>
+<td>Designs/mock-ups attached</td>
+<td>Unit tests written and passing</td>
+</tr>
+<tr>
+<td>Dependencies known</td>
+<td><strong>All acceptance criteria tested and passed</strong></td>
+</tr>
+<tr>
+<td>Estimated by the team, including testing</td>
+<td>No open critical/major bugs for the story</td>
+</tr>
+<tr>
+<td>Testable: QA questions answered</td>
+<td>Regression of the affected area done</td>
+</tr>
+<tr>
+<td></td>
+<td>Accepted by the product owner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Testers help define both, and are often the people who say "this story is not Ready" or "this story is not Done".</p>
+<h2 id="three-amigos">Three amigos</h2>
+<p>Before or during refinement, three people look at a story together: <strong>business</strong> (PO/BA: what is the need?), <strong>development</strong> (how will we build it?), <strong>testing</strong> (what could go wrong? how will we know it works?). Fifteen minutes of three amigos prevents days of rework.</p>
+<h2 id="shift-left-and-shift-right">Shift-left and shift-right</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Shift-left (test earlier)</th>
+<th>Shift-right (learn from production)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Review requirements and designs</td>
+<td>Monitor errors and performance in production</td>
+</tr>
+<tr>
+<td>Write tests before or while code is written</td>
+<td>Analyse production bugs and user feedback</td>
+</tr>
+<tr>
+<td>Test APIs before the UI is ready</td>
+<td>Feature flags and gradual roll-outs</td>
+</tr>
+<tr>
+<td>Developers run unit and integration tests</td>
+<td>A/B testing, beta programs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-testing-pyramid">The testing pyramid</h2>
+<div class="hl"><pre><span></span><code>          /\        UI / end-to-end tests: few, slow, valuable for main flows
+         /  \
+        /----\      API / service / integration tests: more, fast
+       /      \
+      /--------\    Unit tests: many, very fast, written by developers
+</code></pre></div>
+
+<p>Automate mostly at the bottom and middle; keep UI automation for the important user flows; keep manual and exploratory testing for new and complex behaviour. You'll use this pyramid in the Selenium and Playwright courses.</p>
+<h2 id="agile-testing-quadrants-simple-view">Agile testing quadrants (simple view)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Supports the team (guides development)</th>
+<th>Critiques the product (finds problems)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Business-facing</strong></td>
+<td>Story tests, examples, prototypes</td>
+<td>Exploratory, usability, UAT</td>
+</tr>
+<tr>
+<td><strong>Technology-facing</strong></td>
+<td>Unit and component tests</td>
+<td>Performance, security, compatibility</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>Take one feature (for example <strong>"Customers can save their favourite items"</strong>). Write it as an epic with 3 stories, add acceptance criteria to one story, write a Definition of Done checklist for the team, and list what you'd say in the stand-up on day 5 if one story was blocked.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is the role of a tester in Scrum?</p>
+<p>"A tester is part of the development team: I take part in refinement and planning, make acceptance criteria testable, design tests early, test stories as soon as they're ready, run regression, and help decide when a story meets the Definition of Done."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What happens in sprint planning, daily stand-up and retrospective?</p>
+<p>"Planning chooses and breaks down the sprint's stories with estimates; the stand-up is a 15-minute sync on progress and blockers; the retrospective reviews how the team worked and picks improvements."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is the Definition of Done?</p>
+<p>"The shared checklist a story must meet to be complete: code reviewed, unit tests passing, acceptance criteria tested and passed, no open critical bugs, regression done, and accepted by the product owner."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you test when there is little documentation in Agile?</p>
+<p>"I rely on the acceptance criteria, talk to the PO and developers early (three amigos), use the designs, ask questions in refinement and record the answers in the story, and use exploratory testing to learn the behaviour."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="execution-and-reporting.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Test execution, daily status and the test summary report</b></a><a href="web-and-mobile-testing.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Web and mobile application testing</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

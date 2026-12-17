@@ -18,13 +18,15 @@ The site is also built as a **practice target for test automation**: every eleme
 3. [Project structure](#project-structure)
 4. [Run it locally](#run-it-locally)
 5. [Deploy to GitHub Pages](#deploy-to-github-pages)
-6. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-7. [Form rules (validation)](#form-rules-validation)
-8. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-9. [Test scenarios to practise](#test-scenarios-to-practise)
-10. [Customising the content](#customising-the-content)
-11. [Accessibility and browser support](#accessibility-and-browser-support)
-12. [Author](#author)
+6. [Courses, Languages and Notes](#courses-languages-and-notes)
+7. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
+8. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+9. [Form rules (validation)](#form-rules-validation)
+10. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+11. [Test scenarios to practise](#test-scenarios-to-practise)
+12. [Customising the content](#customising-the-content)
+13. [Accessibility and browser support](#accessibility-and-browser-support)
+14. [Author](#author)
 
 ---
 
@@ -40,6 +42,9 @@ The site is also built as a **practice target for test automation**: every eleme
 | **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
 | **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
 | **Contact** | Contact details and a contact form that emails the message to me |
+| **Courses** (`courses/`) | Free courses from zero to job-ready. **Manual Testing: Beginner to Advanced** is live (22 modules); **Selenium with Java** and **Playwright with TypeScript** are being written |
+| **Languages** (`languages/`) | Java, TypeScript, JavaScript and Python taught for testers (being written) |
+| **Notes** (`notes/`) | Study notes for sale: the index of each is free to read; the full notes unlock for a "Read online" or "Read + download" price |
 
 Other features: sticky navigation that highlights the current section, mobile menu, back-to-top button, light and dark themes (follows the device setting).
 
@@ -50,6 +55,8 @@ Other features: sticky navigation that highlights the current section, mobile me
 - **HTML, CSS and plain JavaScript**: no framework, no build step, no npm packages
 - **Fonts:** Inter and Inter Tight from Google Fonts
 - **Contact form delivery:** [FormSubmit](https://formsubmit.co), a free form-to-email service (no account, no server code)
+- **Courses and lessons:** written in Markdown, turned into static pages by `tools/build.py` (Python, with the `markdown` and `pygments` packages)
+- **Notes payments:** [Instamojo](https://www.instamojo.com) payment links
 - **Hosting:** GitHub Pages (free)
 
 ---
@@ -58,15 +65,31 @@ Other features: sticky navigation that highlights the current section, mobile me
 
 ```
 My-Portfolio/
-├── index.html            All page content and sections
+├── index.html                 The portfolio page (all sections)
+├── courses/                   Built pages: course list, each course, each module   (generated)
+├── languages/                 Built pages: language list                           (generated)
+├── notes/                     Built pages: notes list and one page per notes       (generated)
+├── content/                   The source you edit
+│   ├── courses.json           Course list: title, summary, what you learn, who it's for
+│   ├── courses/manual-testing/01-…md … 22-…md   One Markdown file per module
+│   ├── languages.json         Language list
+│   └── notes.json             Notes: prices, index, what's inside, status
+├── tools/
+│   └── build.py               Turns content/ into the courses/, languages/ and notes/ pages
 ├── css/
-│   └── style.css         Styles, light/dark theme, responsive layout
+│   ├── style.css              Portfolio styles, light/dark theme, responsive layout
+│   ├── learn.css              Courses, lessons and notes styles
+│   └── code.css               Code colours                                         (generated)
 ├── js/
-│   └── main.js           Menu, filters, dialog, tabs, copy buttons, contact form logic
+│   ├── main.js                Portfolio: menu, filters, dialog, tabs, contact form
+│   ├── learn.js               Courses and notes: menu, copy buttons, filters, unlock pop-up
+│   └── payment-links.js       Instamojo links for each notes (edit this to start selling)
 ├── img/
-│   └── gopi-portrait.jpg Photo in the hero section
+│   └── gopi-portrait.jpg      Photo in the hero section
 └── README.md
 ```
+
+Files marked *generated* are made by `tools/build.py`. Edit `content/`, then build.
 
 ---
 
@@ -96,6 +119,96 @@ npx serve .
 3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and folder `/ (root)`. Click **Save**.
 4. After a minute or two the site is live at **https://gopireddy146.github.io/My-Portfolio/**.
 5. Every new push to `main` updates the live site automatically.
+
+---
+
+## Courses, Languages and Notes
+
+### What's live
+
+| Section | Status |
+|---|---|
+| Manual Testing: Beginner to Advanced | **Live**: 22 modules in 5 parts, about 11 hours of reading |
+| Selenium with Java: Zero to Framework | Being written (setup and downloads first, then Java, WebDriver, TestNG, POM, JDBC, REST Assured, Jenkins, interviews) |
+| Playwright with TypeScript: Zero to Senior | Being written (setup and downloads first, then TypeScript, locators, fixtures, API, mocking, UI/UX checks, framework, CI, AI) |
+| Languages: Java, TypeScript, JavaScript, Python | Being written |
+| Notes | 8 notes ready to sell, 4 being written |
+
+### The Manual Testing course
+
+| Part | Modules |
+|---|---|
+| 1 · Foundations | Before you start (tool setup with download buttons) · What is testing · SDLC · STLC · 7 principles and key terms |
+| 2 · Requirements and test design | Requirements, user stories, RTM · Test levels · Functional testing types · Non-functional testing · Test design techniques · Test scenarios and test cases |
+| 3 · Planning, execution and defects | Test plan and estimation · Test data and environments · Defect life cycle, severity and priority · Bug reports · Execution, daily status and summary report |
+| 4 · Testing in real projects | Agile and Scrum · Web and mobile testing · API testing with Postman · Database testing with SQL |
+| 5 · Career | Capstone project (story to sign-off) · Interview preparation |
+
+Every module has: plain-English explanations, real-time examples from real projects (mostly a jewellery billing ERP, plus shopping and banking apps), tables, worked examples, a practice task and interview questions with model answers. Tool setup comes **before** the topics, with download buttons to the official sites.
+
+### Add or change a lesson
+
+1. Edit or add a Markdown file in `content/courses/<course>/`. Files are shown in name order (`01-…`, `02-…`).
+2. Start the file with:
+
+   ```markdown
+   ---
+   title: Module title
+   summary: One line shown in the course outline
+   part: Part 2 · Requirements and test design
+   minutes: 25
+   ---
+   ```
+
+3. Extras you can use in the text:
+
+   | Write | You get |
+   |---|---|
+   | `!!! example "Real-time example"` then indented text | A red example box (also `tip`, `warning`, `info`, `interview`) |
+   | `[Download Postman](https://www.postman.com/downloads/){.dl}` | A download button |
+   | ` ```sql ` … ` ``` ` | A code block with colours and a Copy button |
+   | `- [x] item` | A ticked checklist item |
+
+4. Build and check:
+
+   ```bash
+   pip install markdown pygments
+   python tools/build.py
+   python -m http.server 8000      # open http://localhost:8000/courses/
+   ```
+
+5. Commit the changed `content/` files **and** the built pages, then push.
+
+### Notes pages
+
+`content/notes.json` holds each notes' title, subject, prices (`read_price`, `download_price`), the free **index**, "what you get", and `status` (`ready` or `soon`). Only the index and description are on the site. **The full notes are never put in this repository**, because everything here is public.
+
+---
+
+## Selling the notes with Instamojo
+
+GitHub Pages can't take payments or hide pages, so Instamojo takes the payment and delivers the notes.
+
+**For each notes, create two Instamojo products:**
+
+| Product | Price | What Instamojo delivers after payment |
+|---|---|---|
+| "<Notes name> – Read online" | The `read_price` (e.g. ₹90) | A **view-only Google Drive link** to the PDF |
+| "<Notes name> – Read + download" | The `download_price` (e.g. ₹160) | The **PDF file** (plus practice files) |
+
+**Make the read-only link:** upload the PDF to Google Drive → Share → *Anyone with the link: Viewer* → Settings (gear) → untick *"Viewers and commenters can see the option to download, print, and copy"*. Put this link in the "Read online" product's delivery message.
+
+**Connect the buttons:** open `js/payment-links.js` (you can edit it on GitHub in the browser) and paste each product's link:
+
+```js
+'sql-for-testers': { read: 'https://imjo.in/AbC123', download: 'https://imjo.in/XyZ789' },
+```
+
+Commit. No rebuild is needed. Until a link is filled in, its button says *"Payment link coming soon"* and the pop-up offers buying by email.
+
+To change a price, edit `content/notes.json`, run `python tools/build.py`, update the Instamojo product price to match, and push.
+
+> A view-only link can still be shared by a buyer. Watermarking the PDFs with your name and site helps discourage sharing.
 
 ---
 
@@ -399,6 +512,7 @@ These parts are **sample content** and should be replaced with real details in `
 - **Experience** timeline (roles, companies, dates, bullet points)
 - **Projects** cards and their details (the `<template id="details-…">` blocks)
 - **LinkedIn** and **GitHub** links in the Contact section and footer (currently placeholders `linkedin.com/in/your-profile` and `github.com/your-username`)
+- The **index of each existing notes** in `content/notes.json`: currently a section-level outline; replace it with the exact topic list from each PDF
 - The note *"Sample content: the experience and project details are placeholders…"* under the hero (delete it once real details are in)
 - Photo: replace `img/gopi-portrait.jpg` (keep the same name, or update the `src` in the hero)
 

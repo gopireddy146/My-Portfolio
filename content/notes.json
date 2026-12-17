@@ -1,0 +1,335 @@
+[
+  {
+    "slug": "playwright-beginner-to-senior",
+    "title": "Playwright: Beginner to Senior Handbook",
+    "subject": "Playwright",
+    "size": "60 topics · project · interview questions",
+    "color": "#2f5fbf",
+    "status": "ready",
+    "read_price": 149,
+    "download_price": 249,
+    "extra": "The GoldBill practice project (49 tests)",
+    "summary": "60 Playwright topics from first install to senior level, each with the real problems seniors meet and how they solve them, plus a full 49-test project.",
+    "inside": [
+      "60 topics, each explained in plain English with a working example",
+      "A \"real problems and how seniors solve them\" note for every topic",
+      "The 8-step method for a failing test, and 15 error messages explained",
+      "40 real problems from real projects, with the fix for each",
+      "A 49-test project on the GoldBill practice app, built step by step",
+      "Interview questions with model answers"
+    ],
+    "index": [
+      {"title": "Topics 1–60: Playwright from install to senior level", "items": ["Install and first test", "Locators, actions and checks", "Waiting the right way", "Fixtures, sign-in once and test data", "API testing and network mocking", "Page objects and framework design", "Reports, CI and stable tests", "Playwright with AI: test agents and MCP"]},
+      {"title": "When a test fails: the 8-step method"},
+      {"title": "15 error messages explained"},
+      {"title": "A complete example: 12 red tests, 8 bugs"},
+      {"title": "40 real problems and how seniors solve them"},
+      {"title": "The project, step by step", "items": ["Prepare", "Sign in", "Page objects and components", "Fixtures", "Sign-in tests", "Billing tests", "Bills list", "Incentives", "API and network", "Journey, quality and phone", "The fire drill", "Pipeline and stability"]},
+      {"title": "Interview questions"}
+    ]
+  },
+  {
+    "slug": "typescript-beginner-handbook",
+    "title": "TypeScript for Playwright: Beginner Handbook",
+    "subject": "TypeScript",
+    "size": "45 topics · course project",
+    "color": "#2f74c0",
+    "status": "ready",
+    "read_price": 99,
+    "download_price": 179,
+    "extra": "The course project files",
+    "summary": "All 45 TypeScript topics a Playwright tester needs, each explained: what it is, why you need it, how to write it, when to use it, a common mistake and a Playwright example.",
+    "inside": [
+      "45 topics from the first line of code to advanced types",
+      "For every topic: what, why, how, when, a common mistake",
+      "An \"In Playwright\" example for every topic",
+      "A practice task for every topic",
+      "The course project to practise on"
+    ],
+    "index": [
+      {"title": "Getting started: variables, types and printing"},
+      {"title": "Functions, arrays, objects and loops"},
+      {"title": "Async code: promises, async and await"},
+      {"title": "Modules: import and export"},
+      {"title": "Interfaces, union types and optional values"},
+      {"title": "Classes, inheritance and access modifiers (page objects)"},
+      {"title": "Generics and utility types"},
+      {"title": "Tooling: tsc, configuration and linting"}
+    ]
+  },
+  {
+    "slug": "typescript-study-plan",
+    "title": "TypeScript for Playwright: Study Plan",
+    "subject": "TypeScript",
+    "size": "45-topic plan",
+    "color": "#3a6fa8",
+    "status": "ready",
+    "read_price": 49,
+    "download_price": 89,
+    "extra": "Printable plan with tick boxes",
+    "summary": "A topic-by-topic plan for learning TypeScript for Playwright, with a \"where it helps in Playwright\" column for every topic.",
+    "inside": [
+      "45 topics in learning order",
+      "\"Where it helps in Playwright\" for every topic",
+      "What to practise after each topic"
+    ],
+    "index": [
+      {"title": "How to use the plan"},
+      {"title": "Basics"},
+      {"title": "Functions and data"},
+      {"title": "Async code"},
+      {"title": "Types and interfaces"},
+      {"title": "Classes and page objects"},
+      {"title": "Advanced types"},
+      {"title": "Final project"}
+    ]
+  },
+  {
+    "slug": "sql-for-testers",
+    "title": "SQL for Testers: Study Plan and Notes",
+    "subject": "SQL",
+    "size": "30 topics · 6-week plan",
+    "color": "#1d2f4f",
+    "status": "ready",
+    "read_price": 90,
+    "download_price": 160,
+    "extra": "The practice database",
+    "summary": "A 6-week plan and 30 SQL topics explained for testers: how to check what the screen saved, find duplicates and orphans, and verify totals and reports.",
+    "inside": [
+      "A 6-week plan, about one hour a day",
+      "30 topics, each with an \"In testing\" situation from a billing app",
+      "A database health-check query you can run after every build",
+      "Interview questions with short answers",
+      "A practice database"
+    ],
+    "index": [
+      {"title": "The 6-week study plan"},
+      {"title": "Reading data: SELECT, WHERE, ORDER BY"},
+      {"title": "Summaries: COUNT, SUM, GROUP BY, HAVING"},
+      {"title": "Joins: INNER, LEFT, finding orphans"},
+      {"title": "Changing data: INSERT, UPDATE, DELETE"},
+      {"title": "Subqueries and CTEs"},
+      {"title": "Window functions: ranking and running totals"},
+      {"title": "Database testing checklist (CRUD, duplicates, totals)"},
+      {"title": "Interview questions"}
+    ]
+  },
+  {
+    "slug": "api-testing",
+    "title": "API Testing: Study Plan and Notes",
+    "subject": "API Testing",
+    "size": "30 topics · Postman then Playwright",
+    "color": "#7a3e00",
+    "status": "ready",
+    "read_price": 90,
+    "download_price": 160,
+    "extra": "The Postman collection and practice app",
+    "summary": "30 API testing topics: first by hand in Postman, then automated with Playwright, using a real practice API.",
+    "inside": [
+      "A study plan, about one hour a day",
+      "30 topics from HTTP basics to automated API tests",
+      "Postman first, then the same checks in Playwright",
+      "A Postman collection and the GoldBill practice app"
+    ],
+    "index": [
+      {"title": "The study plan"},
+      {"title": "How APIs work: HTTP, methods, status codes, JSON"},
+      {"title": "Postman: requests, variables, environments, tests"},
+      {"title": "Authentication and tokens"},
+      {"title": "Negative, boundary and schema checks"},
+      {"title": "API tests in Playwright"},
+      {"title": "Mocking and contract ideas"},
+      {"title": "Interview questions"}
+    ]
+  },
+  {
+    "slug": "python-for-playwright",
+    "title": "Python for Playwright: Study Plan and Notes",
+    "subject": "Python",
+    "size": "50 topics · Python vs TypeScript",
+    "color": "#2b5b84",
+    "status": "ready",
+    "read_price": 99,
+    "download_price": 179,
+    "extra": "Practice files",
+    "summary": "50 topics to write Playwright tests in Python with pytest, plus a side-by-side Python vs TypeScript comparison.",
+    "inside": [
+      "50 topics in learning order",
+      "Playwright with pytest: fixtures, markers, parametrize",
+      "A Python vs TypeScript comparison for the same tests",
+      "Practice files"
+    ],
+    "index": [
+      {"title": "Python basics for testers"},
+      {"title": "Functions, classes and modules"},
+      {"title": "pytest essentials"},
+      {"title": "Playwright for Python: locators, actions, checks"},
+      {"title": "Fixtures, data and page objects"},
+      {"title": "API and network in Python"},
+      {"title": "Python vs TypeScript: the same tests side by side"}
+    ]
+  },
+  {
+    "slug": "python-ai-ml",
+    "title": "Python with AI and ML: Study Plan and Notes",
+    "subject": "Python",
+    "size": "40 topics",
+    "color": "#35617f",
+    "status": "ready",
+    "read_price": 99,
+    "download_price": 179,
+    "extra": "Practice files",
+    "summary": "40 topics from Python basics to machine learning and AI for testing, explained for a tester who has never used Python.",
+    "inside": [
+      "A study plan, about one hour a day",
+      "40 topics: Python, data handling, machine learning, AI for testing",
+      "A working example and a task for every topic",
+      "Practice files"
+    ],
+    "index": [
+      {"title": "The study plan"},
+      {"title": "Python basics"},
+      {"title": "Working with data: files, CSV, pandas"},
+      {"title": "Machine learning basics"},
+      {"title": "AI for testers: using and testing AI features"}
+    ]
+  },
+  {
+    "slug": "playwright-ai-day-by-day-plan",
+    "title": "Playwright and AI: Day-by-Day Plan",
+    "subject": "Playwright",
+    "size": "168 days · 28 weeks",
+    "color": "#3d4a8f",
+    "status": "ready",
+    "read_price": 49,
+    "download_price": 89,
+    "extra": "Printable plan with a tick box for every day",
+    "summary": "From your first line of TypeScript to automation with AI in 168 days: every day says what to revise for 10 minutes, what to learn for 30 and what to do for 20.",
+    "inside": [
+      "168 days in 28 weeks, one hour a day",
+      "Every day: revise (10 min), learn (30 min), task (20 min)",
+      "A practice day at the end of every week",
+      "A goal for every phase, so you know when you are done"
+    ],
+    "index": [
+      {"title": "How to use this plan"},
+      {"title": "Weeks 1–4: TypeScript and your tools"},
+      {"title": "Weeks 5–10: Playwright core"},
+      {"title": "Weeks 11–14: API testing"},
+      {"title": "Weeks 15–16: SQL essentials"},
+      {"title": "Weeks 17–22: Build a real framework"},
+      {"title": "Weeks 23–25: Senior skills"},
+      {"title": "Weeks 26–27: AI for automation"},
+      {"title": "Week 28: Your real project"},
+      {"title": "After the plan"}
+    ]
+  },
+  {
+    "slug": "manual-testing",
+    "title": "Manual Testing: Complete Notes",
+    "subject": "Manual Testing",
+    "size": "22 chapters · templates · 100+ questions",
+    "color": "#b3261e",
+    "status": "soon",
+    "read_price": 90,
+    "download_price": 160,
+    "extra": "Excel templates: test cases, bug report, RTM, test plan",
+    "summary": "The complete Manual Testing course as one printable PDF, plus ready-to-use templates and extra interview questions for revision.",
+    "inside": [
+      "All 22 chapters of the Manual Testing course in one PDF",
+      "Excel templates: test cases, bug report, traceability matrix, test plan",
+      "100+ interview questions with answers",
+      "One-page revision sheet per chapter"
+    ],
+    "index": [
+      {"title": "Foundations: testing, SDLC, STLC, principles"},
+      {"title": "Requirements, test levels and testing types"},
+      {"title": "Test design techniques and test cases"},
+      {"title": "Test plans, test data, defects and reports"},
+      {"title": "Agile, web, mobile, API and database testing"},
+      {"title": "Capstone project and interview preparation"}
+    ]
+  },
+  {
+    "slug": "selenium-java",
+    "title": "Selenium with Java: Complete Notes",
+    "subject": "Selenium",
+    "size": "Setup to framework",
+    "color": "#2e7d32",
+    "status": "soon",
+    "read_price": 149,
+    "download_price": 249,
+    "extra": "A ready Maven framework project",
+    "summary": "Selenium WebDriver with Java from installation to a hybrid framework: TestNG, Page Object Model, data-driven tests, reports, Jenkins and interview questions.",
+    "inside": [
+      "Installation guide with every download link",
+      "Core Java topics with their use in Selenium",
+      "WebDriver, locators, waits and tricky elements",
+      "TestNG, POM, data-driven and hybrid frameworks",
+      "A ready Maven framework project",
+      "Interview questions and common coding programs"
+    ],
+    "index": [
+      {"title": "Setup: JDK, Eclipse, Maven, Selenium, TestNG"},
+      {"title": "Java for Selenium"},
+      {"title": "WebDriver essentials"},
+      {"title": "TestNG"},
+      {"title": "Framework design"},
+      {"title": "SQL with JDBC and API with REST Assured"},
+      {"title": "CI/CD: Git, Jenkins, Grid"},
+      {"title": "Interview preparation"}
+    ]
+  },
+  {
+    "slug": "java-for-testers",
+    "title": "Java for Testers: Complete Notes",
+    "subject": "Java",
+    "size": "Core Java for automation",
+    "color": "#c25e00",
+    "status": "soon",
+    "read_price": 99,
+    "download_price": 179,
+    "extra": "Practice programs",
+    "summary": "Core Java explained for testers: every topic with why it matters in automation and a Selenium example, plus the coding programs asked in interviews.",
+    "inside": [
+      "Every core Java topic a tester needs",
+      "Why and when each topic is used in Selenium",
+      "50 interview coding programs with solutions",
+      "Practice programs"
+    ],
+    "index": [
+      {"title": "Basics: variables, types, operators"},
+      {"title": "Control flow and loops"},
+      {"title": "Strings and arrays"},
+      {"title": "OOP: classes, inheritance, interfaces"},
+      {"title": "Collections"},
+      {"title": "Exceptions and files"},
+      {"title": "Interview coding programs"}
+    ]
+  },
+  {
+    "slug": "javascript-for-testers",
+    "title": "JavaScript for Testers: Complete Notes",
+    "subject": "JavaScript",
+    "size": "JavaScript for web testing",
+    "color": "#8a6d00",
+    "status": "soon",
+    "read_price": 90,
+    "download_price": 160,
+    "extra": "Practice scripts",
+    "summary": "The JavaScript a tester meets every day: in the browser console, in Postman test scripts, and in Cypress and Playwright tests.",
+    "inside": [
+      "JavaScript basics to promises",
+      "The DOM and the browser console for testers",
+      "Postman test scripts",
+      "Practice scripts"
+    ],
+    "index": [
+      {"title": "Values, operators and functions"},
+      {"title": "Arrays and objects"},
+      {"title": "Promises, async and await"},
+      {"title": "The DOM and the console"},
+      {"title": "JSON and Postman scripts"}
+    ]
+  }
+]

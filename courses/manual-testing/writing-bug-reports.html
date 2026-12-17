@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing bug reports developers can fix in one try · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 15 of the free Manual Testing: Beginner to Advanced course: Writing bug reports developers can fix in one try. The fields of a bug report, how to write a title, steps, expected and actual results, what evidence to attach, and a complete real example in Jira.">
+  <meta name="description" content="The fields of a bug report, how to write a title, steps, expected and actual results, what evidence to attach, and a complete real example in Jira.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports" aria-current="page"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="writing-bug-reports">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 15</li></ol></nav>
+    <p class="kicker">Module 15 of 22 · Part 3 · Planning, execution and defects · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Writing bug reports developers can fix in one try</h1>
+    <p class="lesson-sum">The fields of a bug report, how to write a title, steps, expected and actual results, what evidence to attach, and a complete real example in Jira.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-the-bug-report-is-your-most-important-work">Why the bug report is your most important work</a></li><li><a href="#before-you-report-5-checks">Before you report: 5 checks</a></li><li><a href="#the-fields-of-a-bug-report">The fields of a bug report</a></li><li><a href="#writing-a-good-title">Writing a good title</a></li><li><a href="#a-complete-example">A complete example</a></li><li><a href="#evidence-that-speeds-up-fixing">Evidence that speeds up fixing</a></li><li><a href="#tone">Tone</a></li><li><a href="#intermittent-bugs">Intermittent bugs</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-the-bug-report-is-your-most-important-work">Why the bug report is your most important work</h2>
+<p>Developers see your work mainly through your bug reports. A clear report is fixed quickly; a vague one bounces back as "not reproducible", wastes a day, and lowers trust in testing. <strong>The goal of a bug report is that a developer can reproduce the bug on the first try without asking you anything.</strong></p>
+<h2 id="before-you-report-5-checks">Before you report: 5 checks</h2>
+<ol>
+<li><strong>Reproduce it again.</strong> Can you make it happen twice? Note exactly when it does and doesn't.</li>
+<li><strong>Isolate it.</strong> Smallest steps and data that show it. Does it happen with another item, another user, another browser?</li>
+<li><strong>Check it's not a duplicate.</strong> Search Jira for the module and key words.</li>
+<li><strong>Check the requirement.</strong> Is this really wrong, or is it as designed? If unsure, ask, or report it and say so.</li>
+<li><strong>Collect evidence.</strong> Screenshot, short video, the Network response, console errors, build number.</li>
+</ol>
+<h2 id="the-fields-of-a-bug-report">The fields of a bug report</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Title / Summary</strong></td>
+<td>One line: <em>where</em> + <em>what goes wrong</em> + <em>when</em>. Searchable</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>QA / UAT, URL, build/version, browser and version, OS, device</td>
+</tr>
+<tr>
+<td><strong>Module / component</strong></td>
+<td>Billing › Discount</td>
+</tr>
+<tr>
+<td><strong>Severity and priority</strong></td>
+<td>Module 14</td>
+</tr>
+<tr>
+<td><strong>Pre-conditions</strong></td>
+<td>Role, data, settings needed</td>
+</tr>
+<tr>
+<td><strong>Steps to reproduce</strong></td>
+<td>Numbered, one action each, with exact data</td>
+</tr>
+<tr>
+<td><strong>Expected result</strong></td>
+<td>From the requirement (quote the AC if you can)</td>
+</tr>
+<tr>
+<td><strong>Actual result</strong></td>
+<td>What really happens, with exact numbers and messages</td>
+</tr>
+<tr>
+<td><strong>Evidence</strong></td>
+<td>Screenshot (marked), video, network response, logs</td>
+</tr>
+<tr>
+<td><strong>Linked story / test case</strong></td>
+<td>For traceability</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>Always / sometimes (e.g. 3 out of 10)</td>
+</tr>
+<tr>
+<td><strong>Assignee, sprint, labels</strong></td>
+<td>As per your team's rules</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="writing-a-good-title">Writing a good title</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Bad title</th>
+<th>Good title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Discount not working"</td>
+<td>"Billing: GST is calculated on the amount before discount"</td>
+</tr>
+<tr>
+<td>"Error on save"</td>
+<td>"Billing: 'Save bill' returns HTTP 500 when the bill has a stone item and UPI payment"</td>
+</tr>
+<tr>
+<td>"Report wrong"</td>
+<td>"Daily sales report: 'Last month' filter includes bills from the 1st of the current month"</td>
+</tr>
+<tr>
+<td>"Issue in login!!!"</td>
+<td>"Login: account is not locked after 5 wrong passwords"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-complete-example">A complete example</h2>
+<div class="admonition example">
+<p class="admonition-title">A real-style bug report</p>
+<p><strong>Summary:</strong> Billing: GST is calculated on making charges before the discount is applied</p>
+<p><strong>Environment:</strong> QA (erp-qa.example.com) · Build 4.2.0-118 · Chrome 131 · Windows 11 · User role: cashier</p>
+<p><strong>Priority:</strong> High · <strong>Severity:</strong> Major</p>
+<p><strong>Bug Summary</strong></p>
+<p>When a discount is applied to making charges, the bill applies the discount to the making charges, but GST is still calculated on the original (undiscounted) making charges. The customer is charged more GST than the law requires, on every discounted bill.</p>
+<p><strong>Steps to Reproduce</strong></p>
+<ol>
+<li>Log in to the ERP QA site with valid cashier credentials.</li>
+<li>Go to <strong>Billing › New bill</strong>.</li>
+<li>Add the item with barcode <strong>101245</strong> (making charges ₹10,000.00).</li>
+<li>Enter <strong>10</strong> in <strong>Discount %</strong> on making charges and press Tab.</li>
+<li>Look at the <strong>GST</strong> line in the bill summary.</li>
+</ol>
+<p><strong>Expected Result</strong></p>
+<ol>
+<li>Making charges after discount: ₹9,000.00.</li>
+<li>GST (3%) is calculated on the discounted amount: ₹270.00 (story RTL-18333, AC1).</li>
+</ol>
+<p><strong>Actual Result</strong></p>
+<ol>
+<li>Making charges after discount: ₹9,000.00 (correct).</li>
+<li>GST shows <strong>₹300.00</strong>: it is calculated on ₹10,000.00, the amount before the discount.</li>
+</ol>
+<p><strong>Attachments:</strong> <code>gst-before-discount.png</code> (GST line marked), <code>bill-calc-response.json</code> from the Network tab (<code>taxableAmount: 10000</code>)</p>
+<p><strong>Linked to:</strong> Story RTL-18333 · Test case TC_DISC_02</p>
+</div>
+<p>Notice: one problem per report, exact numbers, the requirement quoted, evidence that points to the cause (<code>taxableAmount: 10000</code> in the API response tells the developer it's a backend calculation, not a display problem).</p>
+<h2 id="evidence-that-speeds-up-fixing">Evidence that speeds up fixing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>When</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Screenshot with the problem marked</td>
+<td>Always</td>
+<td>Win+Shift+S, then draw a box/arrow</td>
+</tr>
+<tr>
+<td>Short video</td>
+<td>Multi-step or intermittent bugs</td>
+<td>Snipping Tool record / Cmd+Shift+5; 30–60 seconds</td>
+</tr>
+<tr>
+<td>Network request/response</td>
+<td>Wrong data, errors, slow calls</td>
+<td>DevTools → Network → right-click → Copy response, or save as HAR</td>
+</tr>
+<tr>
+<td>Console errors</td>
+<td>Buttons that do nothing, blank areas</td>
+<td>DevTools → Console → screenshot the red error</td>
+</tr>
+<tr>
+<td>Database query result</td>
+<td>Wrong saved data</td>
+<td>The SQL and its result (Module 20)</td>
+</tr>
+<tr>
+<td>Logs</td>
+<td>Server errors</td>
+<td>Ask the developer for the log at that time, or attach from the logs tool</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Never put real customer data or passwords in a bug report</p>
+<p>Mask mobile numbers, emails and card numbers in screenshots. Never write passwords in the steps; write "valid cashier credentials" instead.</p>
+</div>
+<h2 id="tone">Tone</h2>
+<p>Report the product, not the person. Facts, not feelings.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Avoid</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The developer forgot the GST rule again"</td>
+<td>"GST is calculated on the amount before discount"</td>
+</tr>
+<tr>
+<td>"This is totally broken!!!"</td>
+<td>Severity: Major. Clear actual result</td>
+</tr>
+<tr>
+<td>"Obviously wrong"</td>
+<td>"Expected per AC1: …"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="intermittent-bugs">Intermittent bugs</h2>
+<p>Some bugs happen only sometimes. Still report them, with:</p>
+<ul>
+<li>How often (3 of 10 tries), the time it happened, and the build.</li>
+<li>What you noticed around it (slow network? two tabs open? right after login?).</li>
+<li>A video of a failing attempt, and the network/console details from that attempt.</li>
+</ul>
+<h2 id="practice-task">Practice task</h2>
+<p>On a practice site from Module 1, find two real bugs or UI problems and write complete bug reports using the template above: title, environment, steps, expected, actual and evidence. Ask a friend to follow your steps without talking to you; if they can reproduce it, your report is good.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What does a good bug report contain?</p>
+<p>"A clear title, environment and build, severity and priority, pre-conditions, numbered steps with exact data, expected result from the requirement, actual result, evidence like screenshots, videos and network responses, and links to the story and test case."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you report a bug that happens only sometimes?</p>
+<p>"I try to find the pattern, note how often it occurs and under which conditions, attach a video and the network/console details from a failing attempt, and mark the reproducibility. I don't skip it just because it's intermittent."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you do after reporting a bug?</p>
+<p>"I follow it through triage, answer the developer's questions quickly, retest when it's fixed, run related regression, and close or reopen it with a comment and evidence."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="defect-life-cycle.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>The defect life cycle, severity and priority</b></a><a href="execution-and-reporting.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Test execution, daily status and the test summary report</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

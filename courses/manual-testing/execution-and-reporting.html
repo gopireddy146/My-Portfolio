@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test execution, daily status and the test summary report · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 16 of the free Manual Testing: Beginner to Advanced course: Test execution, daily status and the test summary report. How to run tests in a real cycle, track progress, send a daily status your manager can read in 30 seconds, and write the test summary report and metrics at the end.">
+  <meta name="description" content="How to run tests in a real cycle, track progress, send a daily status your manager can read in 30 seconds, and write the test summary report and metrics at the end.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting" aria-current="page"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="execution-and-reporting">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 16</li></ol></nav>
+    <p class="kicker">Module 16 of 22 · Part 3 · Planning, execution and defects · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Test execution, daily status and the test summary report</h1>
+    <p class="lesson-sum">How to run tests in a real cycle, track progress, send a daily status your manager can read in 30 seconds, and write the test summary report and metrics at the end.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#a-test-cycle-in-practice">A test cycle in practice</a></li><li><a href="#the-daily-status-report">The daily status report</a></li><li><a href="#test-execution-metrics">Test execution metrics</a></li><li><a href="#the-test-summary-report-test-closure-report">The test summary report (test closure report)</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="a-test-cycle-in-practice">A test cycle in practice</h2>
+<p>A <strong>test cycle</strong> (or test run) is one pass of executing a set of test cases on a build.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Read the release notes for the build</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Smoke test</strong>. If it fails, stop and report</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Retest</strong> bugs marked fixed in this build</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Execute <strong>high-priority</strong> test cases of new features</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Execute medium and low priority cases</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Exploratory</strong> session on the riskiest area</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Regression</strong> of related modules</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Update results and send the status</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>While executing:</strong></p>
+<ul>
+<li>Mark each case Pass / Fail / Blocked as you go, not at the end of the day.</li>
+<li>For each Fail, report the bug immediately and link it to the test case.</li>
+<li>For each Blocked, write what blocks it (bug ID, missing data, environment down).</li>
+<li>Note anything strange even if no test case covers it. Strange often means bug.</li>
+</ul>
+<h2 id="the-daily-status-report">The daily status report</h2>
+<p>Your lead and manager want to know in 30 seconds: <strong>what is done, what is broken, what is at risk</strong>.</p>
+<div class="admonition example">
+<p class="admonition-title">Daily status email (format used in many companies)</p>
+<p><strong>Subject:</strong> Daily status – QA – 17-12-2026</p>
+<p>Good evening Sir,</p>
+<p><strong>Today's work</strong></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>S.No</th>
+<th>Task</th>
+<th>Estimated</th>
+<th>Actual</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>RTL-18333 Discount on bill: execution</td>
+<td>6 h</td>
+<td>6 h</td>
+<td>34/40 executed</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Retest of fixed bugs BUG-2038, BUG-2039</td>
+<td>1 h</td>
+<td>1 h</td>
+<td>Both verified</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Billing regression (partial)</td>
+<td>2 h</td>
+<td>2 h</td>
+<td>22/60 executed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Summary:</strong> 34 of 40 discount test cases executed: 29 passed, 3 failed, 2 blocked. Bugs raised: BUG-2041 (Major, GST before discount), BUG-2042 (Minor), BUG-2043 (Major, blocks 2 print cases).</p>
+<p><strong>Risks/blockers:</strong> BUG-2043 blocks the print cases; the printer on QA is shared with another team on Friday.</p>
+<p><strong>Tomorrow:</strong> remaining 6 discount cases, retest of BUG-2041 when fixed, regression of billing (38 left).</p>
+<p>Thanks and regards,</p>
+</div>
+<h2 id="test-execution-metrics">Test execution metrics</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution progress</td>
+<td>Executed ÷ planned × 100</td>
+<td>34/40 = 85%</td>
+</tr>
+<tr>
+<td>Pass rate</td>
+<td>Passed ÷ executed × 100</td>
+<td>29/34 = 85.3%</td>
+</tr>
+<tr>
+<td>Fail rate</td>
+<td>Failed ÷ executed × 100</td>
+<td>3/34 = 8.8%</td>
+</tr>
+<tr>
+<td>Blocked</td>
+<td>Blocked count (with reasons)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Defects by severity</td>
+<td>Count per Critical/Major/Minor/Trivial</td>
+<td>0 / 2 / 1 / 0</td>
+</tr>
+<tr>
+<td>Open vs closed defects</td>
+<td>Over time (a trend chart)</td>
+<td>Open should fall toward release</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-test-summary-report-test-closure-report">The test summary report (test closure report)</h2>
+<p>At the end of testing for a release, write a short report that helps the team decide <strong>go or no-go</strong>.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Content (example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release and scope</td>
+<td>Release 4.2: discounts, approvals, print, report</td>
+</tr>
+<tr>
+<td>What was tested</td>
+<td>4 stories, 160 test cases, billing regression (60 cases), 2 exploratory sessions</td>
+</tr>
+<tr>
+<td>What was not tested, and why</td>
+<td>Mobile app (out of scope); load test (planned for next release)</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>160 planned: 158 executed (154 passed, 4 failed), 2 blocked → 97.5% pass rate of executed cases</td>
+</tr>
+<tr>
+<td>Defects</td>
+<td>14 found: 0 critical, 5 major (all fixed and verified), 7 minor (5 fixed, 2 deferred), 2 trivial (deferred)</td>
+</tr>
+<tr>
+<td>Open risks</td>
+<td>2 deferred minor bugs (listed, with workarounds); print not tested on the new printer model</td>
+</tr>
+<tr>
+<td>Recommendation</td>
+<td><strong>Go</strong>, with the 4 deferred bugs accepted by the product owner on 16-12-2026</td>
+</tr>
+<tr>
+<td>Lessons learned</td>
+<td>Discount rules were unclear until mid-sprint; next time, review AC with the BA before sprint planning</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Give a recommendation, with facts</p>
+<p>Managers value a tester who says "I recommend go, because…" or "I recommend no-go, because…", supported by numbers and named risks. The final decision belongs to the business, but your clear view helps them make it.</p>
+</div>
+<h2 id="practice-task">Practice task</h2>
+<p>Using imaginary numbers for a 2-week sprint with 3 stories, write: one daily status email (mid-sprint) and a one-page test summary report with a go/no-go recommendation.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you include in a daily status report?</p>
+<p>"What I tested today with numbers, pass/fail/blocked counts, new and retested bugs with severity, blockers and risks, and the plan for tomorrow."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is a test summary report?</p>
+<p>"A report at the end of a test cycle or release that summarises scope, what was and wasn't tested, execution results, defect status, open risks and a go/no-go recommendation."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What would make you recommend no-go?</p>
+<p>"Open critical or major defects in key flows without workarounds, failed exit criteria such as incomplete regression of a core module, or untested high-risk areas. I'd present the facts and the risks to the stakeholders."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="writing-bug-reports.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Writing bug reports developers can fix in one try</b></a><a href="agile-testing.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Testing in Agile and Scrum</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

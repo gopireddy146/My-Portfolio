@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STLC: the six phases of testing · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 4 of the free Manual Testing: Beginner to Advanced course: STLC: the six phases of testing. The Software Testing Life Cycle step by step, with the entry criteria, activities, deliverables and exit criteria of each phase.">
+  <meta name="description" content="The Software Testing Life Cycle step by step, with the entry criteria, activities, deliverables and exit criteria of each phase.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc" aria-current="page"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="stlc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 4</li></ol></nav>
+    <p class="kicker">Module 4 of 22 · Part 1 · Foundations · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">STLC: the six phases of testing</h1>
+    <p class="lesson-sum">The Software Testing Life Cycle step by step, with the entry criteria, activities, deliverables and exit criteria of each phase.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#what-is-the-stlc">What is the STLC?</a></li><li><a href="#1-requirement-analysis">1. Requirement analysis</a></li><li><a href="#2-test-planning">2. Test planning</a></li><li><a href="#3-test-case-design-test-development">3. Test case design (test development)</a></li><li><a href="#4-test-environment-setup">4. Test environment setup</a></li><li><a href="#5-test-execution">5. Test execution</a></li><li><a href="#6-test-closure">6. Test closure</a></li><li><a href="#stlc-in-agile">STLC in Agile</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="what-is-the-stlc">What is the STLC?</h2>
+<p>The SDLC is how the whole team builds software. The <strong>Software Testing Life Cycle (STLC)</strong> is the testing part of it: the steps testers follow, from reading the requirement to closing the testing.</p>
+<div class="hl"><pre><span></span><code>1. Requirement analysis → 2. Test planning → 3. Test case design → 4. Environment setup → 5. Test execution → 6. Test closure
+</code></pre></div>
+
+<p>Each phase has:</p>
+<ul>
+<li><strong>Entry criteria:</strong> what must be ready before the phase starts.</li>
+<li><strong>Activities:</strong> what you do.</li>
+<li><strong>Deliverables:</strong> what you produce.</li>
+<li><strong>Exit criteria:</strong> what must be true to finish the phase.</li>
+</ul>
+<h2 id="1-requirement-analysis">1. Requirement analysis</h2>
+<p><strong>Goal:</strong> understand <strong>what</strong> to test, and find unclear or missing requirements early.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Requirement documents (BRS/SRS) or user stories with acceptance criteria</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Read every requirement; identify testable and non-testable requirements; list questions; meet the BA/product owner; decide the types of testing needed; check automation candidates</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>Query list (questions and answers), list of testable requirements, first version of the RTM (traceability matrix)</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>All questions answered or noted as risks; the team agrees what is in scope</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example</p>
+<p>Requirement: <em>"The system should allow a cashier to apply a discount."</em>
+The tester's questions: Is the discount a % or an amount? What is the maximum? Can a cashier give any discount, or is there a limit above which a manager must approve? Is the discount on making charges only, or on the gold value too? Is GST calculated before or after the discount? Is it shown on the printed bill?
+<strong>None</strong> of these are in the one-line requirement, and each one is a future bug if nobody asks.</p>
+</div>
+<h2 id="2-test-planning">2. Test planning</h2>
+<p><strong>Goal:</strong> decide <strong>how</strong> testing will be done: scope, approach, people, time, tools, risks.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Requirements analysed, project plan available</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Define scope (in and out); choose test types; estimate effort; assign people; plan environments and test data; identify risks; define entry/exit criteria for execution</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td><strong>Test plan</strong> document (or a test strategy section in the project's wiki); effort estimate</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Test plan reviewed and approved by the lead / manager</td>
+</tr>
+</tbody>
+</table></div>
+<p>You will write a test plan in Module 12.</p>
+<h2 id="3-test-case-design-test-development">3. Test case design (test development)</h2>
+<p><strong>Goal:</strong> write the actual tests.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Requirements and test plan ready</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Write test scenarios, then test cases with steps and expected results; prepare test data; map every test case to a requirement in the RTM; review test cases with peers or the BA</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>Test scenarios, test cases, test data, updated RTM</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Test cases reviewed and approved; every requirement has at least one test case</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-test-environment-setup">4. Test environment setup</h2>
+<p><strong>Goal:</strong> have a place to run the tests that behaves like production.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Build deployed to the QA environment, test data available</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Check the QA URL works; get user accounts for each role (cashier, manager, admin); load test data; run a <strong>smoke test</strong> to confirm the build is testable</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>Ready environment, smoke test result</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Smoke test passed. If it fails, the build is <strong>rejected</strong> and sent back</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Who uses it</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dev</strong></td>
+<td>Developers</td>
+<td>Anything</td>
+</tr>
+<tr>
+<td><strong>QA / Test</strong></td>
+<td>Testers</td>
+<td>Test data</td>
+</tr>
+<tr>
+<td><strong>Staging / UAT / Pre-prod</strong></td>
+<td>Business users, final checks</td>
+<td>Copy of production (masked)</td>
+</tr>
+<tr>
+<td><strong>Production (Live)</strong></td>
+<td>Real customers</td>
+<td>Real data: never test freely here</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-test-execution">5. Test execution</h2>
+<p><strong>Goal:</strong> run the tests, find and report defects, retest fixes.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Test cases ready, environment ready, smoke test passed</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Execute test cases and record Pass / Fail / Blocked / Not run; log defects with evidence; retest fixed defects; run regression; send daily status</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>Execution results, defect reports, daily status reports</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>All planned tests executed; no open critical or high defects (or accepted by the business); exit criteria from the test plan met</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Test status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pass</strong></td>
+<td>Actual result = expected result</td>
+</tr>
+<tr>
+<td><strong>Fail</strong></td>
+<td>Actual result differs: a defect is raised</td>
+</tr>
+<tr>
+<td><strong>Blocked</strong></td>
+<td>Cannot run because of another defect or a missing environment/data</td>
+</tr>
+<tr>
+<td><strong>Not run</strong></td>
+<td>Not executed yet</td>
+</tr>
+<tr>
+<td><strong>Skipped / N/A</strong></td>
+<td>Not applicable to this release</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-test-closure">6. Test closure</h2>
+<p><strong>Goal:</strong> finish testing formally and learn for next time.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry</strong></td>
+<td>Execution complete, defects closed or deferred</td>
+</tr>
+<tr>
+<td><strong>Activities</strong></td>
+<td>Prepare the test summary report; collect metrics; archive test cases and results; hold a lessons-learned meeting</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td><strong>Test summary (closure) report</strong>, metrics, lessons learned</td>
+</tr>
+<tr>
+<td><strong>Exit</strong></td>
+<td>Report signed off; the release is approved (go/no-go)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="stlc-in-agile">STLC in Agile</h2>
+<p>In a 2-week sprint, the six phases still happen, but <strong>per story</strong> and in days instead of weeks:</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Sprint day</th>
+<th>STLC phase for the stories in this sprint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before sprint (refinement)</td>
+<td>Requirement analysis: ask questions on acceptance criteria</td>
+</tr>
+<tr>
+<td>Day 1 (planning)</td>
+<td>Test planning: estimate testing hours per story</td>
+</tr>
+<tr>
+<td>Days 1–4</td>
+<td>Test design: scenarios and cases while developers code</td>
+</tr>
+<tr>
+<td>When a story is "Ready for QA"</td>
+<td>Environment: build on QA, quick smoke</td>
+</tr>
+<tr>
+<td>Days 4–9</td>
+<td>Execution: test stories, report and retest bugs</td>
+</tr>
+<tr>
+<td>Day 10</td>
+<td>Closure: regression, sprint test report, retrospective</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>For the feature <strong>"Customer registration with mobile number OTP"</strong>, write one line for each STLC phase: the entry criterion, one activity and the deliverable.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is STLC? Explain the phases.</p>
+<p>"The Software Testing Life Cycle: requirement analysis, test planning, test case design, test environment setup, test execution and test closure. Each phase has entry criteria, activities, deliverables and exit criteria."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What are entry and exit criteria?</p>
+<p>"Entry criteria are the conditions that must be met before a phase starts, for example 'smoke test passed' before execution. Exit criteria are the conditions to finish it, for example 'all critical defects closed and 95% of test cases executed'."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: SDLC vs STLC?</p>
+<p>"The SDLC covers the whole development of the product; the STLC is the testing part inside it, with its own phases from requirement analysis to test closure."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you do if the smoke test fails?</p>
+<p>"I stop further testing, report the blocking issue with evidence, and inform the lead and developers. The build is rejected and we wait for a fixed build, so the team doesn't waste time testing a broken build."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="sdlc.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>SDLC: how software is built, and where the tester fits</b></a><a href="principles-and-terms.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>The 7 testing principles and the words testers use</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API testing for manual testers (with Postman) · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 19 of the free Manual Testing: Beginner to Advanced course: API testing for manual testers (with Postman). What an API is, HTTP methods and status codes, JSON, and how to test APIs by hand in Postman, with your first requests, checks and environment variables.">
+  <meta name="description" content="What an API is, HTTP methods and status codes, JSON, and how to test APIs by hand in Postman, with your first requests, checks and environment variables.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics" aria-current="page"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="api-testing-basics">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 19</li></ol></nav>
+    <p class="kicker">Module 19 of 22 · Part 4 · Testing in real projects · 40 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">API testing for manual testers (with Postman)</h1>
+    <p class="lesson-sum">What an API is, HTTP methods and status codes, JSON, and how to test APIs by hand in Postman, with your first requests, checks and environment variables.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#what-is-an-api">What is an API?</a></li><li><a href="#requests-and-responses">Requests and responses</a></li><li><a href="#http-methods">HTTP methods</a></li><li><a href="#status-codes-learn-these-by-heart">Status codes (learn these by heart)</a></li><li><a href="#json-in-five-minutes">JSON in five minutes</a></li><li><a href="#install-postman">Install Postman</a></li><li><a href="#your-first-requests-practice-api">Your first requests (practice API)</a></li><li><a href="#adding-checks-tests-in-postman">Adding checks (tests) in Postman</a></li><li><a href="#variables-and-environments">Variables and environments</a></li><li><a href="#what-to-test-in-an-api">What to test in an API</a></li><li><a href="#api-documentation-swagger-openapi">API documentation: Swagger / OpenAPI</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="what-is-an-api">What is an API?</h2>
+<p>An <strong>API (Application Programming Interface)</strong> is how one program talks to another. When the billing screen saves a bill, it doesn't write to the database itself; it calls the <strong>bills API</strong> on the server. Mobile apps, websites and other systems (payment gateways, SMS, GST portals) all talk through APIs.</p>
+<p><strong>Why testers test APIs directly:</strong></p>
+<ul>
+<li>APIs are ready <strong>before</strong> the screens, so you can test earlier (shift-left).</li>
+<li>Most business rules live in the API. If the API accepts a wrong value, a different screen or app can send it, even if your screen blocks it.</li>
+<li>API tests are fast and reliable, and the first thing to automate.</li>
+</ul>
+<h2 id="requests-and-responses">Requests and responses</h2>
+<p>An API call is a <strong>request</strong> from a client and a <strong>response</strong> from the server.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Part of the request</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Method</strong></td>
+<td><code>POST</code></td>
+</tr>
+<tr>
+<td><strong>URL (endpoint)</strong></td>
+<td><code>https://erp-qa.example.com/api/bills</code></td>
+</tr>
+<tr>
+<td><strong>Query parameters</strong></td>
+<td><code>?status=paid&amp;from=2026-12-01</code></td>
+</tr>
+<tr>
+<td><strong>Headers</strong></td>
+<td><code>Content-Type: application/json</code>, <code>Authorization: Bearer eyJhbGci…</code></td>
+</tr>
+<tr>
+<td><strong>Body</strong> (for POST/PUT/PATCH)</td>
+<td><code>{"customerId": 4521, "items": [{"barcode": "101245"}]}</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Part of the response</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Status code</strong></td>
+<td><code>201 Created</code></td>
+</tr>
+<tr>
+<td><strong>Headers</strong></td>
+<td><code>Content-Type: application/json</code></td>
+</tr>
+<tr>
+<td><strong>Body</strong></td>
+<td><code>{"billId": 98231, "total": 59220.00, "status": "Draft"}</code></td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td><code>312 ms</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="http-methods">HTTP methods</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>Read data</td>
+<td><code>GET /api/bills/98231</code></td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>Create new data</td>
+<td><code>POST /api/bills</code></td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>Replace a whole record</td>
+<td><code>PUT /api/customers/4521</code> with all fields</td>
+</tr>
+<tr>
+<td><strong>PATCH</strong></td>
+<td>Change part of a record</td>
+<td><code>PATCH /api/customers/4521</code> with <code>{"city": "Hyderabad"}</code></td>
+</tr>
+<tr>
+<td><strong>DELETE</strong></td>
+<td>Remove</td>
+<td><code>DELETE /api/bills/98231</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="status-codes-learn-these-by-heart">Status codes (learn these by heart)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>When you should see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>200</strong></td>
+<td>OK</td>
+<td>Successful GET / PUT / PATCH</td>
+</tr>
+<tr>
+<td><strong>201</strong></td>
+<td>Created</td>
+<td>Successful POST that created something</td>
+</tr>
+<tr>
+<td><strong>204</strong></td>
+<td>No Content</td>
+<td>Successful DELETE (no body)</td>
+</tr>
+<tr>
+<td><strong>400</strong></td>
+<td>Bad Request</td>
+<td>Invalid input: missing field, wrong format</td>
+</tr>
+<tr>
+<td><strong>401</strong></td>
+<td>Unauthorized</td>
+<td>Not logged in / token missing or expired</td>
+</tr>
+<tr>
+<td><strong>403</strong></td>
+<td>Forbidden</td>
+<td>Logged in, but not allowed (cashier calling a manager API)</td>
+</tr>
+<tr>
+<td><strong>404</strong></td>
+<td>Not Found</td>
+<td>The record or URL doesn't exist</td>
+</tr>
+<tr>
+<td><strong>409</strong></td>
+<td>Conflict</td>
+<td>Duplicate (customer with this mobile already exists)</td>
+</tr>
+<tr>
+<td><strong>422</strong></td>
+<td>Unprocessable Entity</td>
+<td>Format is fine but a business rule fails</td>
+</tr>
+<tr>
+<td><strong>429</strong></td>
+<td>Too Many Requests</td>
+<td>Rate limit hit</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Internal Server Error</td>
+<td>The server crashed: <strong>always a bug</strong></td>
+</tr>
+<tr>
+<td><strong>502 / 503</strong></td>
+<td>Bad Gateway / Service Unavailable</td>
+<td>Server down or overloaded</td>
+</tr>
+</tbody>
+</table></div>
+<p>The groups: <strong>2xx</strong> success, <strong>3xx</strong> redirection, <strong>4xx</strong> client mistakes, <strong>5xx</strong> server problems.</p>
+<h2 id="json-in-five-minutes">JSON in five minutes</h2>
+<p>Most APIs send and receive <strong>JSON</strong>:</p>
+<div class="hl"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"billId"</span><span class="p">:</span><span class="w"> </span><span class="mi">98231</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"customer"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">4521</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Priya Sharma"</span><span class="p">,</span><span class="w"> </span><span class="nt">"mobile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"9876543210"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"barcode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"101245"</span><span class="p">,</span><span class="w"> </span><span class="nt">"weight"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.250</span><span class="p">,</span><span class="w"> </span><span class="nt">"purity"</span><span class="p">:</span><span class="w"> </span><span class="s2">"22K"</span><span class="p">,</span><span class="w"> </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mf">59220.00</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"discountPercent"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"isPrinted"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"cancelledOn"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>JSON type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>String</td>
+<td><code>"Priya Sharma"</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>10.250</code>, <code>98231</code></td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td>Null</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>{ "id": 4521, "name": "…" }</code></td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>[ {…}, {…} ]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="install-postman">Install Postman</h2>
+<p><a class="dl" href="https://www.postman.com/downloads/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Postman</span></a></p>
+<p>Sign in with a free account. Create a <strong>Workspace</strong> called "Practice" and a <strong>Collection</strong> called "Practice API".</p>
+<h2 id="your-first-requests-practice-api">Your first requests (practice API)</h2>
+<p>We'll use <strong>JSONPlaceholder</strong>, a free fake API made for practice. It answers like a real API but doesn't really save data.</p>
+<p><strong>1. GET a record.</strong> New request → method <code>GET</code> → URL <code>https://jsonplaceholder.typicode.com/posts/1</code> → <strong>Send</strong>. You get <code>200 OK</code> and a JSON body with <code>id</code>, <code>title</code>, <code>body</code>, <code>userId</code>.</p>
+<p><strong>2. GET a list with a query parameter.</strong> <code>GET https://jsonplaceholder.typicode.com/posts?userId=1</code> → 200, an array of posts for user 1.</p>
+<p><strong>3. GET something that doesn't exist.</strong> <code>GET https://jsonplaceholder.typicode.com/posts/99999</code> → <code>404 Not Found</code>. A negative test.</p>
+<p><strong>4. POST to create.</strong> Method <code>POST</code>, URL <code>https://jsonplaceholder.typicode.com/posts</code>, <strong>Body → raw → JSON</strong>:</p>
+<div class="hl"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gold rate today"</span><span class="p">,</span><span class="w"> </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"22K: 7,100 per gram"</span><span class="p">,</span><span class="w"> </span><span class="nt">"userId"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Send → <code>201 Created</code>, and the response includes a new <code>id</code> (101).</p>
+<h2 id="adding-checks-tests-in-postman">Adding checks (tests) in Postman</h2>
+<p>In the request's <strong>Scripts → Post-response</strong> tab (called <strong>Tests</strong> in older versions), write checks that run after every send:</p>
+<div class="hl"><pre><span></span><code><span class="nx">pm</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="s2">"Status is 201"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">pm</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">to</span><span class="p">.</span><span class="nx">have</span><span class="p">.</span><span class="nx">status</span><span class="p">(</span><span class="mf">201</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nx">pm</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="s2">"Response time is under 1 second"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">pm</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="nx">pm</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">responseTime</span><span class="p">).</span><span class="nx">to</span><span class="p">.</span><span class="nx">be</span><span class="p">.</span><span class="nx">below</span><span class="p">(</span><span class="mf">1000</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="nx">pm</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="s2">"Title is saved as sent"</span><span class="p">,</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pm</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">    </span><span class="nx">pm</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="nx">body</span><span class="p">.</span><span class="nx">title</span><span class="p">).</span><span class="nx">to</span><span class="p">.</span><span class="nx">eql</span><span class="p">(</span><span class="s2">"Gold rate today"</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">pm</span><span class="p">.</span><span class="nx">expect</span><span class="p">(</span><span class="nx">body</span><span class="p">).</span><span class="nx">to</span><span class="p">.</span><span class="nx">have</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span><span class="s2">"id"</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p>The <strong>Test Results</strong> tab shows pass/fail for each check. This is the first step toward API automation.</p>
+<h2 id="variables-and-environments">Variables and environments</h2>
+<p>Don't type the server address in every request. Create an <strong>Environment</strong> "QA" with a variable <code>baseUrl = https://jsonplaceholder.typicode.com</code>, and write requests as <code>{{baseUrl}}/posts/1</code>. To test on UAT, switch the environment; the requests stay the same.</p>
+<p>Save a value from one response for the next request (<strong>chaining</strong>):</p>
+<div class="hl"><pre><span></span><code><span class="c1">// in the POST request's post-response script</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pm</span><span class="p">.</span><span class="nx">response</span><span class="p">.</span><span class="nx">json</span><span class="p">();</span>
+<span class="nx">pm</span><span class="p">.</span><span class="nx">environment</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s2">"postId"</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="c1">// next request: GET {{baseUrl}}/posts/{{postId}}</span>
+</code></pre></div>
+
+<h2 id="what-to-test-in-an-api">What to test in an API</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Positive</strong></td>
+<td>Valid request → right status, right body, data really saved (check with GET or SQL)</td>
+</tr>
+<tr>
+<td><strong>Mandatory fields</strong></td>
+<td>Remove each required field → 400 with a clear message naming the field</td>
+</tr>
+<tr>
+<td><strong>Data types and formats</strong></td>
+<td>Text in a number field, wrong date format, negative amount → 400/422</td>
+</tr>
+<tr>
+<td><strong>Boundaries</strong></td>
+<td>Max lengths, min/max values, empty arrays</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>No token → 401; expired token → 401; wrong role → 403</td>
+</tr>
+<tr>
+<td><strong>Not found</strong></td>
+<td>Wrong id → 404</td>
+</tr>
+<tr>
+<td><strong>Duplicates</strong></td>
+<td>Same customer twice → 409 or the defined rule</td>
+</tr>
+<tr>
+<td><strong>Business rules</strong></td>
+<td>Discount above limit without approval → rejected by the <strong>API</strong>, not only by the screen</td>
+</tr>
+<tr>
+<td><strong>Response</strong></td>
+<td>Field names and types as agreed (the API contract / Swagger), no extra sensitive data</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Response time within the agreed limit</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: the API accepted what the screen blocked</p>
+<p>The billing screen blocks discounts above 30%. In Postman, the tester sends <code>PATCH /api/bills/98231</code> with <code>{"discountPercent": 90}</code>. The API returns <strong>200 OK</strong> and saves it. Any other client, or anyone with the token and Postman, could give 90% discounts. Validation must be on the server. Severity: Critical.</p>
+</div>
+<h2 id="api-documentation-swagger-openapi">API documentation: Swagger / OpenAPI</h2>
+<p>Most teams describe their APIs in <strong>Swagger (OpenAPI)</strong>: a page listing every endpoint, its parameters, request body, responses and examples. Ask the developers for the Swagger URL; it's your API "requirement document".</p>
+<h2 id="practice-task">Practice task</h2>
+<p>In Postman, against JSONPlaceholder: create a collection with GET one, GET list with filter, GET not found, POST, PUT, PATCH and DELETE requests (<code>/posts/1</code>). Add at least two checks to each, use a <code>{{baseUrl}}</code> environment variable, and run the whole collection with the <strong>Runner</strong>.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is API testing and why is it important?</p>
+<p>"Testing the application's services directly by sending requests and checking responses, without the UI. It finds bugs earlier, covers business rules at the source, is faster and more stable than UI tests, and catches cases the UI hides, like validations missing on the server."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Difference between PUT and PATCH? POST and PUT?</p>
+<p>"POST creates a new resource; PUT replaces a whole resource; PATCH updates only the fields sent."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: 401 vs 403?</p>
+<p>"401 means not authenticated: no valid login or token. 403 means authenticated but not allowed to do this action."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you validate in an API response?</p>
+<p>"Status code, response body values and data types against the contract, headers, error messages for invalid input, that the data was really saved, response time, and that no sensitive data is exposed."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Have you used Postman? What features?</p>
+<p>"Yes: collections, environments and variables, pre-request and post-response scripts for assertions, chaining values between requests, and the collection runner. For automation, the same collection can run in Newman in a CI pipeline."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="web-and-mobile-testing.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Web and mobile application testing</b></a><a href="database-testing-basics.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Database testing with SQL for manual testers</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

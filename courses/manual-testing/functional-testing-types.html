@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Functional testing types: smoke, sanity, regression and more · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 8 of the free Manual Testing: Beginner to Advanced course: Functional testing types: smoke, sanity, regression and more. Every functional testing type you will hear at work, what it means, when it is done, and how they differ, with a real release-day example.">
+  <meta name="description" content="Every functional testing type you will hear at work, what it means, when it is done, and how they differ, with a real release-day example.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types" aria-current="page"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="functional-testing-types">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 8</li></ol></nav>
+    <p class="kicker">Module 8 of 22 · Part 2 · Requirements and test design · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Functional testing types: smoke, sanity, regression and more</h1>
+    <p class="lesson-sum">Every functional testing type you will hear at work, what it means, when it is done, and how they differ, with a real release-day example.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#functional-vs-non-functional">Functional vs non-functional</a></li><li><a href="#black-box-white-box-and-grey-box">Black box, white box and grey box</a></li><li><a href="#the-testing-types-one-by-one">The testing types, one by one</a></li><li><a href="#release-day-example-which-types-happen-when">Release-day example: which types happen when</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="functional-vs-non-functional">Functional vs non-functional</h2>
+<p><strong>Functional testing</strong> checks <strong>what</strong> the system does: features, rules, calculations, flows. <strong>Non-functional testing</strong> checks <strong>how well</strong> it does it: speed, security, usability (next module).</p>
+<h2 id="black-box-white-box-and-grey-box">Black box, white box and grey box</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Black box</th>
+<th>White box</th>
+<th>Grey box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge of the code</td>
+<td>None</td>
+<td>Full</td>
+<td>Partial (DB, APIs, architecture)</td>
+</tr>
+<tr>
+<td>Based on</td>
+<td>Requirements and behaviour</td>
+<td>Code structure: statements, branches, paths</td>
+<td>Behaviour plus internal knowledge</td>
+</tr>
+<tr>
+<td>Who</td>
+<td>Testers</td>
+<td>Developers</td>
+<td>Testers with technical knowledge</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Enter 16% discount, expect approval request</td>
+<td>Make sure both branches of <code>if (discount &gt; 15)</code> are run</td>
+<td>Check the <code>bills</code> table after saving, or the API response in the Network tab</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most manual testers do <strong>black box</strong> testing, and the best ones do <strong>grey box</strong>: they check the database and the network calls too.</p>
+<h2 id="the-testing-types-one-by-one">The testing types, one by one</h2>
+<h3 id="smoke-testing">Smoke testing</h3>
+<p>A quick check of the <strong>most important functions</strong> on a new build, to decide if the build is stable enough to test further. Also called <strong>build verification testing (BVT)</strong>.</p>
+<ul>
+<li><strong>When:</strong> every time a new build is deployed to QA.</li>
+<li><strong>How long:</strong> 15–30 minutes.</li>
+<li><strong>If it fails:</strong> reject the build; don't waste the team's time.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Smoke test for a jewellery billing app</p>
+<ol>
+<li>The login page opens and a cashier can log in.</li>
+<li>The dashboard loads.</li>
+<li>A customer can be searched.</li>
+<li>An item can be added by barcode.</li>
+<li>A bill can be saved and printed.</li>
+<li>The bill list opens.
+If any of these fail, nothing else can be tested properly.</li>
+</ol>
+</div>
+<h3 id="sanity-testing">Sanity testing</h3>
+<p>A quick, <strong>narrow</strong> check of a specific function after a small change or bug fix, to see that it works and makes sense, before deeper testing.</p>
+<ul>
+<li><strong>When:</strong> after a bug fix or a small change.</li>
+<li><strong>Example:</strong> the "discount rounding" bug was fixed. You quickly check a few discounts round correctly and that the bill total still looks right.</li>
+</ul>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Smoke</th>
+<th>Sanity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Broad: the main functions of the whole app</td>
+<td>Narrow: one changed area</td>
+</tr>
+<tr>
+<td>When</td>
+<td>New build</td>
+<td>After a fix / small change</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Is the build testable?</td>
+<td>Does this change work and make sense?</td>
+</tr>
+<tr>
+<td>Documented</td>
+<td>Usually a fixed checklist</td>
+<td>Usually unscripted</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="retesting-confirmation-testing">Retesting (confirmation testing)</h3>
+<p>Running the <strong>exact steps of a failed test again</strong> after the bug is fixed, to confirm the fix.</p>
+<h3 id="regression-testing">Regression testing</h3>
+<p>Testing <strong>existing, unchanged</strong> features after a change, to make sure the change didn't break them. Regression is why automation exists: the regression suite grows every sprint.</p>
+<div class="admonition example">
+<p class="admonition-title">Why regression matters</p>
+<p>A developer changes the rounding of GST to fix a bug in billing. The <strong>sales return</strong> screen uses the same rounding function, and now returns are off by ₹1. Nobody touched the returns screen, but it broke. Only regression testing catches this.</p>
+</div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Retesting</th>
+<th>Regression testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>The failed test case, again</td>
+<td>Existing passed features</td>
+</tr>
+<tr>
+<td>Why</td>
+<td>Confirm the fix</td>
+<td>Confirm nothing else broke</td>
+</tr>
+<tr>
+<td>Which tests</td>
+<td>Specific failed cases</td>
+<td>A selected set or the full suite</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Usually manual</td>
+<td>Best automated</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Types of regression:</strong> <em>unit regression</em> (only the changed unit), <em>partial / regional regression</em> (the changed module and its neighbours), <em>full regression</em> (everything, before a major release).</p>
+<h3 id="exploratory-testing">Exploratory testing</h3>
+<p>Learning the application, designing tests and running them <strong>at the same time</strong>, without written test cases, guided by your experience and curiosity. Done in time-boxed <strong>sessions</strong> (for example 60 minutes) with a <strong>charter</strong>: "Explore cancelling bills with mixed payment modes, to find refund problems."</p>
+<p>It finds bugs that written test cases miss. Write down what you tested and what you found at the end of each session.</p>
+<h3 id="ad-hoc-testing-and-monkey-testing">Ad-hoc testing and monkey testing</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ad-hoc testing</th>
+<th>Monkey testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>Informal, unplanned testing by someone who knows the app</td>
+<td>Random inputs and clicks, without knowing the app</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>Find bugs quickly with experience-based guesses</td>
+<td>See if random use crashes the app</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"Let me try to cancel a bill while it's printing"</td>
+<td>Typing random keys and clicking everywhere</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="end-to-end-e2e-testing">End-to-end (E2E) testing</h3>
+<p>Testing a complete <strong>business flow</strong> across all systems involved, as the user would do it, from start to finish: order → payment → invoice → stock → delivery → SMS.</p>
+<h3 id="user-interface-ui-gui-testing">User interface (UI) / GUI testing</h3>
+<p>Checking the screens: labels, alignment, fonts, colours, spelling, field order, mandatory marks, error message placement, and that the UI matches the design (Figma).</p>
+<h3 id="other-types-you-should-know">Other types you should know</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>One-line meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Positive testing</strong></td>
+<td>Valid inputs: the system should accept them</td>
+</tr>
+<tr>
+<td><strong>Negative testing</strong></td>
+<td>Invalid inputs: the system should reject them clearly and safely</td>
+</tr>
+<tr>
+<td><strong>Database testing</strong></td>
+<td>Checking the data saved, its integrity and rules (Module 20)</td>
+</tr>
+<tr>
+<td><strong>API testing</strong></td>
+<td>Testing services directly, without the UI (Module 19)</td>
+</tr>
+<tr>
+<td><strong>Localization (L10n)</strong></td>
+<td>Correct for one region: language, currency (₹), date format, GST</td>
+</tr>
+<tr>
+<td><strong>Globalization / Internationalization (I18n)</strong></td>
+<td>Works for many regions and languages</td>
+</tr>
+<tr>
+<td><strong>Installation testing</strong></td>
+<td>Install, upgrade and uninstall of desktop or mobile apps</td>
+</tr>
+<tr>
+<td><strong>Recovery testing</strong></td>
+<td>The system recovers after a crash, network loss or power cut</td>
+</tr>
+<tr>
+<td><strong>Compliance testing</strong></td>
+<td>Meets laws and standards (GST invoices, data privacy)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="release-day-example-which-types-happen-when">Release-day example: which types happen when</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Testing type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New build arrives on QA</td>
+<td><strong>Smoke</strong></td>
+</tr>
+<tr>
+<td>Developer fixes bug BUG-2041</td>
+<td><strong>Retesting</strong> of BUG-2041, then <strong>sanity</strong> of the discount area</td>
+</tr>
+<tr>
+<td>Story testing during the sprint</td>
+<td><strong>Functional</strong> (positive + negative), <strong>UI</strong>, <strong>exploratory</strong></td>
+</tr>
+<tr>
+<td>End of sprint, before UAT</td>
+<td><strong>Regression</strong> of related modules, <strong>E2E</strong> of main flows</td>
+</tr>
+<tr>
+<td>UAT</td>
+<td><strong>Acceptance</strong> by store managers</td>
+</tr>
+<tr>
+<td>Release night on production</td>
+<td><strong>Smoke</strong> on production (read-only checks)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>For a <strong>"Forgot password"</strong> feature, write: 3 smoke checks for the whole login module, 5 positive and 5 negative tests, and 3 regression areas that could break if the developer changes the password rules.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Smoke vs sanity testing?</p>
+<p>"Smoke testing is a broad, shallow check of the main functions on a new build to decide if it's testable. Sanity testing is a narrow check of a specific area after a fix or small change. Smoke is usually scripted; sanity is often unscripted."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Retesting vs regression testing?</p>
+<p>"Retesting runs the failed test again to confirm the fix. Regression testing checks that the change didn't break existing features that were working. Retesting is for specific failed cases; regression covers passed ones."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you choose regression test cases when time is short?</p>
+<p>"By risk: tests for the changed area and the modules connected to it, the core business flows like billing and payment, areas with many past defects, and recently fixed bugs. Then lower-priority areas if time allows."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is exploratory testing?</p>
+<p>"Simultaneous learning, test design and execution, guided by a charter and time-boxed. I note what I covered and what I found. It finds bugs scripted tests miss, especially in complex flows."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="test-levels.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Levels of testing: unit, integration, system and acceptance</b></a><a href="non-functional-testing.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Non-functional testing: performance, security, usability and more</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

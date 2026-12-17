@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capstone: test a real feature from story to sign-off · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 21 of the free Manual Testing: Beginner to Advanced course: Capstone: test a real feature from story to sign-off. Put everything together on one realistic feature: read the story, ask questions, design scenarios and cases, prepare data, execute, report bugs, run regression and write the closure report.">
+  <meta name="description" content="Put everything together on one realistic feature: read the story, ask questions, design scenarios and cases, prepare data, execute, report bugs, run regression and write the closure report.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project" aria-current="page"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="capstone-project">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 21</li></ol></nav>
+    <p class="kicker">Module 21 of 22 · Part 5 · Career · 45 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Capstone: test a real feature from story to sign-off</h1>
+    <p class="lesson-sum">Put everything together on one realistic feature: read the story, ask questions, design scenarios and cases, prepare data, execute, report bugs, run regression and write the closure report.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#the-feature">The feature</a></li><li><a href="#step-1-requirement-analysis-questions">Step 1: Requirement analysis (questions)</a></li><li><a href="#step-2-test-scenarios">Step 2: Test scenarios</a></li><li><a href="#step-3-design-with-techniques">Step 3: Design with techniques</a></li><li><a href="#step-4-test-data">Step 4: Test data</a></li><li><a href="#step-5-execute-and-report">Step 5: Execute and report</a></li><li><a href="#step-6-regression-and-closure">Step 6: Regression and closure</a></li><li><a href="#what-you-practised">What you practised</a></li><li><a href="#your-turn">Your turn</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="the-feature">The feature</h2>
+<p>You join a team building a retail jewellery ERP. Sprint 12 contains this story:</p>
+<blockquote>
+<p><strong>RTL-2310 · Old gold exchange on a new bill</strong>
+<strong>As a</strong> cashier, <strong>I want to</strong> accept the customer's old gold as part payment on a new bill, <strong>so that</strong> customers can exchange old jewellery for new.</p>
+<p><strong>Acceptance criteria</strong></p>
+<ol>
+<li>The cashier can add an "Old gold" line with gross weight, stone weight and purity (18K, 22K, 24K).</li>
+<li>Net weight = gross weight − stone weight.</li>
+<li>Old gold value = net weight × today's rate for the purity × (100 − deduction %) / 100. The deduction % is set by the manager in Settings (default 2%).</li>
+<li>The old gold value is subtracted from the bill total before payment.</li>
+<li>If the old gold value is more than the bill total, the difference is <strong>not</strong> paid in cash; the cashier must add more items or reduce the old gold.</li>
+<li>An old gold receipt is printed with the bill.</li>
+</ol>
+</blockquote>
+<p>Work through each step yourself before reading the model answer.</p>
+<h2 id="step-1-requirement-analysis-questions">Step 1: Requirement analysis (questions)</h2>
+<div class="admonition example">
+<p class="admonition-title">Model answer: questions for the product owner</p>
+<ol>
+<li>Weight precision: grams with 3 decimals? What is the maximum?</li>
+<li>Can stone weight be equal to gross weight (net = 0)? Can it be more (negative net)? → should be blocked.</li>
+<li>"Today's rate": from the rate master at the time of billing, or at the time the line is added? What if the rate changes during the day?</li>
+<li>Rounding: old gold value rounded to the rupee? Before or after deduction?</li>
+<li>Is GST applied on the full new jewellery value or on (new − old)? (A tax rule: get the answer from the PO in writing, as the finance team confirms it.)</li>
+<li>AC5: exactly equal values (balance ₹0) allowed?</li>
+<li>Is the old gold added to stock (old gold inventory) and to accounts?</li>
+<li>Can a bill with old gold be cancelled? What happens to the old gold entry?</li>
+<li>Who can change the deduction %? Is the change logged?</li>
+<li>Does the salesperson's incentive use the total before or after the old gold?</li>
+</ol>
+</div>
+<h2 id="step-2-test-scenarios">Step 2: Test scenarios</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TS01</td>
+<td>Add an old gold line and calculate net weight and value correctly for 18K, 22K, 24K</td>
+</tr>
+<tr>
+<td>TS02</td>
+<td>Validate weight inputs (blank, zero, negative, decimals, stone &gt; gross)</td>
+</tr>
+<tr>
+<td>TS03</td>
+<td>Apply the deduction % from Settings, including after the manager changes it</td>
+</tr>
+<tr>
+<td>TS04</td>
+<td>Subtract old gold value from the bill total</td>
+</tr>
+<tr>
+<td>TS05</td>
+<td>Block bills where old gold value exceeds the bill total; allow exactly equal</td>
+</tr>
+<tr>
+<td>TS06</td>
+<td>Print the old gold receipt with the bill</td>
+</tr>
+<tr>
+<td>TS07</td>
+<td>Old gold appears in old gold stock and in accounts</td>
+</tr>
+<tr>
+<td>TS08</td>
+<td>Cancel a bill with old gold</td>
+</tr>
+<tr>
+<td>TS09</td>
+<td>Role checks: only manager edits deduction %; cashier can't</td>
+</tr>
+<tr>
+<td>TS10</td>
+<td>Regression: normal bills without old gold are unchanged</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-3-design-with-techniques">Step 3: Design with techniques</h2>
+<p><strong>Calculation check (worked out by hand first):</strong> gross 12.500 g, stone 0.500 g, 22K rate ₹7,000/g, deduction 2%:
+net = 12.000 g → 12.000 × 7,000 = ₹84,000 → × 98 / 100 = <strong>₹82,320.00</strong>.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>TC</th>
+<th>Technique</th>
+<th>Data</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC01</td>
+<td>EP valid</td>
+<td>12.500 / 0.500 / 22K / 2%</td>
+<td>Net 12.000 g, value ₹82,320.00</td>
+</tr>
+<tr>
+<td>TC02</td>
+<td>EP (purity)</td>
+<td>Same weights, 18K at ₹5,700</td>
+<td>12 × 5,700 × 0.98 = ₹67,032.00</td>
+</tr>
+<tr>
+<td>TC03</td>
+<td>BVA</td>
+<td>stone = gross (5.000 / 5.000)</td>
+<td>Net 0: blocked or value 0 (per answer to Q2)</td>
+</tr>
+<tr>
+<td>TC04</td>
+<td>BVA</td>
+<td>stone 5.001 &gt; gross 5.000</td>
+<td>Error: "Stone weight can't exceed gross weight"</td>
+</tr>
+<tr>
+<td>TC05</td>
+<td>EP invalid</td>
+<td>gross −1</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>TC06</td>
+<td>BVA (AC5)</td>
+<td>Bill ₹82,320, old gold ₹82,320</td>
+<td>Allowed, balance ₹0 (per answer to Q6)</td>
+</tr>
+<tr>
+<td>TC07</td>
+<td>BVA (AC5)</td>
+<td>Bill ₹82,319, old gold ₹82,320</td>
+<td>Blocked, message from AC5</td>
+</tr>
+<tr>
+<td>TC08</td>
+<td>Decision/role</td>
+<td>Cashier opens Settings › Deduction</td>
+<td>Not allowed (also via the API: 403)</td>
+</tr>
+<tr>
+<td>TC09</td>
+<td>State</td>
+<td>Cancel a bill with old gold</td>
+<td>Old gold entry reversed in stock and accounts</td>
+</tr>
+<tr>
+<td>TC10</td>
+<td>Integration</td>
+<td>Save the bill</td>
+<td>Old gold stock +12.000 g (22K); accounts entry posted</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-4-test-data">Step 4: Test data</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Users</td>
+<td><code>cashier01</code>, <code>manager01</code></td>
+</tr>
+<tr>
+<td>Rates</td>
+<td>24K ₹7,640 · 22K ₹7,000 · 18K ₹5,700 (set in the rate master for the test date)</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>Deduction 2% (default) and 3% (after manager change)</td>
+</tr>
+<tr>
+<td>Items</td>
+<td>Barcode 101245 (₹1,15,000), barcode 200871 (₹40,000)</td>
+</tr>
+<tr>
+<td>Customer</td>
+<td>QA_Priya_1201, mobile 9876500001</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-5-execute-and-report">Step 5: Execute and report</h2>
+<p>During execution you find:</p>
+<div class="admonition example">
+<p class="admonition-title">Bug found</p>
+<p><strong>Summary:</strong> Old gold: value uses the deduction % from the time of login, not the current setting</p>
+<p><strong>Priority:</strong> High · <strong>Severity:</strong> Major</p>
+<p><strong>Steps to Reproduce</strong></p>
+<ol>
+<li>Log in to the ERP QA site with valid cashier credentials (tab 1).</li>
+<li>Log in with valid manager credentials in another browser and change <strong>Settings › Old gold deduction</strong> from 2% to 3%. Save.</li>
+<li>In the cashier's tab, open <strong>Billing › New bill</strong>, add item 101245.</li>
+<li>Add an old gold line: gross 12.500, stone 0.500, 22K.</li>
+</ol>
+<p><strong>Expected Result</strong></p>
+<ol>
+<li>Value = 12.000 × 7,000 × 97 / 100 = ₹81,480.00 (current deduction 3%).</li>
+</ol>
+<p><strong>Actual Result</strong></p>
+<ol>
+<li>Value shows ₹82,320.00 (2%: the value at the cashier's login). After the cashier logs out and in again, it shows ₹81,480.00.</li>
+</ol>
+<p><strong>Evidence:</strong> video, <code>settings</code> API response showing 3%, bill-calc response using 2%.</p>
+</div>
+<h2 id="step-6-regression-and-closure">Step 6: Regression and closure</h2>
+<ul>
+<li><strong>Regression:</strong> normal bills (no old gold), discounts, cancellations, the daily sales report, and old gold stock report.</li>
+<li><strong>Closure report:</strong> 46 cases planned, 46 executed, 43 passed, 3 failed (2 fixed and verified, 1 deferred: receipt font size, Minor). Recommendation: <strong>Go</strong>, with the deferred bug accepted by the PO.</li>
+</ul>
+<h2 id="what-you-practised">What you practised</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Used in this capstone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements (6)</td>
+<td>Ten questions before testing</td>
+</tr>
+<tr>
+<td>Test design (10)</td>
+<td>EP, BVA, decision/role, state</td>
+</tr>
+<tr>
+<td>Test cases (11)</td>
+<td>Scenarios → cases with worked expected values</td>
+</tr>
+<tr>
+<td>Test data (13)</td>
+<td>Rates, users, settings, items</td>
+</tr>
+<tr>
+<td>Bug reports (15)</td>
+<td>A clear Major bug with evidence</td>
+</tr>
+<tr>
+<td>API/DB (19, 20)</td>
+<td>Role check via API; stock and accounts verified</td>
+</tr>
+<tr>
+<td>Reporting (16)</td>
+<td>Closure numbers and recommendation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="your-turn">Your turn</h2>
+<p>Repeat the full process on a feature of your choice from a practice site (for example <strong>checkout with coupon codes</strong> on a shopping site): 8+ questions, 10 scenarios, 25+ test cases with techniques, a data sheet, execution with real bug reports, and a one-page closure report. Put it in a document. This becomes a <strong>portfolio project</strong> you can show in interviews.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="database-testing-basics.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Database testing with SQL for manual testers</b></a><a href="interview-preparation.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Interview preparation: questions, project story and resume</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

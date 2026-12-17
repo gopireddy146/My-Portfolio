@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test data and test environments · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 13 of the free Manual Testing: Beginner to Advanced course: Test data and test environments. How to plan and create test data, keep it safe and reusable, and work with dev, QA, staging and production environments and builds.">
+  <meta name="description" content="How to plan and create test data, keep it safe and reusable, and work with dev, QA, staging and production environments and builds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments" aria-current="page"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="test-data-and-environments">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 13</li></ol></nav>
+    <p class="kicker">Module 13 of 22 · Part 3 · Planning, execution and defects · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Test data and test environments</h1>
+    <p class="lesson-sum">How to plan and create test data, keep it safe and reusable, and work with dev, QA, staging and production environments and builds.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-test-data-matters">Why test data matters</a></li><li><a href="#kinds-of-test-data">Kinds of test data</a></li><li><a href="#where-test-data-comes-from">Where test data comes from</a></li><li><a href="#making-test-data-repeatable">Making test data repeatable</a></li><li><a href="#environments">Environments</a></li><li><a href="#builds-and-versions">Builds and versions</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-test-data-matters">Why test data matters</h2>
+<p>A test is only as good as its data. "Apply a discount" passes with a ₹10,000 item, but the real bug appears only with an item that has <strong>stone charges, 22-carat gold and a customer with a loyalty card</strong>. Many escaped bugs are really <strong>missing test data</strong>.</p>
+<h2 id="kinds-of-test-data">Kinds of test data</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Valid (positive)</strong></td>
+<td>Normal use</td>
+<td>Customer "Priya Sharma", mobile 9876543210</td>
+</tr>
+<tr>
+<td><strong>Invalid (negative)</strong></td>
+<td>Error handling</td>
+<td>Mobile "98765", email "priya@"</td>
+</tr>
+<tr>
+<td><strong>Boundary</strong></td>
+<td>Edges</td>
+<td>Name of 50 characters; cash bill ₹1,99,999.99</td>
+</tr>
+<tr>
+<td><strong>Special / unusual</strong></td>
+<td>Robustness</td>
+<td>Names with apostrophes (D'Souza), Unicode (తెలుగు), emoji</td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Lists, search, performance</td>
+<td>10,000 bills for the report filters</td>
+</tr>
+<tr>
+<td><strong>Role-based</strong></td>
+<td>Permissions</td>
+<td>Users: cashier, manager, admin, read-only auditor</td>
+</tr>
+<tr>
+<td><strong>State-based</strong></td>
+<td>Status rules</td>
+<td>A draft bill, a paid bill, a cancelled bill, a delivered order</td>
+</tr>
+<tr>
+<td><strong>Date-based</strong></td>
+<td>Time rules</td>
+<td>Bills from last financial year; 29 Feb; 31 March</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-test-data-comes-from">Where test data comes from</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Good</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Created by hand in the app</td>
+<td>Realistic, uses the real flows</td>
+<td>Slow for large amounts</td>
+</tr>
+<tr>
+<td>SQL scripts / API calls</td>
+<td>Fast, repeatable</td>
+<td>Can create data the app would never allow</td>
+</tr>
+<tr>
+<td>Copy of production (masked)</td>
+<td>Most realistic</td>
+<td><strong>Must be masked</strong>: real names, phones, PAN, Aadhaar, card numbers removed</td>
+</tr>
+<tr>
+<td>Generated (tools, Excel formulas)</td>
+<td>Volume quickly</td>
+<td>Can look unrealistic</td>
+</tr>
+<tr>
+<td>Shared "golden" data set</td>
+<td>Everyone uses known records</td>
+<td>Someone may change it; keep a reset script</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Never use real customer data in testing</p>
+<p>Real customers' names, mobile numbers, addresses, Aadhaar/PAN or card numbers must not be used in QA, in screenshots or in bug reports. Laws such as India's Digital Personal Data Protection Act require personal data to be protected. Use made-up data, or production copies that have been <strong>masked</strong> by the DBA.</p>
+</div>
+<h2 id="making-test-data-repeatable">Making test data repeatable</h2>
+<ul>
+<li>Keep a <strong>test data sheet</strong>: which record is used by which test case.</li>
+<li>Prefix your data so it's easy to find and clean: customer name <code>QA_Priya_0412</code>.</li>
+<li>Don't depend on data another tester may change. Create your own, or agree on owners.</li>
+<li>For tests that change data (cancel, delete), create fresh data each time.</li>
+<li>Ask for a <strong>data reset</strong> script for the QA database before big regression runs.</li>
+</ul>
+<h2 id="environments">Environments</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Environment</th>
+<th>Purpose</th>
+<th>Who</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>Developer's own machine</td>
+<td>Developer</td>
+<td>Anything</td>
+</tr>
+<tr>
+<td><strong>Dev</strong></td>
+<td>Integration of all developers' code</td>
+<td>Developers</td>
+<td>Test data</td>
+</tr>
+<tr>
+<td><strong>QA / Test</strong></td>
+<td>System testing</td>
+<td>Testers</td>
+<td>Test data</td>
+</tr>
+<tr>
+<td><strong>Staging / UAT / Pre-production</strong></td>
+<td>Final checks, UAT, performance</td>
+<td>Testers, business users</td>
+<td>Masked copy of production</td>
+</tr>
+<tr>
+<td><strong>Production (Live)</strong></td>
+<td>Real use</td>
+<td>Customers</td>
+<td>Real data</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: why an environment difference hides bugs</p>
+<p>Bills print perfectly on QA. On production, the GST number is cut off. The reason: production uses a different printer template with a narrower column. <strong>Staging</strong> exists so the last tests run on a copy of production's settings, templates and data.</p>
+</div>
+<h2 id="builds-and-versions">Builds and versions</h2>
+<p>A <strong>build</strong> is a version of the application compiled and deployed for testing. It has a number such as <code>4.2.0-build.118</code> or a date.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Build / version number</strong></td>
+<td>Which code you are testing. Always write it in bug reports</td>
+</tr>
+<tr>
+<td><strong>Release</strong></td>
+<td>A build that goes to customers</td>
+</tr>
+<tr>
+<td><strong>Release notes</strong></td>
+<td>What changed in this build: features, fixed bugs, known issues</td>
+</tr>
+<tr>
+<td><strong>Hotfix</strong></td>
+<td>An urgent fix released to production outside the normal cycle</td>
+</tr>
+<tr>
+<td><strong>CI/CD pipeline</strong></td>
+<td>Automatic build and deployment after code is merged (Jenkins, GitHub Actions, Azure DevOps)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Every time a new build arrives:</strong> read the release notes → run the smoke test → retest the fixed bugs listed → continue planned testing.</p>
+<h2 id="practice-task">Practice task</h2>
+<p>For the feature <strong>"Cancel a bill and refund the customer"</strong>, make a test data sheet with at least 10 records covering roles, bill states, payment modes (cash, UPI, card, mixed), dates (today, yesterday, last month) and amounts (small, boundary, large).</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you prepare test data?</p>
+<p>"From the test cases: for each case I list the data needed, covering valid, invalid, boundary, role and state-based records. I create it through the application or with SQL/API scripts, label it with a QA prefix, and keep a data sheet so tests are repeatable."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What environments have you worked on?</p>
+<p>"Dev, QA, staging/UAT and production. I test in QA, support UAT in staging, and on release night do a smoke test on production with read-only or approved test accounts."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Can you use production data for testing?</p>
+<p>"Only if it's masked. Real personal and financial data must not be used in test environments or bug reports; we use anonymised copies or made-up data."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="test-plan-and-estimation.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Test plan, test strategy and estimation</b></a><a href="defect-life-cycle.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>The defect life cycle, severity and priority</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

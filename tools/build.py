@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""
+Builds the Learn section of the portfolio from content/ into static HTML.
+
+    python tools/build.py
+
+Reads
+    content/courses.json            the course list (title, summary, parts, tools)
+    content/courses/<slug>/*.md     one Markdown file per module, in file-name order
+    content/languages.json          the language list
+    content/languages/<slug>/*.md   one Markdown file per topic group
+    content/notes.json              the paid notes (prices, index, what's inside)
+Writes
+    courses/index.html, courses/<slug>/index.html, courses/<slug>/<module>.html
+    languages/index.html, languages/<slug>/...
+    notes/index.html, notes/<slug>.html
+    css/code.css                    colours for code blocks
+
+Module front matter (between --- lines at the top of a .md file):
+    title:   Module title
+    summary: One line shown in lists
+    part:    Part name the module belongs to
+    minutes: Reading time
+
+Markdown extras:
+    !!! example "Real-time example"      boxed notes (example, tip, warning, info, interview)
+    [Download Postman](https://...){.dl}  a download button
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+import markdown
+from pygments.formatters import HtmlFormatter
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / 'content'
+EMAIL = 'gopireddy1426@gmail.com'
+GITHUB = 'https://github.com/gopireddy146'
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def read_md(path):
+    text = path.read_text(encoding='utf-8')
+    meta = {}
+    if text.startswith('---\n'):
+        head, text = text[4:].split('\n---\n', 1)
+        for line in head.splitlines():
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+    return meta, text
+
+
+def render_md(text):
+    md = markdown.Markdown(
+        extensions=['extra', 'admonition', 'toc', 'codehilite', 'sane_lists'],
+        extension_configs={'codehilite': {'css_class': 'hl', 'guess_lang': False},
+                           'toc': {'toc_depth': '2-2'}})
+    body = md.convert(text)
+    # Checklists: "- [x] item" and "- [ ] item"
+    body = body.replace('<li>[x] ', '<li class="done">').replace('<li>[ ] ', '<li class="todo">')
+    # Tables scroll sideways on small screens instead of widening the page
+    body = re.sub(r'<table>', '<div class="scroll tablewrap"><table>', body)
+    body = body.replace('</table>', '</table></div>')
+    # Outside links open in a new tab; download buttons get an arrow icon
+    body = re.sub(r'<a ([^>]*?)href="(https?://[^"]+)"', r'<a \1href="\2" target="_blank" rel="noopener"', body)
+    body = re.sub(r'(<a [^>]*class="dl"[^>]*>)(.*?)(</a>)',
+                  r'\1<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>\2</span>\3', body)
+    return body, md.toc_tokens
+
+
+NAV = [('About', 'index.html#about', 'about'), ('Skills', 'index.html#skills', 'skills'),
+       ('Experience', 'index.html#experience', 'experience'), ('Projects', 'index.html#projects', 'projects'),
+       ('Framework', 'index.html#framework', 'framework'), ('Locators', 'index.html#locators', 'locators'),
+       ('Courses', 'courses/', 'courses'), ('Languages', 'languages/', 'languages'), ('Notes', 'notes/', 'notes')]
+
+
+def page(*, title, desc, body, depth, active, search):
+    p = '../' * depth
+    items = ''.join(
+        f'<li><a href="{p}{href}" id="nav-{key}-link" data-testid="nav-{key}-link"'
+        f'{" aria-current=\"page\"" if key == active else ""}>{label}</a></li>'
+        for label, href, key in NAV)
+    items += f'<li><a href="{p}index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li>'
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)} · Gopi Reddy</title>
+  <meta name="claude:search" content="{esc(search)}">
+  <meta name="description" content="{esc(desc)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{p}css/style.css">
+  <link rel="stylesheet" href="{p}css/learn.css">
+  <link rel="stylesheet" href="{p}css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="{active}">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="{p}index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed">{items}</ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+{body}
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="{p}courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="{p}notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="{GITHUB}" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="{p}js/payment-links.js"></script>
+  <script src="{p}js/learn.js"></script>
+</body>
+</html>
+'''
+
+
+def crumbs(items, depth):
+    p = '../' * depth
+    parts = []
+    for i, (label, href) in enumerate(items):
+        if href is None:
+            parts.append(f'<li aria-current="page">{esc(label)}</li>')
+        else:
+            parts.append(f'<li><a href="{p}{href}">{esc(label)}</a></li>')
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list">{"".join(parts)}</ol></nav>'
+
+
+def write(rel, text):
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text, encoding='utf-8')
+
+
+# ---------------------------------------------------------------- courses / languages
+
+def load_track(kind):
+    """kind = 'courses' or 'languages'. Returns the list with modules read from Markdown."""
+    items = json.loads((CONTENT / f'{kind}.json').read_text(encoding='utf-8'))
+    for it in items:
+        folder = CONTENT / kind / it['slug']
+        it['modules'] = []
+        if not folder.is_dir():
+            continue
+        for i, f in enumerate(sorted(folder.glob('*.md')), 1):
+            meta, text = read_md(f)
+            slug = re.sub(r'^\d+-', '', f.stem)
+            it['modules'].append(dict(meta, n=i, slug=slug, text=text))
+    return items
+
+
+def module_list(track, current, depth, kind):
+    """Sidebar list of modules grouped by part."""
+    p = '../' * depth
+    out, part = [], None
+    for m in track['modules']:
+        if m.get('part') != part:
+            if part is not None:
+                out.append('</ol>')
+            part = m.get('part')
+            out.append(f'<p class="side-part">{esc(part or "")}</p><ol>')
+        cur = ' aria-current="page"' if current and m['slug'] == current['slug'] else ''
+        out.append(f'<li><a href="{p}{kind}/{track["slug"]}/{m["slug"]}.html" data-testid="side-module-link" data-module="{m["slug"]}"{cur}>'
+                   f'<span class="num">{m["n"]}</span><span>{esc(m["title"])}</span></a></li>')
+    out.append('</ol>')
+    return ''.join(out)
+
+
+def build_track(kind, label):
+    tracks = load_track(kind)
+    # Catalogue
+    cards = []
+    for t in tracks:
+        n = len(t['modules'])
+        live = n > 0
+        mins = sum(int(m.get('minutes', 0) or 0) for m in t['modules'])
+        stat = (f'<span class="pill live">{n} {"modules" if kind == "courses" else "lessons"} · about {round(mins / 60)} hours</span>'
+                if live else f'<span class="pill soon">{esc(t.get("soon", "Coming soon"))}</span>')
+        href = f'{t["slug"]}/' if live else None
+        tag = 'a' if href else 'div'
+        attr = f' href="{href}"' if href else ' aria-disabled="true"'
+        bullets = ''.join(f'<li>{esc(b)}</li>' for b in t.get('covers', []))
+        cards.append(f'''<{tag} class="tcard" id="{kind}-{t["slug"]}-card" data-testid="{kind[:-1]}-card" data-{kind[:-1]}="{t["slug"]}" data-state="{"live" if live else "soon"}"{attr} style="--c:{t.get("color", "#e8251a")}">
+  <span class="tband"><span class="tlevel">{esc(t.get("level", ""))}</span>{stat}</span>
+  <h2 class="ttitle">{esc(t["title"])}</h2>
+  <p class="tsum">{esc(t["summary"])}</p>
+  <ul class="tcovers">{bullets}</ul>
+  <span class="tgo">{"Start learning →" if live else "Being written now"}</span>
+</{tag}>''')
+    intro = {'courses': ('Testing courses, from zero to job-ready',
+                         'Free, step-by-step courses that take a complete beginner to the level of an experienced tester: '
+                         'every topic with a real-time example from real IT projects, installation guides with download buttons, '
+                         'practice tasks and interview questions.'),
+             'languages': ('Programming languages for testers',
+                           'Each language taught for testing: what a topic is, why a tester needs it, when to use it, '
+                           'and how it looks in real Selenium or Playwright code.')}[kind]
+    body = f'''<section class="band lhero" aria-labelledby="{kind}-title">
+  <div class="wrap">
+    {crumbs([("Home", "index.html"), (label, None)], 1)}
+    <h1 id="{kind}-title" data-testid="{kind}-title">{esc(intro[0])}</h1>
+    <p class="lead">{esc(intro[1])}</p>
+  </div>
+</section>
+<section class="band" aria-label="{label}">
+  <div class="wrap"><div class="tgrid" id="{kind}-grid" data-testid="{kind}-grid">{"".join(cards)}</div></div>
+</section>'''
+    write(f'{kind}/index.html', page(title=label, desc=intro[1], body=body, depth=1, active=kind,
+                                     search=f'{label} page of a QA portfolio: {intro[1]}'))
+
+    # Each track
+    for t in tracks:
+        if not t['modules']:
+            continue
+        mods = t['modules']
+        mins = sum(int(m.get('minutes', 0) or 0) for m in mods)
+        learn = ''.join(f'<li>{esc(x)}</li>' for x in t.get('learn', []))
+        who = ''.join(f'<li>{esc(x)}</li>' for x in t.get('who', []))
+        parts, part, rows = [], None, []
+        for m in mods:
+            if m.get('part') != part:
+                if rows:
+                    parts.append(f'<div class="opart"><h3>{esc(part)}</h3><ol class="olist">{"".join(rows)}</ol></div>')
+                part, rows = m.get('part'), []
+            rows.append(f'<li><a href="{m["slug"]}.html" data-testid="course-module-link" data-module="{m["slug"]}">'
+                        f'<span class="num">{m["n"]}</span><span class="otext"><b>{esc(m["title"])}</b>'
+                        f'<span>{esc(m.get("summary", ""))}</span></span><span class="omin">{m.get("minutes", "")} min</span></a></li>')
+        parts.append(f'<div class="opart"><h3>{esc(part)}</h3><ol class="olist">{"".join(rows)}</ol></div>')
+        body = f'''<section class="band lhero" aria-labelledby="track-title" style="--c:{t.get("color", "#e8251a")}">
+  <div class="wrap">
+    {crumbs([("Home", "index.html"), (label, f"{kind}/"), (t["title"], None)], 2)}
+    <p class="tlevel big">{esc(t.get("level", ""))}</p>
+    <h1 id="track-title" data-testid="track-title">{esc(t["title"])}</h1>
+    <p class="lead">{esc(t["summary"])}</p>
+    <ul class="facts-row" id="track-facts" data-testid="track-facts">
+      <li><b>{len(mods)}</b> modules</li><li><b>about {round(mins / 60)}</b> hours of reading</li><li><b>Free</b> to read</li>
+    </ul>
+    <a class="btn solid" href="{mods[0]["slug"]}.html" id="track-start-link" data-testid="track-start-link">Start with module 1</a>
+  </div>
+</section>
+<section class="band" aria-label="About this course">
+  <div class="wrap two">
+    <div><h2 class="h3">What you will be able to do</h2><ul class="ticks">{learn}</ul></div>
+    <div><h2 class="h3">Who it is for</h2><ul class="ticks">{who}</ul></div>
+  </div>
+</section>
+<section class="band panel" aria-labelledby="outline-title">
+  <div class="wrap"><h2 id="outline-title" data-testid="outline-title">Course outline</h2><div class="outline" id="track-outline" data-testid="track-outline">{"".join(parts)}</div></div>
+</section>'''
+        write(f'{kind}/{t["slug"]}/index.html',
+              page(title=t['title'], desc=t['summary'], body=body, depth=2, active=kind,
+                   search=f'{t["title"]}: a free course on a QA portfolio. {t["summary"]}'))
+
+        for i, m in enumerate(mods):
+            html_body, toc = render_md(m['text'])
+            prev_m = mods[i - 1] if i > 0 else None
+            next_m = mods[i + 1] if i + 1 < len(mods) else None
+            in_lesson = ''.join(f'<li><a href="#{x["id"]}">{esc(x["name"])}</a></li>' for x in toc)
+            pager = '<nav class="pager" aria-label="Previous and next module">'
+            pager += (f'<a href="{prev_m["slug"]}.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>{esc(prev_m["title"])}</b></a>'
+                      if prev_m else '<span></span>')
+            pager += (f'<a href="{next_m["slug"]}.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>{esc(next_m["title"])}</b></a>'
+                      if next_m else f'<a href="../" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Finished →</span><b>Back to all {label.lower()}</b></a>')
+            pager += '</nav>'
+            body = f'''<div class="lesson wrap" style="--c:{t.get("color", "#e8251a")}">
+  <aside class="side" aria-label="{esc(t["title"])} modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>{esc(t["title"])}</span><span class="side-count">{len(mods)} modules</span></summary>
+      {module_list(t, m, 2, kind)}
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="{m["slug"]}">
+    {crumbs([("Home", "index.html"), (label, f"{kind}/"), (t["title"], f"{kind}/{t['slug']}/"), (f"Module {m['n']}", None)], 2)}
+    <p class="kicker">Module {m["n"]} of {len(mods)} · {esc(m.get("part", ""))} · {m.get("minutes", "")} min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">{esc(m["title"])}</h1>
+    <p class="lesson-sum">{esc(m.get("summary", ""))}</p>
+    {f'<nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc">{in_lesson}</ul></nav>' if in_lesson else ''}
+    <div id="lesson-content" data-testid="lesson-content">
+{html_body}
+    </div>
+    {pager}
+  </article>
+</div>'''
+            write(f'{kind}/{t["slug"]}/{m["slug"]}.html',
+                  page(title=f'{m["title"]} · {t["title"]}', desc=m.get('summary', ''), body=body, depth=2, active=kind,
+                       search=f'Module {m["n"]} of the free {t["title"]} course: {m["title"]}. {m.get("summary", "")}'))
+    return tracks
+
+
+# ---------------------------------------------------------------- notes
+
+LOCK = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+
+
+def build_notes():
+    notes = json.loads((CONTENT / 'notes.json').read_text(encoding='utf-8'))
+    cards = []
+    for n in notes:
+        ready = n.get('status') == 'ready'
+        cards.append(f'''<a class="ncard" href="{n["slug"]}.html" id="note-{n["slug"]}-card" data-testid="note-card" data-note="{n["slug"]}" data-subject="{esc(n["subject"])}" data-state="{"ready" if ready else "soon"}" style="--c:{n.get("color", "#1d2f4f")}">
+  <span class="ncover"><span class="nsub">{esc(n["subject"])}</span><b>{esc(n["title"])}</b><span class="nsize">{esc(n["size"])}</span></span>
+  <span class="nbody">
+    <span class="nsum">{esc(n["summary"])}</span>
+    <span class="nprice">{"" if ready else '<span class="pill soon">Being written</span>'}<span><b>₹{n["read_price"]}</b> read</span><span><b>₹{n["download_price"]}</b> read + download</span></span>
+  </span>
+</a>''')
+        # detail page
+        idx = ''.join(
+            f'<li><b>{esc(sec["title"])}</b>{"<ol>" + "".join(f"<li>{esc(x)}</li>" for x in sec.get("items", [])) + "</ol>" if sec.get("items") else ""}</li>'
+            for sec in n['index'])
+        inside = ''.join(f'<li>{esc(x)}</li>' for x in n['inside'])
+        status_line = ('' if ready else
+                       '<p class="soonline" id="note-status-text" data-testid="note-status-text">These notes are being written. '
+                       'You can already pick an option; the notes are sent when they are ready.</p>')
+        body = f'''<section class="band lhero" aria-labelledby="note-title" style="--c:{n.get("color", "#1d2f4f")}">
+  <div class="wrap notehead">
+    {crumbs([("Home", "index.html"), ("Notes", "notes/"), (n["title"], None)], 1)}
+    <div class="notegrid">
+      <div class="notecover" aria-hidden="true"><span class="nsub">{esc(n["subject"])}</span><b>{esc(n["title"])}</b><span class="nsize">{esc(n["size"])}</span></div>
+      <div>
+        <p class="tlevel big">{esc(n["subject"])} notes · PDF</p>
+        <h1 id="note-title" data-testid="note-title">{esc(n["title"])}</h1>
+        <p class="lead">{esc(n["summary"])}</p>
+        {status_line}
+        <div class="buyrow">
+          <button type="button" class="btn solid" id="note-unlock-btn" data-testid="note-unlock-btn" data-note="{n["slug"]}" aria-haspopup="dialog">{LOCK}<span>Unlock the full notes</span></button>
+          <span class="from">from <b>₹{n["read_price"]}</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" aria-label="Index and preview">
+  <div class="wrap two notes-two">
+    <div>
+      <h2 class="h3" id="note-index-title">Index</h2>
+      <p class="muted">The index is free to read. The pages behind it unlock after payment.</p>
+      <ol class="nindex" id="note-index-list" data-testid="note-index-list">{idx}</ol>
+    </div>
+    <div>
+      <h2 class="h3">What you get</h2>
+      <ul class="ticks" id="note-inside-list" data-testid="note-inside-list">{inside}</ul>
+      <div class="locked" id="note-locked-panel" data-testid="note-locked-panel" data-state="locked">
+        <div class="fakepage" aria-hidden="true"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div>
+        <div class="lockmsg">{LOCK}<b>The full pages are locked</b><span>Unlock to read them online, or to read and download the PDF.</span>
+          <button type="button" class="btn small" id="note-unlock-btn-2" data-testid="note-unlock-btn-2" data-note="{n["slug"]}" aria-haspopup="dialog">See prices</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog class="buy" id="note-dialog" data-testid="note-dialog" aria-labelledby="note-dialog-title" data-note="{n["slug"]}">
+  <div class="dlg-head">
+    <h2 id="note-dialog-title" data-testid="note-dialog-title" class="h3">Unlock “{esc(n["title"])}”</h2>
+    <button type="button" class="x" id="note-dialog-close-btn" data-testid="note-dialog-close-btn" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="opts">
+    <div class="opt" id="note-option-read" data-testid="note-option-read">
+      <p class="optname">Read online</p>
+      <p class="optprice">₹{n["read_price"]}</p>
+      <ul><li>Read every page in your browser</li><li>Private view-only link sent to your email</li><li>No download or print</li></ul>
+      <a class="btn solid paylink" id="note-pay-read-link" data-testid="note-pay-read-link" data-note="{n["slug"]}" data-option="read" href="#" target="_blank" rel="noopener">Pay ₹{n["read_price"]}</a>
+    </div>
+    <div class="opt best" id="note-option-download" data-testid="note-option-download">
+      <p class="optname">Read + download <span class="pill live">Best value</span></p>
+      <p class="optprice">₹{n["download_price"]}</p>
+      <ul><li>Everything in Read online</li><li>The PDF to keep, with bookmarks</li><li>{esc(n.get("extra", "Practice files where included"))}</li></ul>
+      <a class="btn solid paylink" id="note-pay-download-link" data-testid="note-pay-download-link" data-note="{n["slug"]}" data-option="download" href="#" target="_blank" rel="noopener">Pay ₹{n["download_price"]}</a>
+    </div>
+  </div>
+  <p class="paynote" id="note-pay-note" data-testid="note-pay-note">Payments are handled by Instamojo (UPI, cards, net banking). After paying, the link or PDF is sent to your email.</p>
+</dialog>'''
+        write(f'notes/{n["slug"]}.html',
+              page(title=f'{n["title"]} notes', desc=n['summary'], body=body, depth=1, active='notes',
+                   search=f'Paid study notes: {n["title"]} ({n["subject"]}). The index is free; the full PDF unlocks for ₹{n["read_price"]} to read or ₹{n["download_price"]} to read and download.'))
+
+    subjects = []
+    for n in notes:
+        if n['subject'] not in subjects:
+            subjects.append(n['subject'])
+    filt = ''.join(f'<button type="button" data-testid="notes-filter-btn" data-filter="{esc(s)}" aria-pressed="false">{esc(s)}</button>' for s in subjects)
+    body = f'''<section class="band lhero" aria-labelledby="notes-title">
+  <div class="wrap">
+    {crumbs([("Home", "index.html"), ("Notes", None)], 1)}
+    <h1 id="notes-title" data-testid="notes-title">Study notes</h1>
+    <p class="lead">Beginner-friendly notes for testers, written with real-time examples. Open any notes to read the index for free. Unlock to read online, or to read and download the PDF.</p>
+  </div>
+</section>
+<section class="band" aria-label="All notes">
+  <div class="wrap">
+    <div class="filters notefilters" role="group" aria-label="Filter notes by subject" id="notes-filter-group" data-testid="notes-filter-group">
+      <button type="button" data-testid="notes-filter-btn" data-filter="all" aria-pressed="true">All</button>{filt}
+    </div>
+    <p class="count" id="notes-count-text" data-testid="notes-count-text" aria-live="polite">Showing {len(notes)} of {len(notes)} notes</p>
+    <div class="ngrid" id="notes-grid" data-testid="notes-grid">{"".join(cards)}</div>
+  </div>
+</section>'''
+    write('notes/index.html', page(title='Notes', desc='Study notes for testers: index free, full PDF after payment.', body=body,
+                                   depth=1, active='notes',
+                                   search='Paid study notes for software testers: TypeScript, Playwright, SQL, API testing, Python, Selenium, Java. Index free; unlock to read or download.'))
+    return notes
+
+
+def main():
+    (ROOT / 'css' / 'code.css').write_text(
+        '/* Code colours (generated by tools/build.py from Pygments "github-dark") */\n'
+        + HtmlFormatter(style='github-dark').get_style_defs('.hl'), encoding='utf-8')
+    courses = build_track('courses', 'Courses')
+    langs = build_track('languages', 'Languages')
+    notes = build_notes()
+    print('courses:', {c['slug']: len(c['modules']) for c in courses})
+    print('languages:', {c['slug']: len(c['modules']) for c in langs})
+    print('notes:', len(notes))
+
+
+if __name__ == '__main__':
+    main()

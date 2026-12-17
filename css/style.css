@@ -380,15 +380,21 @@ fieldset.radios[aria-invalid=true] input[type=radio]{outline:2px solid var(--acc
 /* ---------- Responsive ---------- */
 @media (max-width:1020px){
   .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .menu a{padding-inline:9px}
 }
-@media (max-width:900px){
+@media (min-width:1181px) and (max-width:1320px){
+  .menu a{padding-inline:9px;font-size:14.5px}
+  .menu .cta{padding-inline:14px}
+}
+/* The menu folds into the burger below 1180px: ten links don't fit on one line there */
+@media (max-width:1180px){
   .burger{display:flex}
-  .menu{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px max(5vw,16px) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgb(0 0 0 / .3)}
+  .menu{position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px max(5vw,16px) 18px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgb(0 0 0 / .3);max-height:calc(100vh - 68px);overflow-y:auto}
   .menu[data-state=closed]{display:none}
   .menu a{padding:13px 12px;font-size:17px}
   .menu a[aria-current]::after{left:12px;right:auto;width:28px;bottom:6px}
   .menu .cta{margin:8px 0 0;text-align:center}
+}
+@media (max-width:900px){
   .hero-grid,.two{grid-template-columns:minmax(0,1fr)}
   .rig{max-width:620px}
 }

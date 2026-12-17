@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Non-functional testing: performance, security, usability and more · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 9 of the free Manual Testing: Beginner to Advanced course: Non-functional testing: performance, security, usability and more. How well the system works, not just what it does: performance, load and stress, security, usability, compatibility, accessibility and localization, with the free tools to start.">
+  <meta name="description" content="How well the system works, not just what it does: performance, load and stress, security, usability, compatibility, accessibility and localization, with the free tools to start.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing" aria-current="page"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="non-functional-testing">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 9</li></ol></nav>
+    <p class="kicker">Module 9 of 22 · Part 2 · Requirements and test design · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Non-functional testing: performance, security, usability and more</h1>
+    <p class="lesson-sum">How well the system works, not just what it does: performance, load and stress, security, usability, compatibility, accessibility and localization, with the free tools to start.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#what-non-functional-testing-checks">What non-functional testing checks</a></li><li><a href="#performance-testing">Performance testing</a></li><li><a href="#security-testing">Security testing</a></li><li><a href="#usability-testing">Usability testing</a></li><li><a href="#compatibility-testing">Compatibility testing</a></li><li><a href="#accessibility-testing">Accessibility testing</a></li><li><a href="#localization-and-globalization">Localization and globalization</a></li><li><a href="#reliability-and-recovery">Reliability and recovery</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="what-non-functional-testing-checks">What non-functional testing checks</h2>
+<p>A billing screen can calculate every rupee correctly and still fail: if it takes 20 seconds to save on a busy festival day, if a cashier can see the manager's reports, or if it doesn't work on the shop's old tablet. <strong>Non-functional testing</strong> checks these qualities.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Quality</th>
+<th>The question</th>
+<th>Main testing type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Is it fast enough?</td>
+<td>Performance, load, stress</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Is data safe? Can only the right people do things?</td>
+<td>Security testing</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Is it easy to use?</td>
+<td>Usability testing</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Does it work on all browsers, devices, OS?</td>
+<td>Compatibility / cross-browser</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Can people with disabilities use it?</td>
+<td>Accessibility testing</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Does it keep working over time and recover from failures?</td>
+<td>Reliability, recovery</td>
+</tr>
+<tr>
+<td>Localization</td>
+<td>Is it right for the region: language, currency, dates?</td>
+<td>Localization</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="performance-testing">Performance testing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What you do</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Load testing</strong></td>
+<td>Run the expected number of users (e.g. 500 cashiers billing at once)</td>
+<td>Does it meet the response-time goals at normal peak?</td>
+</tr>
+<tr>
+<td><strong>Stress testing</strong></td>
+<td>Increase users beyond the limit until it breaks</td>
+<td>Where does it break, and does it recover cleanly?</td>
+</tr>
+<tr>
+<td><strong>Spike testing</strong></td>
+<td>Jump suddenly from 50 to 2,000 users</td>
+<td>What happens at 12:00 on a sale day?</td>
+</tr>
+<tr>
+<td><strong>Endurance (soak) testing</strong></td>
+<td>Normal load for many hours</td>
+<td>Memory leaks, slowdowns over time</td>
+</tr>
+<tr>
+<td><strong>Volume testing</strong></td>
+<td>Huge data (10 million bills)</td>
+<td>Do searches and reports still work?</td>
+</tr>
+<tr>
+<td><strong>Scalability testing</strong></td>
+<td>Add servers/resources</td>
+<td>Does performance grow with resources?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key measurements:</strong> response time (e.g. 95% of requests under 2 seconds), throughput (requests per second), error rate, CPU and memory use.</p>
+<p>As a manual tester you won't usually run load tests, but you will:</p>
+<ul>
+<li>Notice and report slow screens with <strong>numbers</strong> (use the DevTools Network tab: "the bill list API took 8.4 seconds for 3,000 bills").</li>
+<li>Check pages with <strong>Lighthouse</strong> (built into Chrome DevTools → Lighthouse tab) for page speed.</li>
+<li>Support performance engineers with scenarios and data.</li>
+</ul>
+<p><a class="dl" href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Apache JMeter</span></a>
+<a class="dl" href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Learn k6 (load testing)</span></a></p>
+<h2 id="security-testing">Security testing</h2>
+<p>Security testing checks that data and functions are protected. Specialist security testers do deep work (penetration testing), but every functional tester must check the basics in the application they test.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Basic check</th>
+<th>Example test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Wrong password is rejected; account locks after N attempts; password rules are enforced</td>
+</tr>
+<tr>
+<td><strong>Authorization (roles)</strong></td>
+<td>A cashier opens the manager's URL directly (e.g. <code>/reports/profit</code>) → must be refused, not just hidden from the menu</td>
+</tr>
+<tr>
+<td><strong>Session</strong></td>
+<td>After logout, the browser Back button must not show the data; session expires after inactivity</td>
+</tr>
+<tr>
+<td><strong>Input validation</strong></td>
+<td>Special characters like <code>' " &lt; &gt; ;</code> in text fields don't break the page or show errors with database details</td>
+</tr>
+<tr>
+<td><strong>Data exposure</strong></td>
+<td>Passwords never shown or sent in plain text; card/Aadhaar numbers masked; API responses don't include other customers' data</td>
+</tr>
+<tr>
+<td><strong>HTTPS</strong></td>
+<td>All pages use https; no mixed content warnings</td>
+</tr>
+<tr>
+<td><strong>Error messages</strong></td>
+<td>No stack traces or SQL errors shown to users</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: a real authorization bug</p>
+<p>In a store app, the <strong>Cancel bill</strong> button is hidden for cashiers. A tester copies the cancel API call from the Network tab (logged in as manager), then logs in as a cashier and sends the same call from Postman. The bill is cancelled. The button was hidden, but the <strong>server didn't check the role</strong>. This is one of the most common serious bugs in real applications, and a functional tester found it.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Only test what you are allowed to test</p>
+<p>Security checks are done only on your project's QA environment, with permission. Never try them on other websites or on production.</p>
+</div>
+<h2 id="usability-testing">Usability testing</h2>
+<p>Is the system easy to learn, quick to use and pleasant? Check:</p>
+<ul>
+<li>Can a new user complete the main task without help?</li>
+<li>How many clicks or fields does a common task need?</li>
+<li>Are labels and messages clear? Does an error say how to fix it?</li>
+<li>Is the most used button the easiest to reach? Does Enter/Tab work as expected for fast data entry?</li>
+<li>Are dangerous actions (delete, cancel) confirmed?</li>
+</ul>
+<h2 id="compatibility-testing">Compatibility testing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Check on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Browser</td>
+<td>Chrome, Edge, Firefox, Safari (the versions your users use)</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 10/11, macOS, Android, iOS</td>
+</tr>
+<tr>
+<td>Device / screen</td>
+<td>Desktop, laptop, tablet, phone; different resolutions</td>
+</tr>
+<tr>
+<td>Hardware</td>
+<td>Bill printers, barcode scanners, weighing scales (in retail)</td>
+</tr>
+<tr>
+<td>Backward compatibility</td>
+<td>Old data, old app versions still work after the update</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the browser's <strong>device toolbar</strong> for quick responsive checks, and real devices for final checks. Cloud services such as BrowserStack or LambdaTest provide many real browsers and devices.</p>
+<h2 id="accessibility-testing">Accessibility testing</h2>
+<p>Accessibility (often written <strong>a11y</strong>) means people with disabilities can use the app: blind users with screen readers, people who use only a keyboard, people with low vision or colour blindness. Many countries require it by law, and the standard is <strong>WCAG</strong>.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard only</td>
+<td>Use Tab, Shift+Tab, Enter, Space, Esc. Can you reach and use everything? Is focus visible?</td>
+</tr>
+<tr>
+<td>Labels</td>
+<td>Every field has a label; images have alt text</td>
+</tr>
+<tr>
+<td>Colour contrast</td>
+<td>Text is readable; information is not shown by colour alone</td>
+</tr>
+<tr>
+<td>Screen reader</td>
+<td>Try NVDA (Windows) or VoiceOver (Mac/iPhone) on the main flow</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>The page works at 200% zoom</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="dl" href="https://www.deque.com/axe/devtools/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Install axe DevTools (browser extension)</span></a>
+<a class="dl" href="https://www.nvaccess.org/download/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download NVDA screen reader</span></a></p>
+<h2 id="localization-and-globalization">Localization and globalization</h2>
+<ul>
+<li>Currency shown as <strong>₹1,50,000.00</strong> (Indian grouping), not 150,000.00, where required.</li>
+<li>Dates in <strong>DD-MM-YYYY</strong> where users expect it; time zones (IST).</li>
+<li>Translations fit in buttons; Hindi/Telugu text displays correctly.</li>
+<li>Tax rules for the region (GST in India).</li>
+</ul>
+<h2 id="reliability-and-recovery">Reliability and recovery</h2>
+<ul>
+<li>Kill the network while saving a bill: is the bill saved once, or twice, or not at all? Does the user get a clear message?</li>
+<li>Restart the server during use: can users continue after it returns?</li>
+<li>Double-click <strong>Save</strong>: is the bill created only once?</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">The double-click test</p>
+<p>Double-clicking Save, or pressing Enter twice, creates duplicate records in a surprising number of applications. Try it on every important save button.</p>
+</div>
+<h2 id="practice-task">Practice task</h2>
+<p>Pick any web app you are allowed to test (for example a practice site from Module 1) and do a 30-minute non-functional session: run Lighthouse, navigate it with the keyboard only, run axe, check it on a phone size, and try the double-click test. Write down 5 findings.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Load vs stress testing?</p>
+<p>"Load testing checks behaviour under the expected peak load against response-time goals. Stress testing goes beyond the limit to find the breaking point and see whether the system fails and recovers gracefully."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What security checks do you do as a functional tester?</p>
+<p>"Authentication rules, role-based access including opening restricted URLs and APIs directly, session expiry and logout, input validation with special characters, masking of sensitive data, and that errors don't expose technical details. Only in the QA environment."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is compatibility testing?</p>
+<p>"Checking the app works across browsers, operating systems, devices and screen sizes, and with older data or versions. I use the browsers and devices our users actually use, from analytics or the client."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is accessibility testing?</p>
+<p>"Checking that people with disabilities can use the app: keyboard-only navigation, screen reader support, labels, alt text, colour contrast, following WCAG."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="functional-testing-types.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Functional testing types: smoke, sanity, regression and more</b></a><a href="test-design-techniques.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Test design techniques: find more bugs with fewer tests</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

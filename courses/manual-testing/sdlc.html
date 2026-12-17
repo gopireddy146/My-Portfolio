@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDLC: how software is built, and where the tester fits · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 3 of the free Manual Testing: Beginner to Advanced course: SDLC: how software is built, and where the tester fits. The phases every software project goes through, the Waterfall, V-Model and Agile ways of running them, and what the tester does in each.">
+  <meta name="description" content="The phases every software project goes through, the Waterfall, V-Model and Agile ways of running them, and what the tester does in each.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc" aria-current="page"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="sdlc">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 3</li></ol></nav>
+    <p class="kicker">Module 3 of 22 · Part 1 · Foundations · 25 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">SDLC: how software is built, and where the tester fits</h1>
+    <p class="lesson-sum">The phases every software project goes through, the Waterfall, V-Model and Agile ways of running them, and what the tester does in each.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#what-is-the-sdlc">What is the SDLC?</a></li><li><a href="#sdlc-models">SDLC models</a></li><li><a href="#comparison-table-interview-favourite">Comparison table (interview favourite)</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="what-is-the-sdlc">What is the SDLC?</h2>
+<p>The <strong>Software Development Life Cycle (SDLC)</strong> is the series of steps a team follows to build software, from the first idea to the live product and its maintenance. Every company follows some version of it, even if it does not use the name.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Question it answers</th>
+<th>Who leads</th>
+<th>What the tester does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Requirement gathering</td>
+<td>What does the customer need?</td>
+<td>Business analyst, product owner</td>
+<td>Reads requirements, asks questions, finds gaps</td>
+</tr>
+<tr>
+<td>2. Analysis and planning</td>
+<td>Is it possible? How long, how much?</td>
+<td>Project manager, architect</td>
+<td>Estimates testing effort, plans the test approach</td>
+</tr>
+<tr>
+<td>3. Design</td>
+<td>How will it be built? Screens, database, APIs</td>
+<td>Architect, designer</td>
+<td>Reviews designs and prototypes for testability</td>
+</tr>
+<tr>
+<td>4. Development (coding)</td>
+<td>Build it</td>
+<td>Developers</td>
+<td>Writes test scenarios and test cases</td>
+</tr>
+<tr>
+<td>5. Testing</td>
+<td>Does it work?</td>
+<td>Testers</td>
+<td>Executes tests, reports and retests bugs</td>
+</tr>
+<tr>
+<td>6. Deployment</td>
+<td>Put it live</td>
+<td>DevOps, release manager</td>
+<td>Smoke test on production after release</td>
+</tr>
+<tr>
+<td>7. Maintenance</td>
+<td>Keep it working, add changes</td>
+<td>Support, developers</td>
+<td>Tests fixes and changes, runs regression</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: a new 'Old gold exchange' feature in a jewellery ERP</p>
+<ol>
+<li><strong>Requirement:</strong> the store wants customers to exchange old gold against new jewellery.</li>
+<li><strong>Analysis:</strong> the BA learns the rules: purity test, deduction %, today's rate.</li>
+<li><strong>Design:</strong> a new screen, a new database table <code>old_gold_receipts</code>, and an API.</li>
+<li><strong>Development:</strong> developers build the screen and the calculation.</li>
+<li><strong>Testing:</strong> testers check weight × purity × rate − deduction, the print, the stock entry, the bill adjustment.</li>
+<li><strong>Deployment:</strong> released to stores on a Sunday night.</li>
+<li><strong>Maintenance:</strong> a store reports the print shows grams with 2 decimals instead of 3; a fix is tested and released.</li>
+</ol>
+</div>
+<h2 id="sdlc-models">SDLC models</h2>
+<p>A <strong>model</strong> is the way the phases are arranged in time. You will hear about three in every interview.</p>
+<h3 id="waterfall">Waterfall</h3>
+<p>Each phase finishes completely before the next starts, like water falling down steps. Testing happens only after all coding is finished.</p>
+<div class="hl"><pre><span></span><code>Requirements → Design → Coding → Testing → Deployment → Maintenance
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Good</th>
+<th>Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple, easy to manage, clear documents</td>
+<td>Bugs are found very late, when they are expensive</td>
+</tr>
+<tr>
+<td>Works when requirements never change (rare)</td>
+<td>The customer sees nothing until the end</td>
+</tr>
+<tr>
+<td></td>
+<td>A change in requirements means going back to the start</td>
+</tr>
+</tbody>
+</table></div>
+<p>Where you still see it: government projects, fixed-price contracts, some banking and defence projects.</p>
+<h3 id="v-model-verification-and-validation-model">V-Model (Verification and Validation model)</h3>
+<p>The V-Model fixes Waterfall's biggest problem: testing is <strong>planned</strong> at every stage on the left, and <strong>executed</strong> at the matching stage on the right.</p>
+<div class="hl"><pre><span></span><code>Requirements analysis  ─────────────────────►  Acceptance testing (UAT)
+   System design  ────────────────────►  System testing
+      Architecture design  ────────►  Integration testing
+         Module design  ───────►  Unit testing
+                      \           /
+                        Coding
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Left side (verification)</th>
+<th>Test written at this time</th>
+<th>Right side (validation)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>Acceptance test plan</td>
+<td>User acceptance testing</td>
+</tr>
+<tr>
+<td>System design</td>
+<td>System test cases</td>
+<td>System testing</td>
+</tr>
+<tr>
+<td>Architecture design</td>
+<td>Integration test cases</td>
+<td>Integration testing</td>
+</tr>
+<tr>
+<td>Module design</td>
+<td>Unit test cases</td>
+<td>Unit testing</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key idea:</strong> testers start working on day one, by reviewing requirements and writing acceptance tests, not after coding.</p>
+<h3 id="agile-scrum">Agile (Scrum)</h3>
+<p>Agile builds software in <strong>small pieces</strong>, delivered every 1 to 4 weeks. Each piece goes through all the SDLC phases quickly: plan, build, test, show to the customer. The most common Agile method is <strong>Scrum</strong>, and most Indian IT companies today run 2-week <strong>sprints</strong>.</p>
+<div class="hl"><pre><span></span><code>Product backlog → Sprint planning → [ 2-week sprint: build + test daily ] → Sprint review → Retrospective → next sprint
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Good</th>
+<th>Things to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The customer sees working software every 2 weeks</td>
+<td>Less documentation: testers must ask questions actively</td>
+</tr>
+<tr>
+<td>Changes are welcome</td>
+<td>Regression grows every sprint: automation becomes important</td>
+</tr>
+<tr>
+<td>Testers work with developers daily</td>
+<td>Testing time is short: risk-based priorities matter</td>
+</tr>
+</tbody>
+</table></div>
+<p>You will learn Agile testing in detail in Module 17.</p>
+<h3 id="other-models-you-should-recognise">Other models you should recognise</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>One-line idea</th>
+<th>Used when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iterative / Incremental</td>
+<td>Build the system in versions, each adding features</td>
+<td>Large products built in releases</td>
+</tr>
+<tr>
+<td>Spiral</td>
+<td>Repeat plan → risk analysis → build → evaluate, in loops</td>
+<td>High-risk projects</td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>Build a quick model first, get feedback, then build properly</td>
+<td>Requirements are unclear</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Development + operations together, with continuous integration and delivery (CI/CD)</td>
+<td>Frequent releases, many times a day or week</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="comparison-table-interview-favourite">Comparison table (interview favourite)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Waterfall</th>
+<th>V-Model</th>
+<th>Agile (Scrum)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When testing starts</td>
+<td>After coding</td>
+<td>Planning starts at requirements</td>
+<td>From the first sprint, every day</td>
+</tr>
+<tr>
+<td>Requirement changes</td>
+<td>Very hard</td>
+<td>Hard</td>
+<td>Expected and welcome</td>
+</tr>
+<tr>
+<td>Customer feedback</td>
+<td>At the end</td>
+<td>At the end</td>
+<td>Every sprint</td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td>Heavy</td>
+<td>Heavy</td>
+<td>Light (stories, acceptance criteria)</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Fixed, clear requirements</td>
+<td>Safety-critical, fixed requirements</td>
+<td>Changing requirements, products</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>Take a feature you know, such as "Forgot password" on any app. Write one line for each SDLC phase describing what would happen in that phase, and one line for what the tester does in it.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is SDLC? Name its phases.</p>
+<p>"The Software Development Life Cycle is the process of building software: requirement gathering, analysis and planning, design, development, testing, deployment and maintenance."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is the V-Model? How is it better than Waterfall?</p>
+<p>"In the V-Model every development phase has a matching test phase, and the tests are planned at the same time as the development phase. So testers start from the requirements, and defects are found earlier than in Waterfall, where testing starts only after coding."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Which model does your project follow?</p>
+<p>Answer honestly, with detail: <strong>"Agile Scrum with 2-week sprints. We have sprint planning, daily stand-up, refinement, sprint review and retrospective. I test stories in the same sprint, and we run a regression before each release."</strong></p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: When should testing start?</p>
+<p>"As early as possible: from requirement review. Early testing finds defects when they are cheapest to fix. This is the 'early testing' principle, also called shift-left."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="what-is-software-testing.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>What is software testing?</b></a><a href="stlc.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>STLC: the six phases of testing</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

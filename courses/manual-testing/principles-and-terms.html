@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The 7 testing principles and the words testers use · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 5 of the free Manual Testing: Beginner to Advanced course: The 7 testing principles and the words testers use. The seven principles every interviewer asks about, explained with real project situations, plus static vs dynamic testing and the main testing roles.">
+  <meta name="description" content="The seven principles every interviewer asks about, explained with real project situations, plus static vs dynamic testing and the main testing roles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms" aria-current="page"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="principles-and-terms">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 5</li></ol></nav>
+    <p class="kicker">Module 5 of 22 · Part 1 · Foundations · 20 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">The 7 testing principles and the words testers use</h1>
+    <p class="lesson-sum">The seven principles every interviewer asks about, explained with real project situations, plus static vs dynamic testing and the main testing roles.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-principles-matter">Why principles matter</a></li><li><a href="#principle-1-testing-shows-the-presence-of-defects-not-their-absence">Principle 1: Testing shows the presence of defects, not their absence</a></li><li><a href="#principle-2-exhaustive-testing-is-impossible">Principle 2: Exhaustive testing is impossible</a></li><li><a href="#principle-3-early-testing-saves-time-and-money">Principle 3: Early testing saves time and money</a></li><li><a href="#principle-4-defects-cluster-together">Principle 4: Defects cluster together</a></li><li><a href="#principle-5-beware-of-the-pesticide-paradox">Principle 5: Beware of the pesticide paradox</a></li><li><a href="#principle-6-testing-is-context-dependent">Principle 6: Testing is context dependent</a></li><li><a href="#principle-7-absence-of-errors-is-a-fallacy">Principle 7: Absence-of-errors is a fallacy</a></li><li><a href="#static-and-dynamic-testing">Static and dynamic testing</a></li><li><a href="#who-does-what-in-a-project">Who does what in a project</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-principles-matter">Why principles matter</h2>
+<p>The seven testing principles (from ISTQB, the international testing board) are not theory for exams. Each one explains a situation you will meet at work, and each one helps you answer a real question from your manager, such as "Why didn't you find this bug?" or "Can you test everything by Friday?".</p>
+<h2 id="principle-1-testing-shows-the-presence-of-defects-not-their-absence">Principle 1: Testing shows the presence of defects, not their absence</h2>
+<p>Testing can prove that bugs exist. It can never prove that there are none.</p>
+<div class="admonition example">
+<p class="admonition-title">At work</p>
+<p>Your manager asks: <em>"Is the billing module bug-free?"</em> The right answer is: <strong>"I executed 180 test cases covering all the acceptance criteria and the main risks; 178 passed, 2 bugs are open and low priority. No critical issues are known."</strong> Never say "bug-free".</p>
+</div>
+<h2 id="principle-2-exhaustive-testing-is-impossible">Principle 2: Exhaustive testing is impossible</h2>
+<p>You cannot test every combination. A bill screen with 5 payment modes, 4 metal types, 3 purity levels, discount 0–100% (with 2 decimals) and 10,000 items already gives billions of combinations.</p>
+<p><strong>What we do instead:</strong> risk-based testing and test design techniques (Module 10): boundary values, equivalence classes, pairwise combinations. They choose a <strong>small set of tests that finds most bugs</strong>.</p>
+<h2 id="principle-3-early-testing-saves-time-and-money">Principle 3: Early testing saves time and money</h2>
+<p>A question in a requirement meeting costs minutes. The same problem found in production costs days. This is why testers review stories in refinement meetings (<strong>shift-left</strong>).</p>
+<h2 id="principle-4-defects-cluster-together">Principle 4: Defects cluster together</h2>
+<p>Most bugs are found in a small number of modules (the 80/20 rule: about 80% of bugs in about 20% of modules). These are usually the most complex modules, the newest ones, or the ones changed most often.</p>
+<div class="admonition example">
+<p class="admonition-title">At work</p>
+<p>In a jewellery ERP, the modules with the most bugs are usually <strong>billing calculations</strong> (rates, purity, making charges, GST, discounts) and <strong>reports</strong>, not the master screens like "Add city". After a few sprints, put more testing time where the bugs cluster.</p>
+</div>
+<h2 id="principle-5-beware-of-the-pesticide-paradox">Principle 5: Beware of the pesticide paradox</h2>
+<p>If you run the same tests again and again, they stop finding new bugs, just as insects become resistant to the same pesticide.</p>
+<p><strong>What we do:</strong> review and update test cases every release, add new tests for every bug found in production, and do exploratory testing with fresh ideas.</p>
+<h2 id="principle-6-testing-is-context-dependent">Principle 6: Testing is context dependent</h2>
+<p>How you test depends on the product. A banking app needs deep security and data accuracy testing; a game needs performance and fun; a medical app needs safety and strict regulation; a marketing website needs browser compatibility and speed.</p>
+<h2 id="principle-7-absence-of-errors-is-a-fallacy">Principle 7: Absence-of-errors is a fallacy</h2>
+<p>Software with no known bugs can still be useless, if it does not solve the user's problem.</p>
+<div class="admonition example">
+<p class="admonition-title">At work</p>
+<p>A new billing screen passes all 200 test cases, but cashiers now need 9 clicks to make a bill that used to take 4. The store refuses to use it. The software "works" but fails the user. This is why testers also think about <strong>usability</strong> and talk to real users when they can.</p>
+</div>
+<h2 id="static-and-dynamic-testing">Static and dynamic testing</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Static testing</th>
+<th>Dynamic testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is the code run?</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>What is checked</td>
+<td>Documents, designs, code, test cases</td>
+<td>The running application</td>
+</tr>
+<tr>
+<td>How</td>
+<td>Reviews, walkthroughs, inspections, code analysis tools</td>
+<td>Executing test cases</td>
+</tr>
+<tr>
+<td>Finds</td>
+<td>Defects in requirements and design: missing rules, conflicts, ambiguity</td>
+<td>Failures in behaviour</td>
+</tr>
+<tr>
+<td>When</td>
+<td>Early, before coding or before execution</td>
+<td>After a build is available</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Reading the story and finding "max discount is not defined"</td>
+<td>Entering 150% discount and seeing it accepted</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="types-of-review">Types of review</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Review</th>
+<th>Formality</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Informal review</td>
+<td>Low</td>
+<td>A colleague looks at your test cases and gives comments</td>
+</tr>
+<tr>
+<td>Walkthrough</td>
+<td>Medium</td>
+<td>The author explains the document to the team, step by step</td>
+</tr>
+<tr>
+<td>Technical review</td>
+<td>Medium–high</td>
+<td>Experts check the technical content, e.g. a design review</td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>High</td>
+<td>A trained moderator, a checklist, defects logged and measured</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="who-does-what-in-a-project">Who does what in a project</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Main responsibility</th>
+<th>How a tester works with them</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product owner / Business analyst</td>
+<td>Decides what to build; writes stories and acceptance criteria</td>
+<td>Clarify requirements; confirm expected behaviour</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td>Builds and unit-tests the feature</td>
+<td>Reproduce bugs together; review fixes</td>
+</tr>
+<tr>
+<td>Tester / QA engineer</td>
+<td>Tests the product, reports defects, gives quality status</td>
+<td></td>
+</tr>
+<tr>
+<td>QA lead / Test manager</td>
+<td>Plans testing, allocates work, reports to management</td>
+<td>Daily status, estimates, risks</td>
+</tr>
+<tr>
+<td>Scrum master</td>
+<td>Removes blockers, runs the Scrum events</td>
+<td>Raise blockers (e.g. "QA environment is down")</td>
+</tr>
+<tr>
+<td>DevOps engineer</td>
+<td>Builds, environments, deployments</td>
+<td>Ask for builds, logs, environment fixes</td>
+</tr>
+<tr>
+<td>UAT / Business users</td>
+<td>Confirm it works for the business</td>
+<td>Support them during UAT; reproduce their issues</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>For each of the seven principles, write one sentence from your own experience or from an app you use, like the examples above. Saying the principle with your own example is the best way to answer in an interview.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Explain the seven testing principles.</p>
+<p>"1) Testing shows the presence of defects, not their absence. 2) Exhaustive testing is impossible, so we prioritise by risk. 3) Early testing saves cost. 4) Defects cluster in a few modules. 5) The pesticide paradox: tests must be updated or they stop finding bugs. 6) Testing depends on the context. 7) Absence of errors doesn't mean the product is useful."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is the pesticide paradox and how do you handle it?</p>
+<p>"Running the same tests repeatedly stops finding new bugs. I handle it by reviewing and updating test cases each release, adding tests for production bugs, and doing exploratory sessions in risky areas."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Static vs dynamic testing?</p>
+<p>"Static testing checks work products without running the code: requirement reviews, walkthroughs, inspections. Dynamic testing runs the application. Static testing finds defects earlier, so they are cheaper to fix."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="stlc.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>STLC: the six phases of testing</b></a><a href="requirements-analysis.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Understanding requirements: BRS, SRS, user stories and acceptance criteria</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

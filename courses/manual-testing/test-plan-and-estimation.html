@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test plan, test strategy and estimation · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 12 of the free Manual Testing: Beginner to Advanced course: Test plan, test strategy and estimation. What goes into a test plan, how it differs from a test strategy, how to estimate testing effort, and how risk-based testing decides what to test first.">
+  <meta name="description" content="What goes into a test plan, how it differs from a test strategy, how to estimate testing effort, and how risk-based testing decides what to test first.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation" aria-current="page"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="test-plan-and-estimation">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 12</li></ol></nav>
+    <p class="kicker">Module 12 of 22 · Part 3 · Planning, execution and defects · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Test plan, test strategy and estimation</h1>
+    <p class="lesson-sum">What goes into a test plan, how it differs from a test strategy, how to estimate testing effort, and how risk-based testing decides what to test first.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#test-strategy-and-test-plan">Test strategy and test plan</a></li><li><a href="#what-goes-into-a-test-plan">What goes into a test plan</a></li><li><a href="#estimation-how-long-will-testing-take">Estimation: how long will testing take?</a></li><li><a href="#risk-based-testing">Risk-based testing</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="test-strategy-and-test-plan">Test strategy and test plan</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Test strategy</th>
+<th>Test plan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td>Organisation or product (long-term)</td>
+<td>One project or release</td>
+</tr>
+<tr>
+<td>Answers</td>
+<td><strong>How</strong> we test in general: types, tools, standards</td>
+<td><strong>What, when, who</strong> for this release</td>
+</tr>
+<tr>
+<td>Written by</td>
+<td>Test manager / QA head</td>
+<td>Test lead (testers contribute)</td>
+</tr>
+<tr>
+<td>Changes</td>
+<td>Rarely</td>
+<td>Every release</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"All web products: Chrome + Edge, automation in Playwright, bugs in Jira"</td>
+<td>"Release 4.2: billing discounts, 2 testers, 6 days, UAT on 14th"</td>
+</tr>
+</tbody>
+</table></div>
+<p>In small Agile teams there may be no separate document; the plan is a page in Confluence or the wiki. The <strong>content</strong> is still the same.</p>
+<h2 id="what-goes-into-a-test-plan">What goes into a test plan</h2>
+<p>The IEEE 829 standard lists these sections. Real plans are shorter, but cover the same ideas:</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What to write (example: release 4.2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identifier and introduction</strong></td>
+<td>TP-4.2 · Testing of discount and approval features</td>
+</tr>
+<tr>
+<td><strong>Test items</strong></td>
+<td>Billing module, approvals, print layout, sales report</td>
+</tr>
+<tr>
+<td><strong>Features to be tested</strong></td>
+<td>Discount %, manager approval, GST after discount, print, report, incentive impact</td>
+</tr>
+<tr>
+<td><strong>Features not to be tested</strong></td>
+<td>Old gold exchange (unchanged), mobile app (next release)</td>
+</tr>
+<tr>
+<td><strong>Approach</strong></td>
+<td>Functional + regression of billing; exploratory session on approvals; automated regression suite run</td>
+</tr>
+<tr>
+<td><strong>Pass/fail criteria</strong></td>
+<td>A test passes if actual = expected</td>
+</tr>
+<tr>
+<td><strong>Entry criteria</strong></td>
+<td>Build on QA, smoke test passed, test data loaded</td>
+</tr>
+<tr>
+<td><strong>Exit criteria</strong></td>
+<td>100% of planned tests run; 0 open critical/high bugs; regression ≥ 98% pass</td>
+</tr>
+<tr>
+<td><strong>Suspension and resumption</strong></td>
+<td>Suspend if the smoke test fails or a blocker stops &gt; 30% of tests; resume after a fixed build</td>
+</tr>
+<tr>
+<td><strong>Deliverables</strong></td>
+<td>Test cases, execution report, defect report, test summary report</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>QA server URL, Chrome and Edge, bill printer model, test users per role</td>
+</tr>
+<tr>
+<td><strong>Responsibilities</strong></td>
+<td>Tester A: discounts and print; Tester B: approvals, reports, regression</td>
+</tr>
+<tr>
+<td><strong>Schedule</strong></td>
+<td>Design 2 days; execution 3 days; regression 1 day; UAT support 2 days</td>
+</tr>
+<tr>
+<td><strong>Risks and contingencies</strong></td>
+<td>Late build → reduce to high-priority cases; printer unavailable → test print preview, then print on UAT</td>
+</tr>
+<tr>
+<td><strong>Approvals</strong></td>
+<td>QA lead, project manager, product owner</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="estimation-how-long-will-testing-take">Estimation: how long will testing take?</h2>
+<p>Managers always ask "How many days do you need?". Estimate with a method, not a guess.</p>
+<h3 id="method-1-work-breakdown-most-common">Method 1: work breakdown (most common)</h3>
+<p>Break the work into tasks and estimate each:</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirement analysis and questions</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Test scenarios and test cases (40 cases)</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>Test data preparation</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>Execution (40 cases × ~10 min)</td>
+<td>7 h</td>
+</tr>
+<tr>
+<td>Defect reporting and retesting (expected ~8 bugs)</td>
+<td>5 h</td>
+</tr>
+<tr>
+<td>Regression of billing</td>
+<td>6 h</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>1 h</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>33 h ≈ 4.5 days for one tester</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Add a <strong>buffer of 15–20%</strong> for environment problems, unclear requirements and retests.</p>
+<h3 id="method-2-three-point-estimation">Method 2: three-point estimation</h3>
+<p>For each task give an optimistic (O), most likely (M) and pessimistic (P) time:</p>
+<div class="hl"><pre><span></span><code>Estimate = (O + 4 × M + P) / 6
+Example: O = 3 days, M = 5 days, P = 10 days  →  (3 + 20 + 10) / 6 = 5.5 days
+</code></pre></div>
+
+<h3 id="method-3-past-data-and-ratios">Method 3: past data and ratios</h3>
+<p>"Last release, testing took about 40% of development effort." Useful as a cross-check, not alone.</p>
+<h3 id="in-agile">In Agile</h3>
+<p>Testing effort is included in each story's <strong>story points</strong>, or estimated in hours for the testing sub-task on the board. Give the testing estimate in refinement or planning, so the story's estimate includes testing.</p>
+<h2 id="risk-based-testing">Risk-based testing</h2>
+<p>When time is short, test the most important and most likely-to-break things first.</p>
+<div class="hl"><pre><span></span><code>Risk = likelihood of failure × impact if it fails
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Risk</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GST calculation after discount</td>
+<td>High (new code)</td>
+<td>High (legal, money)</td>
+<td><strong>High</strong></td>
+<td>Test first, deeply</td>
+</tr>
+<tr>
+<td>Manager approval</td>
+<td>High (new)</td>
+<td>Medium</td>
+<td>High</td>
+<td>Test first</td>
+</tr>
+<tr>
+<td>Discount line on print</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Test second</td>
+</tr>
+<tr>
+<td>Discount colour on screen</td>
+<td>Low</td>
+<td>Low</td>
+<td>Low</td>
+<td>Test if time allows</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Likelihood goes up with:</strong> new code, complex logic, many integrations, a history of bugs, rushed development. <strong>Impact goes up with:</strong> money, legal, security, many users, no workaround.</p>
+<h2 id="practice-task">Practice task</h2>
+<p>Write a one-page test plan (using the table of sections above) for <strong>"Customers can pay part of a bill with loyalty points"</strong>, and an estimate using work breakdown plus a 15% buffer.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is a test plan? What does it contain?</p>
+<p>"A document that describes the scope, approach, resources, schedule, environments, entry and exit criteria, risks and deliverables of testing for a release. It's prepared by the test lead and approved by stakeholders."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Test plan vs test strategy?</p>
+<p>"The strategy is the general, long-term approach for the organisation or product; the plan applies it to one project or release with specific scope, people and dates."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you estimate testing effort?</p>
+<p>"I break the work into tasks: analysis, design, data, execution, defect retests, regression and reporting, estimate each from experience or past data, and add a 15–20% buffer. For uncertain items I use three-point estimation."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What would you do if you don't have enough time to test everything?</p>
+<p>"Use risk-based testing: prioritise the features with the highest impact and likelihood of failure, inform the lead of what won't be covered, and get agreement on the accepted risk."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="test-scenarios-and-test-cases.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Writing test scenarios and test cases</b></a><a href="test-data-and-environments.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Test data and test environments</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

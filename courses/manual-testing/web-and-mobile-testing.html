@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web and mobile application testing · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 18 of the free Manual Testing: Beginner to Advanced course: Web and mobile application testing. A complete checklist for testing web pages (forms, navigation, sessions, cookies, browsers, responsive) and the extra things mobile apps need, with real bugs found by each check.">
+  <meta name="description" content="A complete checklist for testing web pages (forms, navigation, sessions, cookies, browsers, responsive) and the extra things mobile apps need, with real bugs found by each check.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing" aria-current="page"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="web-and-mobile-testing">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 18</li></ol></nav>
+    <p class="kicker">Module 18 of 22 · Part 4 · Testing in real projects · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Web and mobile application testing</h1>
+    <p class="lesson-sum">A complete checklist for testing web pages (forms, navigation, sessions, cookies, browsers, responsive) and the extra things mobile apps need, with real bugs found by each check.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#how-a-web-application-works-just-enough">How a web application works (just enough)</a></li><li><a href="#web-testing-checklist">Web testing checklist</a></li><li><a href="#mobile-app-testing">Mobile app testing</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="how-a-web-application-works-just-enough">How a web application works (just enough)</h2>
+<div class="hl"><pre><span></span><code>Browser (HTML, CSS, JavaScript)  ──HTTP request──►  Web/API server  ──SQL──►  Database
+         ◄──────── HTTP response (HTML or JSON) ────────
+</code></pre></div>
+
+<p>When you click <strong>Save</strong>, the browser sends a request (you can see it in DevTools → Network), the server checks and saves the data in the database, and returns a response. A bug can be in any of the three layers, and a good tester can tell which one: the <strong>screen</strong> (front end), the <strong>API</strong> (back end), or the <strong>data</strong> (database).</p>
+<h2 id="web-testing-checklist">Web testing checklist</h2>
+<h3 id="forms-and-fields">Forms and fields</h3>
+<ul>
+<li>Mandatory fields marked and enforced; the error appears next to the field and says how to fix it</li>
+<li>Field lengths, types and formats (EP and BVA from Module 10)</li>
+<li>Leading/trailing spaces trimmed; copy-paste works; autofill doesn't fill wrong fields</li>
+<li>Tab order is logical; Enter submits where expected</li>
+<li>Default values and placeholders are right</li>
+<li>Dropdowns: correct options, order, and the default</li>
+<li>Data is kept when a validation error happens (the user doesn't retype everything)</li>
+<li>Double-click on Save doesn't create duplicates</li>
+</ul>
+<h3 id="navigation-and-links">Navigation and links</h3>
+<ul>
+<li>Every menu item and link opens the right page; no broken links (404)</li>
+<li>Browser <strong>Back</strong> and <strong>Refresh</strong> behave sensibly (no duplicate submission, no lost data warning missing)</li>
+<li>Deep links: opening a page's URL directly works, or redirects to login if needed</li>
+<li>Breadcrumbs and page titles are correct</li>
+</ul>
+<h3 id="sessions-cookies-and-login">Sessions, cookies and login</h3>
+<ul>
+<li>Login, logout and "remember me"</li>
+<li>After logout, Back doesn't show private pages</li>
+<li>Session expiry after inactivity, with a clear message; unsaved work is handled</li>
+<li>Two tabs / two devices logged in at the same time: what is allowed?</li>
+<li>Cookies are set and cleared as expected (DevTools → Application → Cookies)</li>
+</ul>
+<h3 id="data-display">Data display</h3>
+<ul>
+<li>Lists: sorting, filtering, search, pagination ("Showing 21–40 of 312"), empty state ("No bills found")</li>
+<li>Numbers: currency format, decimals, rounding; dates in the right format and time zone</li>
+<li>Long text doesn't break the layout; very large and zero values display properly</li>
+</ul>
+<h3 id="browsers-and-screen-sizes">Browsers and screen sizes</h3>
+<ul>
+<li>Chrome, Edge, Firefox, Safari as agreed in the test plan</li>
+<li>Responsive: desktop (1920, 1366), tablet (768–1024), phone (360–430 width) using DevTools device mode</li>
+<li>Zoom 125–200%; print preview for printable pages</li>
+</ul>
+<h3 id="errors-and-messages">Errors and messages</h3>
+<ul>
+<li>No raw technical errors ("NullPointerException", SQL text) shown to users</li>
+<li>Friendly 404 and 500 pages</li>
+<li>Console (F12) has no red errors during normal use</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Real bugs found with this checklist</p>
+<ul>
+<li><strong>Back after Save:</strong> pressing Back after saving a bill and then Save again created a second bill.</li>
+<li><strong>Pagination:</strong> the last page showed 0 items because the total count included cancelled bills.</li>
+<li><strong>Time zone:</strong> bills saved at 11:30 PM IST appeared under the next day in the report, because the server used UTC.</li>
+<li><strong>Trimming:</strong> customer search failed for "9876543210 " with a trailing space copied from WhatsApp.</li>
+</ul>
+</div>
+<h2 id="mobile-app-testing">Mobile app testing</h2>
+<p>Mobile apps need everything above, plus checks that only phones have.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Install / update / uninstall</strong></td>
+<td>Fresh install; update from the previous version keeps data and login; uninstall removes data</td>
+</tr>
+<tr>
+<td><strong>Permissions</strong></td>
+<td>Camera, location, notifications: asked at the right time; app works (or explains) if denied</td>
+</tr>
+<tr>
+<td><strong>Interruptions</strong></td>
+<td>Phone call, SMS, low battery alert, alarm while using the app; app resumes correctly</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Wi-Fi ↔ mobile data switch, airplane mode, slow 3G; offline messages; retry</td>
+</tr>
+<tr>
+<td><strong>Device and OS</strong></td>
+<td>Several screen sizes, Android versions and iOS versions; notch and gesture areas</td>
+</tr>
+<tr>
+<td><strong>Orientation</strong></td>
+<td>Portrait/landscape (if supported); data kept after rotating</td>
+</tr>
+<tr>
+<td><strong>Background / foreground</strong></td>
+<td>Send app to background during a payment; come back after 10 minutes</td>
+</tr>
+<tr>
+<td><strong>Gestures</strong></td>
+<td>Tap, double tap, long press, swipe, pinch zoom, pull to refresh</td>
+</tr>
+<tr>
+<td><strong>Battery, memory, storage</strong></td>
+<td>Battery use is reasonable; app works with low storage</td>
+</tr>
+<tr>
+<td><strong>Push notifications</strong></td>
+<td>Received, open the right screen, not shown after logout</td>
+</tr>
+<tr>
+<td><strong>App store</strong></td>
+<td>Version number, screenshots and descriptions correct</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="types-of-mobile-apps">Types of mobile apps</h3>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Built with</th>
+<th>Testing note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Native</strong></td>
+<td>Kotlin/Java (Android), Swift (iOS)</td>
+<td>Separate apps to test per platform</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Web views inside an app (Ionic, Cordova)</td>
+<td>Web and app issues both</td>
+</tr>
+<tr>
+<td><strong>Cross-platform</strong></td>
+<td>Flutter, React Native</td>
+<td>One code base, still test on both platforms</td>
+</tr>
+<tr>
+<td><strong>Mobile web / PWA</strong></td>
+<td>Website in the phone's browser</td>
+<td>Browser and responsive testing</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tools">Tools</h3>
+<p><a class="dl" href="https://developer.android.com/studio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download Android Studio (emulators)</span></a></p>
+<ul>
+<li><strong>Real devices</strong> are best for final checks; <strong>emulators/simulators</strong> are fine for most functional tests.</li>
+<li>Android: turn on <strong>Developer options</strong> to see logs (with <code>adb logcat</code>) and to simulate slow networks.</li>
+<li>Cloud device farms (BrowserStack, LambdaTest, Sauce Labs) give access to many real devices.</li>
+<li>Automation later: <strong>Appium</strong> (works with Java, like Selenium).</li>
+</ul>
+<h2 id="practice-task">Practice task</h2>
+<p>Choose a shopping practice site from Module 1 and test it for 45 minutes with the web checklist. Then open it on your phone (or DevTools device mode) and repeat the forms, navigation and display checks. Report at least 3 findings as proper bug reports.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you check while testing a web application?</p>
+<p>"Functionality, forms and validations, navigation and links, sessions and cookies, data display like sorting and pagination, browser compatibility and responsiveness, error handling, console errors, basic security like role access, and performance of key pages."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is different about mobile app testing?</p>
+<p>"Installation and updates, permissions, interruptions like calls, network changes and offline mode, many devices and OS versions, orientation, gestures, background/foreground behaviour, battery and memory, and push notifications."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Emulator or real device?</p>
+<p>"Emulators are fast and good for most functional tests; real devices are needed for performance, hardware, gestures, camera and final sign-off. I use both."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="agile-testing.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Testing in Agile and Scrum</b></a><a href="api-testing-basics.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>API testing for manual testers (with Postman)</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

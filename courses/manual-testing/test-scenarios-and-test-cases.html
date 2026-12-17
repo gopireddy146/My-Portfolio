@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing test scenarios and test cases · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 11 of the free Manual Testing: Beginner to Advanced course: Writing test scenarios and test cases. The difference between a scenario and a test case, the standard test case template, how to write good steps and expected results, and a complete worked set for a real feature.">
+  <meta name="description" content="The difference between a scenario and a test case, the standard test case template, how to write good steps and expected results, and a complete worked set for a real feature.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases" aria-current="page"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="test-scenarios-and-test-cases">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 11</li></ol></nav>
+    <p class="kicker">Module 11 of 22 · Part 2 · Requirements and test design · 35 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Writing test scenarios and test cases</h1>
+    <p class="lesson-sum">The difference between a scenario and a test case, the standard test case template, how to write good steps and expected results, and a complete worked set for a real feature.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#scenario-test-case-test-script">Scenario, test case, test script</a></li><li><a href="#step-1-write-scenarios-from-the-requirement">Step 1: write scenarios from the requirement</a></li><li><a href="#step-2-the-test-case-template">Step 2: the test case template</a></li><li><a href="#step-3-write-the-steps-and-expected-results-well">Step 3: write the steps and expected results well</a></li><li><a href="#a-complete-worked-example">A complete worked example</a></li><li><a href="#step-4-cover-the-right-mix">Step 4: cover the right mix</a></li><li><a href="#step-5-review-and-maintain">Step 5: review and maintain</a></li><li><a href="#where-test-cases-live">Where test cases live</a></li><li><a href="#how-many-test-cases-are-enough">How many test cases are enough?</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="scenario-test-case-test-script">Scenario, test case, test script</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it is</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Test scenario</strong></td>
+<td><strong>What</strong> to test: one line, a feature or situation</td>
+<td>"Verify a cashier can apply a discount to a bill"</td>
+</tr>
+<tr>
+<td><strong>Test case</strong></td>
+<td><strong>How</strong> to test it: steps, data and expected result</td>
+<td>Steps 1–6 with "discount 10%" and "making charges become ₹9,000"</td>
+</tr>
+<tr>
+<td><strong>Test script</strong></td>
+<td>An automated test case (code)</td>
+<td>A Selenium/Playwright test</td>
+</tr>
+<tr>
+<td><strong>Test suite</strong></td>
+<td>A group of test cases</td>
+<td>"Billing regression suite"</td>
+</tr>
+</tbody>
+</table></div>
+<p>One scenario usually becomes <strong>several</strong> test cases (positive, negative, boundary).</p>
+<h2 id="step-1-write-scenarios-from-the-requirement">Step 1: write scenarios from the requirement</h2>
+<p>Start broad. For the story "Apply a discount on a bill" (Module 6):</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TS_DISC_01</td>
+<td>Verify discount within the cashier's limit is applied directly</td>
+</tr>
+<tr>
+<td>TS_DISC_02</td>
+<td>Verify discount above the limit asks for manager approval</td>
+</tr>
+<tr>
+<td>TS_DISC_03</td>
+<td>Verify invalid discounts are rejected</td>
+</tr>
+<tr>
+<td>TS_DISC_04</td>
+<td>Verify GST is calculated after the discount</td>
+</tr>
+<tr>
+<td>TS_DISC_05</td>
+<td>Verify the discount appears on the printed bill</td>
+</tr>
+<tr>
+<td>TS_DISC_06</td>
+<td>Verify the discount is shown in the daily sales report</td>
+</tr>
+<tr>
+<td>TS_DISC_07</td>
+<td>Verify the salesperson's incentive uses the discounted amount</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scenarios are quick to review with the BA: "Did I miss anything?" is easier to answer for 7 lines than for 60 test cases.</p>
+<h2 id="step-2-the-test-case-template">Step 2: the test case template</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Test case ID</strong></td>
+<td>Unique, meaningful: <code>TC_DISC_04</code></td>
+</tr>
+<tr>
+<td><strong>Module / feature</strong></td>
+<td>Billing › Discount</td>
+</tr>
+<tr>
+<td><strong>Requirement / story ID</strong></td>
+<td>RTL-18333 AC2 (for traceability)</td>
+</tr>
+<tr>
+<td><strong>Title (summary)</strong></td>
+<td>Short and specific: "Discount of 15.01% asks for manager approval"</td>
+</tr>
+<tr>
+<td><strong>Pre-conditions</strong></td>
+<td>What must be true first: "Logged in as cashier; a bill with one item is open"</td>
+</tr>
+<tr>
+<td><strong>Test data</strong></td>
+<td>The exact values: "Item barcode 101245, discount 15.01%"</td>
+</tr>
+<tr>
+<td><strong>Steps</strong></td>
+<td>Numbered, one action per step</td>
+</tr>
+<tr>
+<td><strong>Expected result</strong></td>
+<td>Exact and checkable</td>
+</tr>
+<tr>
+<td><strong>Actual result</strong></td>
+<td>Filled during execution</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Pass / Fail / Blocked / Not run</td>
+</tr>
+<tr>
+<td><strong>Priority</strong></td>
+<td>High / Medium / Low (how important to run)</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td>Positive / Negative / Boundary / UI</td>
+</tr>
+<tr>
+<td><strong>Defect ID</strong></td>
+<td>Linked bug if it failed</td>
+</tr>
+<tr>
+<td><strong>Author, date, executed by</strong></td>
+<td>Who and when</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-3-write-the-steps-and-expected-results-well">Step 3: write the steps and expected results well</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Bad</th>
+<th>Why it's bad</th>
+<th>Good</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Check discount works"</td>
+<td>Not a step, not checkable</td>
+<td>"Enter 10 in the Discount % field and press Tab"</td>
+</tr>
+<tr>
+<td>"Expected: should work properly"</td>
+<td>What is "properly"?</td>
+<td>"Making charges change from ₹10,000.00 to ₹9,000.00; GST shows ₹270.00"</td>
+</tr>
+<tr>
+<td>"Login and create bill and add discount and save"</td>
+<td>Many actions in one step</td>
+<td>One action per step</td>
+</tr>
+<tr>
+<td>"Enter some discount"</td>
+<td>Not repeatable</td>
+<td>"Enter 15.01"</td>
+</tr>
+<tr>
+<td>Steps that depend on another test case's leftovers</td>
+<td>Fails when run alone</td>
+<td>Put what you need in the pre-conditions</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">The 'new joiner' test</p>
+<p>A good test case can be run by a new team member who has never seen the feature, and they reach the same result as you. If they would need to ask you anything, add it to the test case.</p>
+</div>
+<h2 id="a-complete-worked-example">A complete worked example</h2>
+<p><strong>TC_DISC_04 · Discount of 15.01% asks for manager approval</strong> · Priority: High · Type: Boundary</p>
+<p><strong>Pre-conditions:</strong> The cashier user <code>cashier01</code> exists with a discount limit of 15%. The manager user <code>manager01</code> exists. Item with barcode 101245 is in stock with making charges ₹10,000.</p>
+<p><strong>Test data:</strong> Barcode 101245 · Discount 15.01</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Log in to the QA site as <code>cashier01</code></td>
+<td>Dashboard opens</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Go to <strong>Billing › New bill</strong></td>
+<td>An empty bill opens</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scan or enter barcode <strong>101245</strong></td>
+<td>Item added; making charges ₹10,000.00</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Enter <strong>15.01</strong> in <strong>Discount %</strong> and press Tab</td>
+<td>Message "Discounts above 15% need manager approval"; the <strong>Request approval</strong> button appears; the discount is <strong>not</strong> applied yet</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Click <strong>Request approval</strong></td>
+<td>Manager approval pop-up opens</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Enter <code>manager01</code> credentials and click <strong>Approve</strong></td>
+<td>Discount applied: making charges ₹8,499.00; GST recalculated on the new amount; the bill shows "Approved by manager01"</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-4-cover-the-right-mix">Step 4: cover the right mix</h2>
+<p>For every feature, check you have:</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example for the discount feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive</td>
+<td>10% applied directly</td>
+</tr>
+<tr>
+<td>Negative</td>
+<td>−5, "abc", 45% rejected with the right messages</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>0, 15, 15.01, 30, 30.01</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Manager has a higher limit; a cashier without discount rights sees no field</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Discount on a saved / printed / cancelled bill</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Print, sales report, incentive, accounts entries</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Field label, alignment, the error under the field, Tab order</td>
+</tr>
+<tr>
+<td>Non-functional</td>
+<td>Recalculation is instant; works on the store tablet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="step-5-review-and-maintain">Step 5: review and maintain</h2>
+<ul>
+<li><strong>Peer review:</strong> a colleague reviews your cases against the story. Fix gaps before execution.</li>
+<li><strong>BA review:</strong> for complex rules, the BA confirms the expected results.</li>
+<li><strong>Maintain:</strong> when a requirement changes, update the affected cases (the RTM tells you which). After every production bug, add a test case for it.</li>
+</ul>
+<h2 id="where-test-cases-live">Where test cases live</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Excel / Google Sheets</td>
+<td>Common in small teams; easy to start</td>
+</tr>
+<tr>
+<td>TestRail</td>
+<td>Popular test management tool: suites, runs, reports</td>
+</tr>
+<tr>
+<td>Zephyr / Xray (inside Jira)</td>
+<td>Test cases linked to Jira stories and bugs</td>
+</tr>
+<tr>
+<td>Azure Test Plans</td>
+<td>In Azure DevOps projects</td>
+</tr>
+<tr>
+<td>qTest, PractiTest</td>
+<td>Other test management tools</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="dl" href="https://www.testrail.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TestRail free trial</span></a></p>
+<h2 id="how-many-test-cases-are-enough">How many test cases are enough?</h2>
+<p>There is no fixed number. You have enough when: every acceptance criterion is covered, every input field has EP/BVA/negative cases, the risky integrations are covered, and the reviewer can't find a missing situation. A typical medium story has <strong>15–40</strong> test cases.</p>
+<h2 id="practice-task">Practice task</h2>
+<p>Write the full set of test cases (scenarios first) for: <strong>"Login with username and password; account locks after 5 wrong attempts for 30 minutes; 'Remember me' keeps the user logged in for 7 days."</strong> Aim for 25+ test cases using the template, with at least 5 boundary and 8 negative cases.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Test scenario vs test case?</p>
+<p>"A scenario is a one-line description of what to test, like 'verify login with valid credentials'. A test case is the detailed how: pre-conditions, steps, test data and expected results. One scenario usually becomes several test cases."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What are the fields of a test case?</p>
+<p>"ID, title, requirement ID, module, pre-conditions, test data, steps, expected result, actual result, status, priority, type, and linked defect."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What makes a good test case?</p>
+<p>"It's traceable to a requirement, specific, independent, repeatable, has one action per step and a precise expected result, and anyone in the team can execute it the same way."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How many test cases did you write per day?</p>
+<p>"It depends on complexity. For a medium story with clear acceptance criteria, around 30 to 50 detailed test cases a day; for complex calculations, fewer, because each needs worked-out expected values."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="test-design-techniques.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Test design techniques: find more bugs with fewer tests</b></a><a href="test-plan-and-estimation.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Test plan, test strategy and estimation</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

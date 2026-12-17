@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Levels of testing: unit, integration, system and acceptance · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 7 of the free Manual Testing: Beginner to Advanced course: Levels of testing: unit, integration, system and acceptance. The four levels at which software is tested, who tests at each level, what bugs each finds, and alpha, beta and UAT in real projects.">
+  <meta name="description" content="The four levels at which software is tested, who tests at each level, what bugs each finds, and alpha, beta and UAT in real projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels" aria-current="page"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="test-levels">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 7</li></ol></nav>
+    <p class="kicker">Module 7 of 22 · Part 2 · Requirements and test design · 20 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Levels of testing: unit, integration, system and acceptance</h1>
+    <p class="lesson-sum">The four levels at which software is tested, who tests at each level, what bugs each finds, and alpha, beta and UAT in real projects.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#the-four-levels">The four levels</a></li><li><a href="#unit-testing">Unit testing</a></li><li><a href="#integration-testing">Integration testing</a></li><li><a href="#system-testing">System testing</a></li><li><a href="#acceptance-testing">Acceptance testing</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="the-four-levels">The four levels</h2>
+<p>Software is tested at four levels, from the smallest piece to the whole product used by real users.</p>
+<div class="hl"><pre><span></span><code>Acceptance testing   ← Does it meet the business need? (users, business)
+System testing       ← Does the whole system work end to end? (testers)
+Integration testing  ← Do the pieces work together? (developers + testers)
+Unit testing         ← Does each small piece work alone? (developers)
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What is tested</th>
+<th>Who</th>
+<th>Typical bugs found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unit</strong></td>
+<td>One function, method or class, alone</td>
+<td>Developers (JUnit, TestNG, Jest, pytest)</td>
+<td>Wrong calculation, wrong condition (<code>&gt;</code> vs <code>&gt;=</code>)</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Two or more modules talking to each other: screen ↔ API ↔ database, or service ↔ service</td>
+<td>Developers and testers</td>
+<td>Wrong data passed, field missing in the API, format mismatch (date, decimals)</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td>The complete application, end to end, against the requirements</td>
+<td>Testers (QA team)</td>
+<td>Broken flows, missing validations, role problems, UI issues</td>
+</tr>
+<tr>
+<td><strong>Acceptance (UAT)</strong></td>
+<td>The system in real business scenarios</td>
+<td>Business users, client, product owner</td>
+<td>"This is not how our store works", missing business rules</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="unit-testing">Unit testing</h2>
+<p>A <strong>unit</strong> is the smallest testable part, for example the function <code>calculateGst(amount)</code>. Developers write automated unit tests:</p>
+<div class="hl"><pre><span></span><code><span class="nd">@Test</span>
+<span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">gstIsThreePercentOnGold</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">assertEquals</span><span class="p">(</span><span class="mf">300.0</span><span class="p">,</span><span class="w"> </span><span class="n">billing</span><span class="p">.</span><span class="na">calculateGst</span><span class="p">(</span><span class="mf">10000.0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.001</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>As a manual tester you rarely write unit tests, but you should <strong>ask</strong> whether they exist for complex calculations, and know the term <strong>code coverage</strong> (the % of code lines run by unit tests).</p>
+<h2 id="integration-testing">Integration testing</h2>
+<p>Modules that work alone can fail together. Integration testing checks the <strong>connections</strong>.</p>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: three integrations in one bill</p>
+<p>When a cashier saves a bill in a jewellery ERP:</p>
+<ol>
+<li><strong>Billing → Inventory:</strong> the sold item's stock must reduce, and the barcode can't be sold again.</li>
+<li><strong>Billing → Accounts:</strong> a sales entry and a GST entry must be posted.</li>
+<li><strong>Billing → Incentives:</strong> the salesperson's incentive must increase.</li>
+</ol>
+<p>The billing screen alone can be perfect, and still the item stays in stock because the inventory API received the item code in a different format. That is an <strong>integration bug</strong>.</p>
+</div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>How</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Big bang</strong></td>
+<td>Combine all modules at once and test</td>
+<td>Small systems; hard to find which part failed</td>
+</tr>
+<tr>
+<td><strong>Top-down</strong></td>
+<td>Test from the top modules (UI) down; missing lower modules are replaced by <strong>stubs</strong></td>
+<td>When the UI is ready first</td>
+</tr>
+<tr>
+<td><strong>Bottom-up</strong></td>
+<td>Test from the lowest modules (DB, services) up; missing upper modules are replaced by <strong>drivers</strong></td>
+<td>When services are ready first</td>
+</tr>
+<tr>
+<td><strong>Sandwich / hybrid</strong></td>
+<td>Both directions at once</td>
+<td>Large systems</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Stub:</strong> a fake piece that is <em>called by</em> the module under test (returns a fixed answer). <strong>Driver:</strong> a fake piece that <em>calls</em> the module under test.</p>
+<p>In modern projects, integration testing is mostly <strong>API testing</strong> (Module 19): you call the service directly and check its response and its effect on the database (Module 20).</p>
+<h2 id="system-testing">System testing</h2>
+<p>System testing tests the <strong>complete, integrated application</strong> in an environment similar to production, against all functional and non-functional requirements. This is where manual testers spend most of their time. It includes everything in the next two modules: functional testing types and non-functional testing.</p>
+<div class="admonition example">
+<p class="admonition-title">A system test (end to end)</p>
+<p>Log in as cashier → search customer by mobile → add two items by barcode → apply 10% discount → pay half by UPI and half by card → save → print → log in as manager → check the daily sales report shows the bill → check stock reduced → check the salesperson's incentive increased.</p>
+</div>
+<h2 id="acceptance-testing">Acceptance testing</h2>
+<p><strong>User Acceptance Testing (UAT)</strong> is done by the people who will use or pay for the system, to decide whether to accept it.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Who</th>
+<th>Where</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alpha testing</strong></td>
+<td>Internal users / testers acting as users</td>
+<td>At the developer's site, staging</td>
+<td>The company's own staff use the new app for a week</td>
+</tr>
+<tr>
+<td><strong>Beta testing</strong></td>
+<td>A group of real customers</td>
+<td>Real environment</td>
+<td>"Beta" version of an app released to 1,000 users</td>
+</tr>
+<tr>
+<td><strong>UAT</strong></td>
+<td>Client's business users</td>
+<td>UAT/staging environment</td>
+<td>Store managers test the new billing flow before go-live</td>
+</tr>
+<tr>
+<td><strong>Operational acceptance (OAT)</strong></td>
+<td>Operations / IT</td>
+<td>Production-like</td>
+<td>Backups, restore, failover, monitoring work</td>
+</tr>
+<tr>
+<td><strong>Contract / regulatory acceptance</strong></td>
+<td>Client, regulators</td>
+<td>Any</td>
+<td>GST invoice format meets the law</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Your role during UAT:</strong> prepare UAT test data and scenarios, help users, reproduce and log the issues they find, and quickly retest fixes.</p>
+<h2 id="practice-task">Practice task</h2>
+<p>For a <strong>food delivery app</strong>, write one example test at each level: unit, integration, system and acceptance.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What are the levels of testing?</p>
+<p>"Unit testing of individual components by developers; integration testing of the interfaces between modules; system testing of the complete application by the QA team; and acceptance testing by the business or client."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is integration testing? Give an example.</p>
+<p>"Testing that modules work together correctly. For example, when a bill is saved, checking that stock is reduced in inventory and the entries are posted in accounts, not just that the bill screen shows success."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Stub vs driver?</p>
+<p>"Both are temporary replacements for missing modules. A stub is called by the module under test, used in top-down integration. A driver calls the module under test, used in bottom-up integration."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Alpha vs beta testing?</p>
+<p>"Alpha testing is done by internal people at the developer's site before release; beta testing is done by real users in the real environment before the final release."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="requirements-analysis.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Understanding requirements: BRS, SRS, user stories and acceptance criteria</b></a><a href="functional-testing-types.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Functional testing types: smoke, sanity, regression and more</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

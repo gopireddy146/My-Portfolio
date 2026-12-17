@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database testing with SQL for manual testers · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 20 of the free Manual Testing: Beginner to Advanced course: Database testing with SQL for manual testers. Why testers check the database, the SQL you need (SELECT, WHERE, ORDER BY, GROUP BY, JOIN), and the checks that find real bugs: saved data, duplicates, orphans and totals.">
+  <meta name="description" content="Why testers check the database, the SQL you need (SELECT, WHERE, ORDER BY, GROUP BY, JOIN), and the checks that find real bugs: saved data, duplicates, orphans and totals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics" aria-current="page"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="database-testing-basics">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 20</li></ol></nav>
+    <p class="kicker">Module 20 of 22 · Part 4 · Testing in real projects · 40 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Database testing with SQL for manual testers</h1>
+    <p class="lesson-sum">Why testers check the database, the SQL you need (SELECT, WHERE, ORDER BY, GROUP BY, JOIN), and the checks that find real bugs: saved data, duplicates, orphans and totals.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-testers-look-at-the-database">Why testers look at the database</a></li><li><a href="#tables-rows-and-keys">Tables, rows and keys</a></li><li><a href="#install-a-database-tool">Install a database tool</a></li><li><a href="#the-sql-you-need">The SQL you need</a></li><li><a href="#checks-that-find-real-bugs">Checks that find real bugs</a></li><li><a href="#crud-the-four-actions-to-check-for-any-feature">CRUD: the four actions to check for any feature</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-testers-look-at-the-database">Why testers look at the database</h2>
+<p>The screen can say "Bill saved successfully" while the database saved the wrong amount, saved it twice, or didn't reduce stock. The database is the <strong>truth</strong>. Testers use SQL to:</p>
+<ul>
+<li>Verify that what the screen saved is correct and complete.</li>
+<li>Find test data quickly ("a customer with more than 5 bills").</li>
+<li>Check reports by calculating the numbers themselves.</li>
+<li>Find duplicates, missing links and wrong totals after a feature or migration.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Read-only, on QA</p>
+<p>As a tester, run SELECT queries on the QA database. Don't run UPDATE or DELETE unless your team allows it for test data, and <strong>never</strong> on production.</p>
+</div>
+<h2 id="tables-rows-and-keys">Tables, rows and keys</h2>
+<p>A database stores data in <strong>tables</strong>. Example: a jewellery billing database.</p>
+<p><strong>customers</strong></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>customer_id</th>
+<th>name</th>
+<th>mobile</th>
+<th>city</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Priya Sharma</td>
+<td>9876543210</td>
+<td>Hyderabad</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ravi Kumar</td>
+<td>9123456780</td>
+<td>Vijayawada</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Anita Rao</td>
+<td>9988776655</td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>bills</strong></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>bill_id</th>
+<th>customer_id</th>
+<th>bill_date</th>
+<th>total</th>
+<th>mode</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>1</td>
+<td>2026-12-01</td>
+<td>59220.00</td>
+<td>UPI</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>102</td>
+<td>2</td>
+<td>2026-12-01</td>
+<td>18500.00</td>
+<td>Cash</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>103</td>
+<td>1</td>
+<td>2026-12-02</td>
+<td>7400.00</td>
+<td>Card</td>
+<td>Cancelled</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primary key</strong></td>
+<td>Unique id of each row (<code>bill_id</code>)</td>
+</tr>
+<tr>
+<td><strong>Foreign key</strong></td>
+<td>A column pointing to another table's row (<code>bills.customer_id</code> → <code>customers.customer_id</code>)</td>
+</tr>
+<tr>
+<td><strong>NULL</strong></td>
+<td>No value (Anita's city)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="install-a-database-tool">Install a database tool</h2>
+<p><a class="dl" href="https://sqlitebrowser.org/dl/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download DB Browser for SQLite</span></a>
+<a class="dl" href="https://dbeaver.io/download/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download DBeaver</span></a></p>
+<p>In DB Browser: <strong>New Database</strong> → <strong>Execute SQL</strong> tab → paste the script below → run (F5). You now have a practice database.</p>
+<div class="hl"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="p">(</span><span class="n">customer_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">mobile</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="p">(</span><span class="n">bill_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="n">bill_date</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">total</span><span class="w"> </span><span class="nb">REAL</span><span class="p">,</span><span class="w"> </span><span class="k">mode</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">,</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="nb">TEXT</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="s1">'Priya Sharma'</span><span class="p">,</span><span class="s1">'9876543210'</span><span class="p">,</span><span class="s1">'Hyderabad'</span><span class="p">),</span>
+<span class="w">                             </span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="s1">'Ravi Kumar'</span><span class="p">,</span><span class="s1">'9123456780'</span><span class="p">,</span><span class="s1">'Vijayawada'</span><span class="p">),</span>
+<span class="w">                             </span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="s1">'Anita Rao'</span><span class="p">,</span><span class="s1">'9988776655'</span><span class="p">,</span><span class="k">NULL</span><span class="p">),</span>
+<span class="w">                             </span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="s1">'Priya S'</span><span class="p">,</span><span class="s1">'9876543210'</span><span class="p">,</span><span class="s1">'Hyderabad'</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="mi">101</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="s1">'2026-12-01'</span><span class="p">,</span><span class="mi">59220</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="s1">'UPI'</span><span class="p">,</span><span class="s1">'Paid'</span><span class="p">),</span>
+<span class="w">                         </span><span class="p">(</span><span class="mi">102</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="s1">'2026-12-01'</span><span class="p">,</span><span class="mi">18500</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="s1">'Cash'</span><span class="p">,</span><span class="s1">'Paid'</span><span class="p">),</span>
+<span class="w">                         </span><span class="p">(</span><span class="mi">103</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="s1">'2026-12-02'</span><span class="p">,</span><span class="mi">7400</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="s1">'Card'</span><span class="p">,</span><span class="s1">'Cancelled'</span><span class="p">),</span>
+<span class="w">                         </span><span class="p">(</span><span class="mi">104</span><span class="p">,</span><span class="mi">9</span><span class="p">,</span><span class="s1">'2026-12-02'</span><span class="p">,</span><span class="mi">12000</span><span class="p">.</span><span class="mi">00</span><span class="p">,</span><span class="s1">'Cash'</span><span class="p">,</span><span class="s1">'Paid'</span><span class="p">);</span>
+</code></pre></div>
+
+<p>(Customer 4 is a duplicate mobile on purpose, and bill 104 points to customer 9, who doesn't exist. You'll find both with SQL.)</p>
+<h2 id="the-sql-you-need">The SQL you need</h2>
+<h3 id="select-and-where-read-and-filter">SELECT and WHERE: read and filter</h3>
+<div class="hl"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="p">;</span><span class="w">                                   </span><span class="c1">-- everything</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">bill_id</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Cash'</span><span class="p">;</span><span class="w">  </span><span class="c1">-- some columns, filtered</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">15000</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Paid'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="p">;</span><span class="w">            </span><span class="c1">-- NULL needs IS NULL, not = NULL</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">'Priya%'</span><span class="p">;</span><span class="w">      </span><span class="c1">-- starts with Priya</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">bill_date</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2026-12-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2026-12-31'</span><span class="p">;</span>
+</code></pre></div>
+
+<h3 id="order-by-and-limit-sort">ORDER BY and LIMIT: sort</h3>
+<div class="hl"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">       </span><span class="c1">-- top 3 bills</span>
+</code></pre></div>
+
+<h3 id="aggregates-and-group-by-totals-and-counts">Aggregates and GROUP BY: totals and counts</h3>
+<div class="hl"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Paid'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">paid_total</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Paid'</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">bills</span><span class="p">,</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">amount</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Paid'</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">mode</span><span class="p">;</span><span class="w">                                         </span><span class="c1">-- one row per payment mode</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">bills</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">customer_id</span><span class="w"> </span><span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">              </span><span class="c1">-- HAVING filters groups</span>
+</code></pre></div>
+
+<h3 id="join-combine-tables">JOIN: combine tables</h3>
+<div class="hl"><pre><span></span><code><span class="c1">-- Bills with the customer name</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">bill_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">total</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="n">b</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">customer_id</span><span class="p">;</span>
+
+<span class="c1">-- LEFT JOIN keeps all bills, even without a matching customer</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">bill_id</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">customer_id</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">name</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">bills</span><span class="w"> </span><span class="n">b</span>
+<span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">customer_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">customer_id</span><span class="p">;</span>
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Join</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INNER JOIN</strong> (JOIN)</td>
+<td>Only rows that match in both tables</td>
+</tr>
+<tr>
+<td><strong>LEFT JOIN</strong></td>
+<td>All rows of the left table, plus matches (NULL where none)</td>
+</tr>
+<tr>
+<td><strong>RIGHT JOIN</strong></td>
+<td>All rows of the right table, plus matches</td>
+</tr>
+<tr>
+<td><strong>FULL JOIN</strong></td>
+<td>All rows from both</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="checks-that-find-real-bugs">Checks that find real bugs</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Query</th>
+<th>Bug it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Was it saved correctly?</strong></td>
+<td><code>SELECT * FROM bills WHERE bill_id = 101;</code></td>
+<td>Wrong amount, mode or status saved</td>
+</tr>
+<tr>
+<td><strong>Duplicates</strong></td>
+<td><code>SELECT mobile, COUNT(*) FROM customers GROUP BY mobile HAVING COUNT(*) &gt; 1;</code></td>
+<td>Same customer created twice (finds Priya)</td>
+</tr>
+<tr>
+<td><strong>Orphans</strong></td>
+<td><code>SELECT b.* FROM bills b LEFT JOIN customers c ON c.customer_id = b.customer_id WHERE c.customer_id IS NULL;</code></td>
+<td>Bills with no customer (finds bill 104)</td>
+</tr>
+<tr>
+<td><strong>Missing mandatory data</strong></td>
+<td><code>SELECT * FROM customers WHERE city IS NULL;</code></td>
+<td>Required field saved empty</td>
+</tr>
+<tr>
+<td><strong>Report totals</strong></td>
+<td><code>SELECT SUM(total) FROM bills WHERE status = 'Paid' AND bill_date = '2026-12-01';</code></td>
+<td>Daily sales report shows a different number</td>
+</tr>
+<tr>
+<td><strong>Status rules</strong></td>
+<td><code>SELECT * FROM bills WHERE status = 'Cancelled' AND bill_id IN (SELECT bill_id FROM deliveries);</code></td>
+<td>A cancelled bill that was delivered</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: testing 'Save bill' with SQL</p>
+<ol>
+<li>Create a bill on the screen: customer Priya, one item, ₹59,220, UPI.</li>
+<li><code>SELECT * FROM bills ORDER BY bill_id DESC LIMIT 1;</code> → check total, mode, status, customer_id, date and time.</li>
+<li><code>SELECT * FROM bill_items WHERE bill_id = &lt;new id&gt;;</code> → one item line, correct weight and amount.</li>
+<li><code>SELECT qty FROM stock WHERE barcode = '101245';</code> → reduced by 1.</li>
+<li>Double-click Save on a new bill, then check for two rows with the same time and total. A duplicate is a bug.</li>
+</ol>
+</div>
+<h2 id="crud-the-four-actions-to-check-for-any-feature">CRUD: the four actions to check for any feature</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Screen action</th>
+<th>SQL behind it</th>
+<th>What to verify in the DB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong>reate</td>
+<td>INSERT</td>
+<td>One new row, every column right</td>
+</tr>
+<tr>
+<td><strong>R</strong>ead</td>
+<td>SELECT</td>
+<td>The screen shows what the DB has</td>
+</tr>
+<tr>
+<td><strong>U</strong>pdate</td>
+<td>UPDATE</td>
+<td>Only that row and those columns changed</td>
+</tr>
+<tr>
+<td><strong>D</strong>elete</td>
+<td>DELETE or status change</td>
+<td>Removed or marked, no orphans left</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>On the practice database above, write queries to: (1) list paid bills with customer names, newest first; (2) total paid amount per payment mode; (3) find the duplicate mobile; (4) find the orphan bill; (5) customers with no bills at all (hint: LEFT JOIN from customers).</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Why do you do database testing?</p>
+<p>"To confirm that what the UI or API saves is correct and complete, that data integrity holds: no duplicates or orphans, that reports match the data, and to prepare or find test data."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Write a query to find duplicate records.</p>
+<p>"<code>SELECT mobile, COUNT(*) FROM customers GROUP BY mobile HAVING COUNT(*) &gt; 1;</code>"</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: WHERE vs HAVING?</p>
+<p>"WHERE filters rows before grouping; HAVING filters groups after GROUP BY, usually on an aggregate like COUNT or SUM."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: INNER JOIN vs LEFT JOIN?</p>
+<p>"INNER JOIN returns only matching rows from both tables; LEFT JOIN returns all rows from the left table and the matches from the right, with NULLs where there is no match. I use LEFT JOIN with IS NULL to find orphan records."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Second highest bill amount?</p>
+<p>"<code>SELECT MAX(total) FROM bills WHERE total &lt; (SELECT MAX(total) FROM bills);</code>"</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="api-testing-basics.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>API testing for manual testers (with Postman)</b></a><a href="capstone-project.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Capstone: test a real feature from story to sign-off</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

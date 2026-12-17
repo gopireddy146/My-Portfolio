@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test design techniques: find more bugs with fewer tests · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 10 of the free Manual Testing: Beginner to Advanced course: Test design techniques: find more bugs with fewer tests. Equivalence partitioning, boundary value analysis, decision tables, state transition, use cases, pairwise and error guessing, each worked out step by step on a real form.">
+  <meta name="description" content="Equivalence partitioning, boundary value analysis, decision tables, state transition, use cases, pairwise and error guessing, each worked out step by step on a real form.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques" aria-current="page"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="test-design-techniques">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 10</li></ol></nav>
+    <p class="kicker">Module 10 of 22 · Part 2 · Requirements and test design · 40 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Test design techniques: find more bugs with fewer tests</h1>
+    <p class="lesson-sum">Equivalence partitioning, boundary value analysis, decision tables, state transition, use cases, pairwise and error guessing, each worked out step by step on a real form.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-techniques">Why techniques?</a></li><li><a href="#1-equivalence-partitioning-ep">1. Equivalence partitioning (EP)</a></li><li><a href="#2-boundary-value-analysis-bva">2. Boundary value analysis (BVA)</a></li><li><a href="#3-decision-table-testing">3. Decision table testing</a></li><li><a href="#4-state-transition-testing">4. State transition testing</a></li><li><a href="#5-use-case-scenario-testing">5. Use case / scenario testing</a></li><li><a href="#6-pairwise-all-pairs-testing">6. Pairwise (all-pairs) testing</a></li><li><a href="#7-error-guessing">7. Error guessing</a></li><li><a href="#combining-techniques-a-full-example">Combining techniques: a full example</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-techniques">Why techniques?</h2>
+<p>Exhaustive testing is impossible (Module 5), so we must choose. <strong>Test design techniques</strong> are proven ways to choose a small set of tests that finds most bugs. Interviewers love them because they show you think, not just click.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equivalence partitioning</td>
+<td>Input fields with ranges or groups of values</td>
+</tr>
+<tr>
+<td>Boundary value analysis</td>
+<td>Limits: min, max, lengths, dates</td>
+</tr>
+<tr>
+<td>Decision table</td>
+<td>Rules with several conditions together</td>
+</tr>
+<tr>
+<td>State transition</td>
+<td>Things that move through statuses (order, bill, ticket)</td>
+</tr>
+<tr>
+<td>Use case / scenario testing</td>
+<td>Complete user flows</td>
+</tr>
+<tr>
+<td>Pairwise (all-pairs)</td>
+<td>Many options that combine</td>
+</tr>
+<tr>
+<td>Error guessing</td>
+<td>Experience-based weak spots</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-equivalence-partitioning-ep">1. Equivalence partitioning (EP)</h2>
+<p>Divide the inputs into <strong>groups (partitions)</strong> where the system should behave the same way. Test <strong>one value from each group</strong>: if one works, the others in that group should too.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: discount field (allowed 0 to 15% without approval, 15.01 to 30% with approval, above 30 not allowed)</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Partition</th>
+<th>Range</th>
+<th>Valid?</th>
+<th>Test value</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Less than 0</td>
+<td>Invalid</td>
+<td>−5</td>
+<td>Error "Discount can't be negative"</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>0 to 15</td>
+<td>Valid</td>
+<td>10</td>
+<td>Applied directly</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>15.01 to 30</td>
+<td>Valid</td>
+<td>20</td>
+<td>Manager approval asked</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Above 30</td>
+<td>Invalid</td>
+<td>45</td>
+<td>Error "Maximum discount is 30%"</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>Not a number</td>
+<td>Invalid</td>
+<td>"abc"</td>
+<td>Error / not allowed to type</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>Empty</td>
+<td>Invalid or 0? (ask!)</td>
+<td>(blank)</td>
+<td>As per requirement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six tests cover all the behaviours, instead of testing every number.</p>
+</div>
+<h2 id="2-boundary-value-analysis-bva">2. Boundary value analysis (BVA)</h2>
+<p>Bugs hide at the <strong>edges</strong> of ranges, because developers mix up <code>&lt;</code> and <code>&lt;=</code>. Test <strong>at, just below and just above</strong> each boundary.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: the same discount field</p>
+<p>Boundaries are 0, 15 and 30 (with 2 decimals allowed, the step is 0.01).</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Boundary</th>
+<th>Below</th>
+<th>At</th>
+<th>Above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>−0.01 (invalid)</td>
+<td>0 (valid, no approval)</td>
+<td>0.01 (valid)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>14.99 (no approval)</td>
+<td>15 (no approval)</td>
+<td>15.01 (<strong>approval</strong>)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>29.99 (approval)</td>
+<td>30 (approval)</td>
+<td>30.01 (<strong>error</strong>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test at exactly <strong>15</strong> catches the classic bug: the code says <code>discount &gt;= 15</code> instead of <code>discount &gt; 15</code>.</p>
+</div>
+<p><strong>Two-value vs three-value BVA:</strong> two-value tests the boundary and the value just outside (15, 15.01); three-value adds the value just inside (14.99). Many companies use three-value for money and limits.</p>
+<p><strong>BVA also applies to:</strong></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Field type</th>
+<th>Boundaries to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text length (name 2–50 characters)</td>
+<td>1, 2, 3 and 49, 50, 51 characters</td>
+</tr>
+<tr>
+<td>Mobile number (10 digits)</td>
+<td>9, 10, 11 digits</td>
+</tr>
+<tr>
+<td>Dates (booking within 90 days)</td>
+<td>Today, today−1, today+89, +90, +91; 29 Feb; 31 Dec → 1 Jan</td>
+</tr>
+<tr>
+<td>Quantity (1–99)</td>
+<td>0, 1, 2, 98, 99, 100</td>
+</tr>
+<tr>
+<td>Cash limit (below ₹2,00,000)</td>
+<td>1,99,999.99 · 2,00,000 · 2,00,000.01</td>
+</tr>
+<tr>
+<td>File upload (max 5 MB)</td>
+<td>4.99 MB, 5 MB, 5.01 MB, 0 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-decision-table-testing">3. Decision table testing</h2>
+<p>When the result depends on <strong>several conditions together</strong>, list all combinations in a table, so you don't miss one.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: can a bill be cancelled?</p>
+<p>Rules from the story: <em>A bill can be cancelled on the same day by a cashier. After the same day, only a manager can cancel. A bill that is already delivered can't be cancelled by anyone.</em></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+<th>R4</th>
+<th>R5</th>
+<th>R6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same day?</td>
+<td>Y</td>
+<td>Y</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+</tr>
+<tr>
+<td>User is manager?</td>
+<td>N</td>
+<td>Y</td>
+<td>N</td>
+<td>Y</td>
+<td>–</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Delivered?</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>N</td>
+<td>Y</td>
+<td>Y</td>
+</tr>
+<tr>
+<td><strong>Cancel allowed?</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong></td>
+<td><strong>Yes</strong></td>
+<td><strong>No</strong></td>
+<td><strong>No</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each column is one test case. Building the table also exposes gaps: <em>Can a manager cancel the same day? (R2: assumed Yes. Confirm!)</em></p>
+</div>
+<p>With n yes/no conditions there are 2ⁿ combinations; "–" (don't care) lets you merge columns where a condition doesn't matter.</p>
+<h2 id="4-state-transition-testing">4. State transition testing</h2>
+<p>Use it when something moves through <strong>statuses</strong>, and the allowed actions depend on the current status.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example: a customer order</p>
+<div class="hl"><pre><span></span><code>Draft ──place──► Placed ──pay──► Paid ──ship──► Shipped ──deliver──► Delivered
+  │                │               │
+  └──delete        └──cancel──►  Cancelled ◄──cancel (refund)
+</code></pre></div>
+
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Current state</th>
+<th>Event</th>
+<th>Next state</th>
+<th>Valid?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft</td>
+<td>Place</td>
+<td>Placed</td>
+<td>Valid</td>
+</tr>
+<tr>
+<td>Placed</td>
+<td>Pay</td>
+<td>Paid</td>
+<td>Valid</td>
+</tr>
+<tr>
+<td>Paid</td>
+<td>Cancel</td>
+<td>Cancelled (+ refund)</td>
+<td>Valid</td>
+</tr>
+<tr>
+<td>Shipped</td>
+<td>Cancel</td>
+<td>–</td>
+<td><strong>Invalid</strong>: should be blocked</td>
+</tr>
+<tr>
+<td>Delivered</td>
+<td>Pay</td>
+<td>–</td>
+<td><strong>Invalid</strong></td>
+</tr>
+<tr>
+<td>Cancelled</td>
+<td>Ship</td>
+<td>–</td>
+<td><strong>Invalid</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Test every <strong>valid</strong> transition once, and the important <strong>invalid</strong> ones (they find the worst bugs: e.g. a cancelled order that still gets shipped).</p>
+</div>
+<h2 id="5-use-case-scenario-testing">5. Use case / scenario testing</h2>
+<p>Test complete flows the way a user does them: the <strong>main (happy) path</strong>, then the <strong>alternative</strong> and <strong>exception</strong> paths.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Example: "Pay bill with UPI"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main flow</td>
+<td>Select UPI → scan QR → pay → success → bill marked Paid → receipt printed</td>
+</tr>
+<tr>
+<td>Alternative</td>
+<td>Customer pays half by UPI, half by cash</td>
+</tr>
+<tr>
+<td>Exception</td>
+<td>UPI payment pending for 10 minutes; payment failed but money debited; customer closes the app</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-pairwise-all-pairs-testing">6. Pairwise (all-pairs) testing</h2>
+<p>When many options combine, testing all combinations explodes. <strong>Pairwise</strong> testing covers every <strong>pair</strong> of values at least once, which finds most interaction bugs with far fewer tests.</p>
+<div class="admonition example">
+<p class="admonition-title">Worked example</p>
+<p>Browser (Chrome, Firefox, Safari) × OS (Windows, macOS, Android) × Payment (UPI, Card, Cash) = <strong>27</strong> combinations. All pairs can be covered in about <strong>9</strong> tests. Tools such as PICT (free, from Microsoft) generate the set for you.</p>
+</div>
+<p><a class="dl" href="https://github.com/microsoft/pict/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download PICT (pairwise tool)</span></a></p>
+<h2 id="7-error-guessing">7. Error guessing</h2>
+<p>Using experience to guess where bugs are likely. A checklist experienced testers carry in their head:</p>
+<ul>
+<li>Empty fields, only spaces, very long text, leading/trailing spaces</li>
+<li>Special characters and emoji: <code>' " &lt; &gt; &amp; % 😀</code></li>
+<li>Zero, negative, decimals, huge numbers, numbers with commas</li>
+<li>Copy-paste into fields that block typing</li>
+<li>Double-click on Save; Back button after Save; refreshing during a payment</li>
+<li>Two users editing the same record at the same time</li>
+<li>Date edges: month end, 29 Feb, financial year end (31 March), time zones</li>
+<li>Session timeout in the middle of a long form</li>
+<li>Slow or lost network during save</li>
+</ul>
+<h2 id="combining-techniques-a-full-example">Combining techniques: a full example</h2>
+<p><strong>Field:</strong> "Customer mobile number": 10 digits, must start with 6, 7, 8 or 9, mandatory.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Technique</th>
+<th>Input</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>EP valid</td>
+<td>9876543210</td>
+<td>Accepted</td>
+</tr>
+<tr>
+<td>2</td>
+<td>EP invalid (start digit)</td>
+<td>5876543210</td>
+<td>"Enter a valid mobile number"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>BVA length</td>
+<td>987654321 (9)</td>
+<td>Error</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BVA length</td>
+<td>98765432101 (11)</td>
+<td>Blocked / error</td>
+</tr>
+<tr>
+<td>5</td>
+<td>EP invalid (letters)</td>
+<td>98765abcde</td>
+<td>Blocked / error</td>
+</tr>
+<tr>
+<td>6</td>
+<td>EP empty</td>
+<td>(blank)</td>
+<td>"Mobile number is required"</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Error guessing</td>
+<td>" 9876543210 " (spaces)</td>
+<td>Trimmed and accepted, or error (ask!)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Error guessing</td>
+<td>+91 9876543210</td>
+<td>As per requirement</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Error guessing</td>
+<td>Duplicate of an existing customer</td>
+<td>"Customer already exists" with link</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nine tests, each with a reason. That is professional test design.</p>
+<h2 id="practice-task">Practice task</h2>
+<p>Apply EP, BVA and error guessing to a <strong>"Password"</strong> field: 8–16 characters, at least one capital letter, one number and one special character. Write at least 12 test cases in a table like the one above.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is boundary value analysis? Example?</p>
+<p>"Testing at and around the edges of input ranges, where bugs are most common. For an age field from 18 to 60, I test 17, 18, 19 and 59, 60, 61."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is equivalence partitioning?</p>
+<p>"Dividing inputs into groups that the system should treat the same, and testing one value from each valid and invalid group. It reduces the number of tests without reducing coverage."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: When do you use a decision table?</p>
+<p>"When the result depends on a combination of conditions, like discount rules by customer type and bill amount. Each column of the table becomes a test case, and building it often reveals missing rules."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is state transition testing?</p>
+<p>"Testing an object that changes status, like an order: I test the valid transitions and the important invalid ones, such as cancelling an order that's already shipped."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Write test cases for a pen / a lift / a login page.</p>
+<p>"I start with the requirements (or ask), then cover functional, negative, boundary, UI, usability, performance and security angles, using EP and BVA for inputs." Then list 8–10 concrete tests out loud, in groups.</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="non-functional-testing.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Non-functional testing: performance, security, usability and more</b></a><a href="test-scenarios-and-test-cases.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Writing test scenarios and test cases</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

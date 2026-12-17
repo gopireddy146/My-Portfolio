@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview preparation: questions, project story and resume · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 22 of the free Manual Testing: Beginner to Advanced course: Interview preparation: questions, project story and resume. How manual testing interviews run, 60 frequently asked questions with model answers, scenario questions, how to explain your project in 2 minutes, and a resume checklist.">
+  <meta name="description" content="How manual testing interviews run, 60 frequently asked questions with model answers, scenario questions, how to explain your project in 2 minutes, and a resume checklist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation" aria-current="page"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="interview-preparation">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 22</li></ol></nav>
+    <p class="kicker">Module 22 of 22 · Part 5 · Career · 50 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Interview preparation: questions, project story and resume</h1>
+    <p class="lesson-sum">How manual testing interviews run, 60 frequently asked questions with model answers, scenario questions, how to explain your project in 2 minutes, and a resume checklist.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#how-a-testing-interview-usually-runs">How a testing interview usually runs</a></li><li><a href="#fundamentals-modules-25">Fundamentals (Modules 2–5)</a></li><li><a href="#levels-and-types-modules-79">Levels and types (Modules 7–9)</a></li><li><a href="#test-design-and-documentation-modules-6-1013">Test design and documentation (Modules 6, 10–13)</a></li><li><a href="#defects-and-reporting-modules-1416">Defects and reporting (Modules 14–16)</a></li><li><a href="#agile-api-and-sql-modules-1720">Agile, API and SQL (Modules 17–20)</a></li><li><a href="#scenario-questions-how-to-think">Scenario questions (how to think)</a></li><li><a href="#explain-your-project-in-2-minutes">Explain your project in 2 minutes</a></li><li><a href="#resume-checklist-for-testers">Resume checklist for testers</a></li><li><a href="#final-checklist-before-the-interview">Final checklist before the interview</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="how-a-testing-interview-usually-runs">How a testing interview usually runs</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>What they check</th>
+<th>How to prepare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Online test / screening</td>
+<td>Basics, logic, sometimes SQL</td>
+<td>Modules 2–16, the SQL module</td>
+</tr>
+<tr>
+<td>Technical round 1</td>
+<td>Concepts, test design, bug reports, Agile</td>
+<td>This page; practise answers out loud</td>
+</tr>
+<tr>
+<td>Technical round 2 / manager</td>
+<td>Your project, scenarios, how you handle problems</td>
+<td>Your project story; scenario answers</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Communication, salary, joining, attitude</td>
+<td>Clear, honest, positive</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">The three rules of a good answer</p>
+<ol>
+<li><strong>Define</strong> in one sentence. 2. <strong>Give an example</strong> from a project (yours, or the jewellery billing examples in this course). 3. <strong>Stop.</strong> Don't talk for five minutes; let them ask the next question.</li>
+</ol>
+</div>
+<h2 id="fundamentals-modules-25">Fundamentals (Modules 2–5)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>What is software testing?</td>
+<td>Checking that software meets requirements and user needs, and finding defects before release; it gives information about quality and risk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Why is testing needed?</td>
+<td>People make mistakes; finding them early saves money, protects reputation and gives confidence to release</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Error vs defect vs failure</td>
+<td>Human mistake → fault in the code → wrong behaviour the user sees</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Verification vs validation</td>
+<td>Building it right (reviews against specs) vs building the right thing (running it against user needs)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>QA vs QC vs testing</td>
+<td>Process improvement vs product checking; testing is a QC activity</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SDLC phases</td>
+<td>Requirements, analysis/planning, design, development, testing, deployment, maintenance</td>
+</tr>
+<tr>
+<td>7</td>
+<td>STLC phases</td>
+<td>Requirement analysis, test planning, test case design, environment setup, execution, closure</td>
+</tr>
+<tr>
+<td>8</td>
+<td>V-Model</td>
+<td>Each development phase has a matching test level; testing is planned from requirements</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Waterfall vs Agile</td>
+<td>Sequential with late testing vs iterative sprints with continuous testing and feedback</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Seven principles</td>
+<td>Presence of defects, exhaustive impossible, early testing, clustering, pesticide paradox, context, absence-of-errors fallacy</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Static vs dynamic testing</td>
+<td>Reviewing without running code vs executing the software</td>
+</tr>
+<tr>
+<td>12</td>
+<td>When to start testing?</td>
+<td>From requirements: early testing (shift-left)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>When to stop testing?</td>
+<td>When exit criteria are met: planned tests run, no open critical defects, risk accepted, or deadline with agreed risk</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Entry and exit criteria</td>
+<td>Conditions to start / finish a phase, e.g. smoke passed / 0 critical bugs open</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="levels-and-types-modules-79">Levels and types (Modules 7–9)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>Levels of testing</td>
+<td>Unit, integration, system, acceptance</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Integration testing approaches</td>
+<td>Big bang, top-down (stubs), bottom-up (drivers), sandwich</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Smoke vs sanity</td>
+<td>Broad check that a new build is testable vs narrow check of a changed area</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Retesting vs regression</td>
+<td>Rerun the failed case after a fix vs check unchanged features still work</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Black, white, grey box</td>
+<td>No code knowledge / full code / partial (DB, APIs)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Exploratory vs ad-hoc</td>
+<td>Structured learning-and-testing with a charter vs informal, unplanned testing</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Positive vs negative testing</td>
+<td>Valid inputs accepted vs invalid inputs rejected safely</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Alpha vs beta</td>
+<td>Internal users before release vs real users in the real environment</td>
+</tr>
+<tr>
+<td>23</td>
+<td>UAT</td>
+<td>Business users confirm the system meets their needs before go-live</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Load vs stress</td>
+<td>Expected peak vs beyond the limit to find the breaking point</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Functional vs non-functional</td>
+<td>What it does vs how well (speed, security, usability…)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>End-to-end testing</td>
+<td>A complete business flow across all systems as a user does it</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Compatibility testing</td>
+<td>Browsers, OS, devices, screen sizes, versions</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Accessibility testing</td>
+<td>Usable by people with disabilities: keyboard, screen reader, contrast, WCAG</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="test-design-and-documentation-modules-6-1013">Test design and documentation (Modules 6, 10–13)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29</td>
+<td>Test scenario vs test case</td>
+<td>One-line what vs detailed how with steps, data, expected result</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Fields of a test case</td>
+<td>ID, title, requirement, pre-conditions, data, steps, expected, actual, status, priority, defect</td>
+</tr>
+<tr>
+<td>31</td>
+<td>BVA example</td>
+<td>Age 18–60: test 17, 18, 19, 59, 60, 61</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Equivalence partitioning</td>
+<td>Groups that behave the same; one value from each valid and invalid group</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Decision table</td>
+<td>For combinations of conditions; each column is a test case</td>
+</tr>
+<tr>
+<td>34</td>
+<td>State transition</td>
+<td>For status flows; test valid and important invalid transitions</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Error guessing</td>
+<td>Experience-based tests: blanks, special characters, double-clicks, edge dates</td>
+</tr>
+<tr>
+<td>36</td>
+<td>What is an RTM?</td>
+<td>Maps requirements to test cases and defects for coverage and impact</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Test plan contents</td>
+<td>Scope, approach, criteria, resources, schedule, environment, risks, deliverables</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Test plan vs strategy</td>
+<td>Release-specific vs organisation-level</td>
+</tr>
+<tr>
+<td>39</td>
+<td>How to estimate</td>
+<td>Work breakdown + buffer; three-point; past data</td>
+</tr>
+<tr>
+<td>40</td>
+<td>Risk-based testing</td>
+<td>Prioritise by likelihood × impact</td>
+</tr>
+<tr>
+<td>41</td>
+<td>Test data sources</td>
+<td>Created via UI, SQL/API scripts, masked production copies</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="defects-and-reporting-modules-1416">Defects and reporting (Modules 14–16)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>42</td>
+<td>Defect life cycle</td>
+<td>New → Assigned → Open → Fixed → Retest → Verified → Closed; Reopened, Rejected, Duplicate, Deferred</td>
+</tr>
+<tr>
+<td>43</td>
+<td>Severity vs priority</td>
+<td>Impact (tester) vs urgency (business)</td>
+</tr>
+<tr>
+<td>44</td>
+<td>High severity, low priority</td>
+<td>Crash on a rare extreme input</td>
+</tr>
+<tr>
+<td>45</td>
+<td>Low severity, high priority</td>
+<td>Company name misspelled on invoices</td>
+</tr>
+<tr>
+<td>46</td>
+<td>Good bug report</td>
+<td>Title, environment, severity/priority, steps, expected, actual, evidence, links</td>
+</tr>
+<tr>
+<td>47</td>
+<td>Bug not reproducible by dev</td>
+<td>Re-verify, add video/data/logs, show live; note conditions</td>
+</tr>
+<tr>
+<td>48</td>
+<td>Developer rejects a valid bug</td>
+<td>Refer to requirement, provide evidence, involve BA/PO to decide calmly</td>
+</tr>
+<tr>
+<td>49</td>
+<td>Defect leakage</td>
+<td>Bugs found after testing ÷ total</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Test summary report</td>
+<td>Scope, results, defects, risks, go/no-go recommendation</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="agile-api-and-sql-modules-1720">Agile, API and SQL (Modules 17–20)</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51</td>
+<td>Scrum events</td>
+<td>Planning, daily stand-up, refinement, review, retrospective</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Tester's role in Scrum</td>
+<td>Refine stories, testable AC, early test design, test in sprint, regression, DoD</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Definition of Done</td>
+<td>Code reviewed, unit tests, AC tested and passed, no critical bugs, PO accepted</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Story points</td>
+<td>Relative estimate of effort/complexity, including testing</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Testing pyramid</td>
+<td>Many unit, fewer API, few UI tests</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Status codes 200, 201, 400, 401, 403, 404, 500</td>
+<td>OK, Created, Bad request, Not authenticated, Forbidden, Not found, Server error</td>
+</tr>
+<tr>
+<td>57</td>
+<td>PUT vs PATCH</td>
+<td>Replace whole vs update part</td>
+</tr>
+<tr>
+<td>58</td>
+<td>What do you check in an API?</td>
+<td>Status, body vs contract, errors, auth, data saved, time</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Find duplicates in SQL</td>
+<td><code>GROUP BY col HAVING COUNT(*) &gt; 1</code></td>
+</tr>
+<tr>
+<td>60</td>
+<td>INNER vs LEFT JOIN</td>
+<td>Only matches vs all left rows plus matches</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scenario-questions-how-to-think">Scenario questions (how to think)</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: Write test cases for a login page.</p>
+<p>Group them out loud: <strong>functional</strong> (valid login, each role lands on the right page), <strong>negative</strong> (wrong password, unknown user, blank fields, SQL-like input), <strong>boundary</strong> (password length limits), <strong>security</strong> (lock after N attempts, password masked, no password in URL, session expiry, Back after logout), <strong>UI</strong> (labels, tab order, show-password icon, error placement), <strong>usability</strong> (Enter submits, remember me), <strong>compatibility</strong> (browsers, mobile), <strong>performance</strong> (login time under load).</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: You have 1 day to test a release that needs 3 days. What do you do?</p>
+<p>"Prioritise by risk: core flows, new and changed features, high-defect areas; run the automated regression if available; tell the lead early what will not be covered and get the risk accepted in writing; and suggest what to test after release."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: You found a critical bug on release day. What do you do?</p>
+<p>"Report it immediately with full evidence, inform the lead and PO directly (not only in Jira), explain the impact and whether there's a workaround, and support the go/no-go decision with facts. The business decides; I make sure they decide with the full picture."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: A bug you missed was found in production. How do you handle it?</p>
+<p>"Own it, help reproduce and verify the fix quickly, then find why it was missed (missing scenario, data, environment difference) and add a test case or checklist item so it doesn't happen again."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: How do you test a feature with no requirements?</p>
+<p>"Talk to the PO, developers and users; use similar existing features, competitors and common sense as the 'oracle'; do exploratory testing; write down my assumptions and get them confirmed."</p>
+</div>
+<h2 id="explain-your-project-in-2-minutes">Explain your project in 2 minutes</h2>
+<p>Interviewers almost always ask "Tell me about your project". Use this structure, with your own real details in place of the example:</p>
+<ol>
+<li><strong>The product (20 s):</strong> "A retail ERP for jewellery stores: billing, inventory, schemes, staff incentives and reports."</li>
+<li><strong>The team and process (15 s):</strong> "Agile Scrum, 2-week sprints, 6 developers, 2 testers, Jira."</li>
+<li><strong>Your modules (20 s):</strong> "I own testing of billing, inventory and reports."</li>
+<li><strong>What you do (30 s):</strong> "I review stories in refinement, write test cases in Excel/TestRail, test the UI, check APIs in the Network tab and Postman, verify data with SQL, report bugs in Jira, and run regression before each release."</li>
+<li><strong>One achievement with a number (20 s):</strong> "I found a GST-before-discount calculation bug before UAT that would have affected every discounted bill."</li>
+<li><strong>What you're learning (15 s):</strong> "I'm automating our regression with Selenium/Playwright."</li>
+</ol>
+<p>Practise it until it takes 2 minutes without notes.</p>
+<h2 id="resume-checklist-for-testers">Resume checklist for testers</h2>
+<ul>
+<li class="done">Title: "QA Engineer / Software Test Engineer", with years of experience</li>
+<li class="done">A 3-line summary: domain, testing types, tools</li>
+<li class="done">Skills grouped: Testing (functional, regression, API, DB, Agile), Tools (Jira, Postman, SQL, TestRail), Automation (if any)</li>
+<li class="done">Project section: product, your role, responsibilities with verbs (designed, executed, reported, verified), one result with a number</li>
+<li class="done">No skill you can't answer two questions about</li>
+<li class="done">One page for 0–3 years; no photo needed unless asked; consistent dates; a professional email</li>
+<li class="done">A link to your portfolio (this site!) and GitHub with your practice projects</li>
+</ul>
+<h2 id="final-checklist-before-the-interview">Final checklist before the interview</h2>
+<ul>
+<li class="done">Revise this page and the interview questions at the end of each module</li>
+<li class="done">Practise the 2-minute project story out loud</li>
+<li class="done">Prepare 2 real bugs you found and how you found them</li>
+<li class="done">Know your project's tools, sprint length, team size and release frequency</li>
+<li class="done">Prepare 2 questions to ask them ("How do testers and developers work together here?", "What does the testing process look like for a release?")</li>
+</ul>
+<p>Good luck. You are ready for the automation courses next: <strong>Selenium with Java</strong> and <strong>Playwright with TypeScript</strong>.</p>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="capstone-project.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>Capstone: test a real feature from story to sign-off</b></a><a href="../" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Finished →</span><b>Back to all courses</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>

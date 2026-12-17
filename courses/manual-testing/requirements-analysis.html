@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding requirements: BRS, SRS, user stories and acceptance criteria · Manual Testing: Beginner to Advanced · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 6 of the free Manual Testing: Beginner to Advanced course: Understanding requirements: BRS, SRS, user stories and acceptance criteria. Where requirements come from, how to read a user story like a tester, and a checklist of questions that finds the gaps before a single line of code is written.">
+  <meta name="description" content="Where requirements come from, how to read a user story like a tester, and a checklist of questions that finds the gaps before a single line of code is written.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed"><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link">Projects</a></li><li><a href="../../index.html#framework" id="nav-framework-link" data-testid="nav-framework-link">Framework</a></li><li><a href="../../index.html#locators" id="nav-locators-link" data-testid="nav-locators-link">Locators</a></li><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link">Notes</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li></ul>
+    </nav>
+  </header>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#e8251a">
+  <aside class="side" aria-label="Manual Testing: Beginner to Advanced modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Manual Testing: Beginner to Advanced</span><span class="side-count">22 modules</span></summary>
+      <p class="side-part">Part 1 · Foundations</p><ol><li><a href="../../courses/manual-testing/before-you-start.html" data-testid="side-module-link" data-module="before-you-start"><span class="num">1</span><span>Before you start: set up your tester&#x27;s toolkit</span></a></li><li><a href="../../courses/manual-testing/what-is-software-testing.html" data-testid="side-module-link" data-module="what-is-software-testing"><span class="num">2</span><span>What is software testing?</span></a></li><li><a href="../../courses/manual-testing/sdlc.html" data-testid="side-module-link" data-module="sdlc"><span class="num">3</span><span>SDLC: how software is built, and where the tester fits</span></a></li><li><a href="../../courses/manual-testing/stlc.html" data-testid="side-module-link" data-module="stlc"><span class="num">4</span><span>STLC: the six phases of testing</span></a></li><li><a href="../../courses/manual-testing/principles-and-terms.html" data-testid="side-module-link" data-module="principles-and-terms"><span class="num">5</span><span>The 7 testing principles and the words testers use</span></a></li></ol><p class="side-part">Part 2 · Requirements and test design</p><ol><li><a href="../../courses/manual-testing/requirements-analysis.html" data-testid="side-module-link" data-module="requirements-analysis" aria-current="page"><span class="num">6</span><span>Understanding requirements: BRS, SRS, user stories and acceptance criteria</span></a></li><li><a href="../../courses/manual-testing/test-levels.html" data-testid="side-module-link" data-module="test-levels"><span class="num">7</span><span>Levels of testing: unit, integration, system and acceptance</span></a></li><li><a href="../../courses/manual-testing/functional-testing-types.html" data-testid="side-module-link" data-module="functional-testing-types"><span class="num">8</span><span>Functional testing types: smoke, sanity, regression and more</span></a></li><li><a href="../../courses/manual-testing/non-functional-testing.html" data-testid="side-module-link" data-module="non-functional-testing"><span class="num">9</span><span>Non-functional testing: performance, security, usability and more</span></a></li><li><a href="../../courses/manual-testing/test-design-techniques.html" data-testid="side-module-link" data-module="test-design-techniques"><span class="num">10</span><span>Test design techniques: find more bugs with fewer tests</span></a></li><li><a href="../../courses/manual-testing/test-scenarios-and-test-cases.html" data-testid="side-module-link" data-module="test-scenarios-and-test-cases"><span class="num">11</span><span>Writing test scenarios and test cases</span></a></li></ol><p class="side-part">Part 3 · Planning, execution and defects</p><ol><li><a href="../../courses/manual-testing/test-plan-and-estimation.html" data-testid="side-module-link" data-module="test-plan-and-estimation"><span class="num">12</span><span>Test plan, test strategy and estimation</span></a></li><li><a href="../../courses/manual-testing/test-data-and-environments.html" data-testid="side-module-link" data-module="test-data-and-environments"><span class="num">13</span><span>Test data and test environments</span></a></li><li><a href="../../courses/manual-testing/defect-life-cycle.html" data-testid="side-module-link" data-module="defect-life-cycle"><span class="num">14</span><span>The defect life cycle, severity and priority</span></a></li><li><a href="../../courses/manual-testing/writing-bug-reports.html" data-testid="side-module-link" data-module="writing-bug-reports"><span class="num">15</span><span>Writing bug reports developers can fix in one try</span></a></li><li><a href="../../courses/manual-testing/execution-and-reporting.html" data-testid="side-module-link" data-module="execution-and-reporting"><span class="num">16</span><span>Test execution, daily status and the test summary report</span></a></li></ol><p class="side-part">Part 4 · Testing in real projects</p><ol><li><a href="../../courses/manual-testing/agile-testing.html" data-testid="side-module-link" data-module="agile-testing"><span class="num">17</span><span>Testing in Agile and Scrum</span></a></li><li><a href="../../courses/manual-testing/web-and-mobile-testing.html" data-testid="side-module-link" data-module="web-and-mobile-testing"><span class="num">18</span><span>Web and mobile application testing</span></a></li><li><a href="../../courses/manual-testing/api-testing-basics.html" data-testid="side-module-link" data-module="api-testing-basics"><span class="num">19</span><span>API testing for manual testers (with Postman)</span></a></li><li><a href="../../courses/manual-testing/database-testing-basics.html" data-testid="side-module-link" data-module="database-testing-basics"><span class="num">20</span><span>Database testing with SQL for manual testers</span></a></li></ol><p class="side-part">Part 5 · Career</p><ol><li><a href="../../courses/manual-testing/capstone-project.html" data-testid="side-module-link" data-module="capstone-project"><span class="num">21</span><span>Capstone: test a real feature from story to sign-off</span></a></li><li><a href="../../courses/manual-testing/interview-preparation.html" data-testid="side-module-link" data-module="interview-preparation"><span class="num">22</span><span>Interview preparation: questions, project story and resume</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="requirements-analysis">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/manual-testing/">Manual Testing: Beginner to Advanced</a></li><li aria-current="page">Module 6</li></ol></nav>
+    <p class="kicker">Module 6 of 22 · Part 2 · Requirements and test design · 30 min read</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Understanding requirements: BRS, SRS, user stories and acceptance criteria</h1>
+    <p class="lesson-sum">Where requirements come from, how to read a user story like a tester, and a checklist of questions that finds the gaps before a single line of code is written.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#why-requirements-come-first">Why requirements come first</a></li><li><a href="#types-of-requirement-documents">Types of requirement documents</a></li><li><a href="#how-to-read-a-user-story">How to read a user story</a></li><li><a href="#the-testers-question-checklist">The tester&#x27;s question checklist</a></li><li><a href="#testable-and-non-testable-requirements">Testable and non-testable requirements</a></li><li><a href="#the-requirement-review-meeting-refinement-grooming">The requirement review meeting (refinement / grooming)</a></li><li><a href="#requirement-traceability-matrix-rtm">Requirement Traceability Matrix (RTM)</a></li><li><a href="#practice-task">Practice task</a></li><li><a href="#interview-questions">Interview questions</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<h2 id="why-requirements-come-first">Why requirements come first</h2>
+<p>You can only say "this is a bug" if you know what the correct behaviour is. That knowledge comes from the <strong>requirements</strong>. Half of all defects in real projects are not coding mistakes but <strong>requirement problems</strong>: rules that are missing, unclear, or that contradict each other.</p>
+<h2 id="types-of-requirement-documents">Types of requirement documents</h2>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Written by</th>
+<th>Contains</th>
+<th>Common in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BRS / BRD</strong> (Business Requirement Specification/Document)</td>
+<td>Business analyst with the client</td>
+<td>Business goals and needs, in business language</td>
+<td>Large projects, service companies</td>
+</tr>
+<tr>
+<td><strong>SRS</strong> (Software Requirement Specification)</td>
+<td>BA / system analyst</td>
+<td>Detailed functional and non-functional requirements</td>
+<td>Waterfall and V-Model projects</td>
+</tr>
+<tr>
+<td><strong>FRS</strong> (Functional Requirement Specification)</td>
+<td>BA</td>
+<td>Detailed behaviour of each function</td>
+<td>Banking, insurance</td>
+</tr>
+<tr>
+<td><strong>User story + acceptance criteria</strong></td>
+<td>Product owner / BA</td>
+<td>One small feature from the user's view, with testable rules</td>
+<td>Agile projects (most companies today)</td>
+</tr>
+<tr>
+<td><strong>Prototype / mock-up / Figma</strong></td>
+<td>UX designer</td>
+<td>How the screens look and flow</td>
+<td>Almost every project</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>BA</td>
+<td>Step-by-step interaction between user and system, with alternatives</td>
+<td>Detailed workflows</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Functional requirements</strong> say what the system does ("The cashier can cancel a bill"). <strong>Non-functional requirements</strong> say how well it does it ("The bill list loads in under 2 seconds for 10,000 bills"; "Only managers can cancel").</p>
+<h2 id="how-to-read-a-user-story">How to read a user story</h2>
+<p>A user story has this shape:</p>
+<blockquote>
+<p><strong>As a</strong> cashier, <strong>I want to</strong> apply a discount to a bill, <strong>so that</strong> I can offer a festival offer to customers.</p>
+</blockquote>
+<p>Then come the <strong>acceptance criteria (AC)</strong>, the rules that must be true for the story to be done. A common format is <strong>Given / When / Then</strong>:</p>
+<div class="hl"><pre><span></span><code><span class="nf">AC</span><span class="s">1</span><span class="nf">  Given a bill with making charges of ₹</span><span class="s">10</span><span class="nf">,</span><span class="s">000</span>
+<span class="nf">     </span><span class="k">When </span><span class="nf">the cashier applies a </span><span class="s">10</span><span class="nf">% discount on making charges</span>
+<span class="nf">     </span><span class="k">Then </span><span class="nf">the making charges become ₹</span><span class="s">9</span><span class="nf">,</span><span class="s">000</span><span class="nf"> and GST is calculated on ₹</span><span class="s">9</span><span class="nf">,</span><span class="s">000</span>
+
+<span class="nf">AC</span><span class="s">2</span><span class="nf">  Given a cashier</span>
+<span class="nf">     </span><span class="k">When </span><span class="nf">they enter a discount above </span><span class="s">15</span><span class="nf">%</span>
+<span class="nf">     </span><span class="k">Then </span><span class="nf">the system asks for manager approval</span>
+
+<span class="nf">AC</span><span class="s">3</span><span class="nf">  Given a discount was applied</span>
+<span class="nf">     </span><span class="k">When </span><span class="nf">the bill is printed</span>
+<span class="nf">     </span><span class="k">Then </span><span class="nf">the print shows the discount as a separate line</span>
+</code></pre></div>
+
+<h2 id="the-testers-question-checklist">The tester's question checklist</h2>
+<p>Read every story with these questions. Every "nobody knows" is a gap to raise <strong>before</strong> development.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Questions to ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>What values are allowed? Min, max, decimals, negative, zero, blank, special characters, length?</td>
+</tr>
+<tr>
+<td><strong>Rules</strong></td>
+<td>What exactly is calculated, in what order (discount before or after GST)? Rounding?</td>
+</tr>
+<tr>
+<td><strong>Roles</strong></td>
+<td>Who can do it? What happens for a role that cannot?</td>
+</tr>
+<tr>
+<td><strong>States</strong></td>
+<td>Can it be done on a draft bill? A saved bill? A cancelled bill?</td>
+</tr>
+<tr>
+<td><strong>Errors</strong></td>
+<td>What message appears when it fails? Does anything get saved partly?</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>What else changes: stock, accounts, reports, incentives, SMS, print?</td>
+</tr>
+<tr>
+<td><strong>Existing data</strong></td>
+<td>What happens to bills created before this release?</td>
+</tr>
+<tr>
+<td><strong>Limits</strong></td>
+<td>How many? How long? What about the end of the month, financial year, a leap year?</td>
+</tr>
+<tr>
+<td><strong>Non-functional</strong></td>
+<td>Speed, security, audit log, mobile/tablet view, language?</td>
+</tr>
+<tr>
+<td><strong>UI</strong></td>
+<td>Is there a design? Field labels, order, mandatory marks, default values?</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition example">
+<p class="admonition-title">Real-time example: finding gaps in the discount story above</p>
+<p>Applying the checklist to the three ACs gives these questions:</p>
+<ol>
+<li><strong>Inputs:</strong> Is the discount a % only, or also a flat amount? Decimals (10.5%) allowed?</li>
+<li><strong>Rules:</strong> Is the discount on making charges only (AC1), or can it be on the gold value too? Is the final amount rounded to the nearest rupee?</li>
+<li><strong>Roles:</strong> AC2 says "manager approval". How? A pop-up for the manager's password, or a request in a queue?</li>
+<li><strong>States:</strong> Can a discount be changed after the bill is saved? After it is printed?</li>
+<li><strong>Integration:</strong> Does the discount reduce the <strong>salesperson's incentive</strong> (calculated on the sale amount)? Is it shown in the daily sales report?</li>
+<li><strong>Errors:</strong> What happens at exactly 15% (AC2 says "above 15%": so 15% is allowed without approval)?</li>
+</ol>
+<p>Each answer becomes one or more test cases. Each unanswered question is a future bug.</p>
+</div>
+<h2 id="testable-and-non-testable-requirements">Testable and non-testable requirements</h2>
+<p>A requirement is <strong>testable</strong> if you can write a clear pass/fail check for it.</p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Not testable (vague)</th>
+<th>Testable (rewrite it)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"The page should load fast"</td>
+<td>"The bill list loads within 2 seconds for 10,000 bills on the QA server"</td>
+</tr>
+<tr>
+<td>"The system should be user-friendly"</td>
+<td>"A new cashier can create a bill in under 2 minutes after 10 minutes of training"</td>
+</tr>
+<tr>
+<td>"Show a proper error"</td>
+<td>"Show 'Discount above 15% needs manager approval' under the discount field"</td>
+</tr>
+<tr>
+<td>"Support all browsers"</td>
+<td>"Chrome, Edge and Firefox (last 2 versions), Safari on iPad"</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you find a vague requirement, propose a testable version and confirm it with the BA.</p>
+<h2 id="the-requirement-review-meeting-refinement-grooming">The requirement review meeting (refinement / grooming)</h2>
+<p>In Agile this meeting happens every sprint. As a tester:</p>
+<ol>
+<li><strong>Read the stories before the meeting.</strong> Write your questions in the ticket as comments.</li>
+<li>In the meeting, ask the questions that affect <strong>many</strong> test cases first.</li>
+<li>Make sure answers are <strong>written into the story</strong> (or as comments) by the product owner, not just spoken.</li>
+<li>Estimate the testing effort for each story (Module 12).</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">How to ask without sounding negative</p>
+<p>Instead of "This story is wrong", say: <strong>"To test this I need to know what should happen when the discount is exactly 15%. Should it need approval?"</strong> You are asking for the expected result, which is your job.</p>
+</div>
+<h2 id="requirement-traceability-matrix-rtm">Requirement Traceability Matrix (RTM)</h2>
+<p>The <strong>RTM</strong> links every requirement to its test cases and to the defects found. It answers two questions for managers: <em>Is every requirement tested?</em> and <em>Which requirements have open bugs?</em></p>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Req ID</th>
+<th>Requirement</th>
+<th>Test case IDs</th>
+<th>Executed</th>
+<th>Status</th>
+<th>Defects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DISC-AC1</td>
+<td>10% discount on making charges</td>
+<td>TC_DISC_01, 02, 03</td>
+<td>3/3</td>
+<td>Pass</td>
+<td>–</td>
+</tr>
+<tr>
+<td>DISC-AC2</td>
+<td>Above 15% needs approval</td>
+<td>TC_DISC_04 – 08</td>
+<td>5/5</td>
+<td>Fail</td>
+<td>BUG-2041</td>
+</tr>
+<tr>
+<td>DISC-AC3</td>
+<td>Discount line on print</td>
+<td>TC_DISC_09</td>
+<td>0/1</td>
+<td>Blocked</td>
+<td>BUG-2043</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll tablewrap"><table>
+<thead>
+<tr>
+<th>Type of traceability</th>
+<th>Direction</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Forward</strong></td>
+<td>Requirement → test cases</td>
+<td>Every requirement is covered</td>
+</tr>
+<tr>
+<td><strong>Backward</strong></td>
+<td>Test case → requirement</td>
+<td>No test case without a reason</td>
+</tr>
+<tr>
+<td><strong>Bi-directional</strong></td>
+<td>Both</td>
+<td>Full coverage and impact analysis when a requirement changes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="practice-task">Practice task</h2>
+<p>Take this story and write at least <strong>10 questions</strong> using the checklist:</p>
+<blockquote>
+<p>As a customer, I want to log in with my mobile number and an OTP, so that I don't need a password.</p>
+</blockquote>
+<p>Then rewrite the vague requirement "The OTP should expire quickly" into a testable one.</p>
+<h2 id="interview-questions">Interview questions</h2>
+<div class="admonition interview">
+<p class="admonition-title">Q: What do you do when the requirements are unclear?</p>
+<p>"I list my questions with examples and send them to the BA or product owner, or raise them in refinement. I get the answers written in the story. If there is no answer before testing, I test with my best understanding, note the assumption in the test cases, and raise it as a risk."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What is an RTM and why is it used?</p>
+<p>"A Requirement Traceability Matrix maps requirements to test cases and defects. It shows that every requirement is covered, the execution status per requirement, and which test cases to rerun when a requirement changes."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: What are acceptance criteria?</p>
+<p>"The conditions a user story must meet to be accepted as done, usually written as Given/When/Then. Testers use them as the base for test scenarios and add negative and edge cases around them."</p>
+</div>
+<div class="admonition interview">
+<p class="admonition-title">Q: Functional vs non-functional requirements?</p>
+<p>"Functional requirements describe what the system does, like 'apply a discount'. Non-functional ones describe how well it does it: performance, security, usability, compatibility."</p>
+</div>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="principles-and-terms.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>The 7 testing principles and the words testers use</b></a><a href="test-levels.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Levels of testing: unit, integration, system and acceptance</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>
