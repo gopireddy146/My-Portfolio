@@ -871,26 +871,45 @@
 
   const formatDate = v => parseLocal(v).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
-  /* Delivery: FormSubmit (formsubmit.co) emails each message to the address shown on the page, with
-     Reply-To set to the visitor, so a plain Reply in Gmail answers them. Send never leaves the page and
-     never opens an email app: it either shows "Message sent successfully" or says why it couldn't send. */
-  const MAIL_ENDPOINT = to => `https://formsubmit.co/ajax/${encodeURIComponent(to)}`;
-  const deliver = async (to, fieldsToSend) => {
+  /* Delivery: each message is emailed with Reply-To set to the visitor, so a plain Reply in Gmail answers them.
+     - Web3Forms (web3forms.com) when js/contact-settings.js has an access key: no activation step.
+     - Otherwise FormSubmit (formsubmit.co), which needs its one-time "Activate Form" link clicked first.
+     Send never leaves the page and never opens an email app: it either shows "Message sent successfully"
+     or says why it couldn't send. */
+  const web3formsKey = () => String(window.CONTACT_SETTINGS?.web3formsKey || '').trim();
+  const post = async (url, init) => {
     try {
-      const res = await fetch(MAIL_ENDPOINT(to), {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new URLSearchParams(fieldsToSend),          // a simple form post: no CORS preflight
-        signal: AbortSignal.timeout(15000),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && String(data.success) === 'true') return { ok: true };
-      // FormSubmit answers "This form needs Activation" until the owner clicks the link in its first email
-      return { ok: false, reason: /activat/i.test(String(data.message || '')) ? 'activation' : 'rejected' };
-    } catch {
-      return { ok: false, reason: 'network' };           // blocked, offline, timed out
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(Number(window.CONTACT_SETTINGS?.timeoutMs) || 20000) });
+      return { res, data: await res.json().catch(() => ({})) };
+    } catch (err) {
+      return { error: err?.name === 'TimeoutError' ? 'timeout' : 'network' };   // too slow, blocked or offline
     }
   };
+  const viaWeb3Forms = async f => {
+    const body = { access_key: web3formsKey(), subject: f._subject, from_name: f.Name };
+    if (f._replyto) body.replyto = f._replyto;
+    for (const [k, v] of Object.entries(f)) if (!k.startsWith('_')) body[k] = v;
+    const { res, data, error } = await post('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (error) return { ok: false, reason: error };
+    if (res.ok && data.success === true) return { ok: true };
+    return { ok: false, reason: res.status === 401 || res.status === 403 || /access.?key/i.test(String(data.message || '')) ? 'setup' : 'rejected' };
+  };
+  const viaFormSubmit = async (to, f) => {
+    const { res, data, error } = await post(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new URLSearchParams(f),                       // a simple form post: no CORS preflight
+    });
+    if (error) return { ok: false, reason: error };
+    if (res.ok && String(data.success) === 'true') return { ok: true };
+    // FormSubmit answers "This form needs Activation" until the owner clicks the link in its first email
+    return { ok: false, reason: /activat/i.test(String(data.message || '')) ? 'setup' : 'rejected' };
+  };
+  const deliver = (to, fieldsToSend) => (web3formsKey() ? viaWeb3Forms(fieldsToSend) : viaFormSubmit(to, fieldsToSend));
   // "Message sent successfully" pop-up
   const sentDialog = byId('contact-sent-dialog');
   const showSent = text => {
@@ -959,7 +978,8 @@
     updateSend();
     setStatus('error', {
       network: 'Your message couldn’t be sent. Check your internet connection and press Send again. Nothing you typed is lost.',
-      activation: 'Your message couldn’t be sent yet: this contact form is still being switched on. Please try again a little later. Nothing you typed is lost.',
+      timeout: 'The mail service is taking too long to answer. Please press Send again in a minute. Nothing you typed is lost.',
+      setup: 'Your message couldn’t be sent yet: this contact form is still being switched on. Please try again a little later. Nothing you typed is lost.',
       rejected: 'Your message couldn’t be sent right now. Please press Send again in a minute. Nothing you typed is lost.',
     }[result.reason]);
   });

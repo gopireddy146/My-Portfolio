@@ -189,6 +189,7 @@ My-Portfolio/
 │   ├── portfolio.js           Home page, menu pages, editing and publishing
 │   ├── menu.js                The Menu panel (every page)
 │   ├── main.js                Links section, contact form, back-to-top
+│   ├── contact-settings.js    Contact form delivery: Web3Forms access key
 │   ├── resume-templates.js    Resume templates, sample content, testing keywords
 │   ├── resume.js              Resume builder
 │   ├── learn.js               Courses and notes: copy buttons, filters, unlock pop-up
@@ -481,7 +482,15 @@ When a visitor presses **Send message**:
 
 **Send never leaves the page and never opens an email app** (Gmail or any other).
 
-### One-time activation (required)
+### Recommended: Web3Forms (no activation link)
+
+1. Open [web3forms.com](https://web3forms.com), enter **gopireddy1426@gmail.com** and press **Create Access Key**.
+2. The access key arrives by email. Put it in `js/contact-settings.js` (`web3formsKey: '…'`) and commit.
+3. From then on the form sends through Web3Forms (250 free messages a month). The key is meant to be public: it only lets people send you messages.
+
+With no key in `js/contact-settings.js`, the form uses FormSubmit, below.
+
+### FormSubmit: one-time activation
 
 FormSubmit needs the receiving address to be confirmed once:
 
@@ -495,8 +504,9 @@ The visitor stays on the page, everything they typed is kept, **Send** is ready 
 
 | Cause | Message |
 |---|---|
-| No internet, or FormSubmit can't be reached | *Your message couldn't be sent. Check your internet connection and press Send again.* |
-| The form isn't activated yet (see above) | *Your message couldn't be sent yet: this contact form is still being switched on. Please try again a little later.* |
+| No internet, or the mail service can't be reached | *Your message couldn't be sent. Check your internet connection and press Send again.* |
+| The mail service takes more than 20 seconds | *The mail service is taking too long to answer. Please press Send again in a minute.* |
+| FormSubmit not activated yet, or a wrong Web3Forms key | *Your message couldn't be sent yet: this contact form is still being switched on. Please try again a little later.* |
 | Any other refusal | *Your message couldn't be sent right now. Please press Send again in a minute.* |
 
 It only says "sent" when FormSubmit confirms it.
