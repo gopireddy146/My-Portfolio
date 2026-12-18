@@ -23,15 +23,16 @@ The site is also built as a **practice target for test automation**: every eleme
 8. [Deploy to GitHub Pages](#deploy-to-github-pages)
 9. [Courses, Languages and Notes](#courses-languages-and-notes)
 10. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
-11. [Links: Find me online](#links-find-me-online)
-12. [Media: photos and videos](#media-photos-and-videos)
-13. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-14. [Form rules (validation)](#form-rules-validation)
-15. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-16. [Test scenarios to practise](#test-scenarios-to-practise)
-17. [Customising the content](#customising-the-content)
-18. [Accessibility and browser support](#accessibility-and-browser-support)
-19. [Author](#author)
+11. [Private drafts (password)](#private-drafts-password)
+12. [Links: Find me online](#links-find-me-online)
+13. [Media: photos and videos](#media-photos-and-videos)
+14. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+15. [Form rules (validation)](#form-rules-validation)
+16. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+17. [Test scenarios to practise](#test-scenarios-to-practise)
+18. [Customising the content](#customising-the-content)
+19. [Accessibility and browser support](#accessibility-and-browser-support)
+20. [Author](#author)
 
 ---
 
@@ -44,6 +45,7 @@ The site is also built as a **practice target for test automation**: every eleme
 | **Skills** (`#skills`) | Skill groups (UI automation, languages, API testing, CI/CD…) |
 | **Experience** (`#experience`) | Jobs, newest first, with what I did in each |
 | **Projects** (`#projects`) | Test suites I've built, with filters by type, a live count and a details pop-up |
+| **Drafts** (`drafts/`) | A private folder of draft notes, opened with a password; the files are encrypted |
 | **Resume builder** (`resume/`) | ATS-friendly testing resume templates for freshers and experienced testers, a resume check, job-description match and PDF download |
 | **Edit portfolio** (`#edit`) | Change every detail above and publish it to the live site |
 | **Links** (`#links`) | "Find me online": my profile links (LinkedIn, GitHub, YouTube, Facebook…). Clicking a link opens a pop-up with **Open link** and **Copy link**. An **Add link** button adds more |
@@ -167,6 +169,10 @@ They follow what recruiters and applicant tracking systems (ATS) look for:
 My-Portfolio/
 ├── index.html                 The portfolio: the brief home page and every menu page (views)
 ├── resume/index.html          The resume builder
+├── drafts/
+│   ├── index.html             Private drafts: asks for the password, then shows the folder
+│   ├── data/                  The encrypted files (.bin) and meta.json (salt and settings only)
+│   └── lib/                   PDF.js, the PDF reader used by Drafts
 ├── courses/                   Built pages: course list, each course, each module   (generated)
 ├── languages/                 Built pages: language list                           (generated)
 ├── notes/                     Built pages: notes list and one page per notes       (generated)
@@ -178,11 +184,14 @@ My-Portfolio/
 ├── tools/
 │   ├── build.py               Turns content/ into the courses/, languages/ and notes/ pages
 │   ├── menu_html.py           The header and Menu used by every page
-│   └── resume_page.py         Writes resume/index.html
+│   ├── resume_page.py         Writes resume/index.html
+│   ├── drafts_page.py         Writes drafts/index.html
+│   └── drafts_encrypt.py      Encrypts a notes folder into drafts/data (asks for the password)
 ├── css/
 │   ├── style.css              Portfolio styles, light/dark theme, responsive layout
 │   ├── learn.css              Courses, lessons and notes styles
 │   ├── resume.css             Resume builder and the printed resume
+│   ├── drafts.css             Private drafts
 │   └── code.css               Code colours                                         (generated)
 ├── js/
 │   ├── profile-data.js        Your portfolio content: name, role, photo, skills, experience, projects …
@@ -192,6 +201,7 @@ My-Portfolio/
 │   ├── contact-settings.js    Contact form delivery: Web3Forms access key
 │   ├── resume-templates.js    Resume templates, sample content, testing keywords
 │   ├── resume.js              Resume builder
+│   ├── drafts.js              Private drafts: unlock, folders, PDF reader, downloads
 │   ├── learn.js               Courses and notes: copy buttons, filters, unlock pop-up
 │   ├── payment-links.js       Instamojo links for each notes (edit this to start selling)
 │   ├── links.js               The links shown to everyone in "Find me online"
@@ -346,6 +356,41 @@ To change a price, edit `content/notes.json`, run `python tools/build.py`, updat
 > A view-only link can still be shared by a buyer. Watermarking the PDFs with your name and site helps discourage sharing.
 
 ---
+
+## Private drafts (password)
+
+**Menu → More → Drafts** opens a private folder of draft notes. It asks for a password first. After the right password, it shows the same folders as the notes folder: PDFs open in a reader on the page, and every PDF and zip downloads.
+
+**How the files are protected.** This repo and site are public, so a password box alone would not hide anything: anyone could download the files straight from GitHub. So the files themselves are locked:
+
+- Every file is encrypted with **AES-256-GCM**. The key is made from the password with **PBKDF2-SHA256** (600,000 rounds, random salt).
+- Only the encrypted files are in `drafts/data/` (random names ending in `.bin`). The readable notes and the password are **never** in this repo.
+- The page unlocks the list and each file in the visitor's browser, only with the right password. A wrong password, even one letter in the wrong case, is refused.
+- After unlocking, the folder stays open in that browser tab until the tab closes or **Lock** is pressed.
+- `drafts/data/meta.json` holds only the salt and settings, which are safe to be public.
+
+Keep the password private: anyone who has it can open and download every draft. If it is forgotten, the files cannot be opened, so keep the original notes folder safe.
+
+**To change the files or the password**, keep the notes folder somewhere **outside** this repo, then from the repo root:
+
+```bash
+pip install cryptography pypdf
+python tools/drafts_encrypt.py --notes "/path/to/notes"
+git add drafts/data && git commit -m "Update drafts" && git push
+```
+
+It asks for the password twice, encrypts every file in the folder (keeping its folders), and replaces everything in `drafts/data/`. A different password replaces the old one. The optional `--info file.json` adds the "What changed" notes shown under each file. The page itself is generated by `python tools/drafts_page.py`; its script is `js/drafts.js`, and the PDF reader is PDF.js in `drafts/lib/`.
+
+| Locator | Element |
+|---|---|
+| `drafts-password-input` | Password field |
+| `drafts-show-password-btn` | Show or hide the password |
+| `drafts-unlock-btn` | Open drafts |
+| `drafts-unlock-error` | Message for an empty or wrong password |
+| `drafts-folder-link` (+ `data-folder`) | A folder |
+| `drafts-file-row` (+ `data-file`) | A file; inside it `drafts-file-open-btn`, `drafts-file-inside-btn`, `drafts-file-download-btn` |
+| `drafts-download-all-btn` / `drafts-lock-btn` | Download all files / Lock again |
+| `drafts-pdf-viewer` | The PDF reader (`drafts-pdf-prev-btn`, `drafts-pdf-next-btn`, `drafts-pdf-page-text`, `drafts-pdf-close-btn`) |
 
 ## Links: Find me online
 

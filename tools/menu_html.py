@@ -6,7 +6,7 @@ GROUPS = [
                    ('Experience', '#experience', 'experience'), ('Projects', '#projects', 'projects'), ('Contact', '#contact', 'contact')]),
     ('Career', [('Resume builder', 'resume/', 'resume')]),
     ('Learn', [('Courses', 'courses/', 'courses'), ('Languages', 'languages/', 'languages'), ('Notes', 'notes/', 'notes')]),
-    ('More', [('Media', '#media', 'media'), ('Links', '#links', 'links')]),
+    ('More', [('Media', '#media', 'media'), ('Links', '#links', 'links'), ('Drafts', 'drafts/', 'drafts')]),
 ]
 
 def header(p='', on_home=True, active=''):
