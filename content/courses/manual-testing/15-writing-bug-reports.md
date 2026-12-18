@@ -84,8 +84,8 @@ Notice: one problem per report, exact numbers, the requirement quoted, evidence 
 
 | Evidence | When | How |
 |---|---|---|
-| Screenshot with the problem marked | Always | Win+Shift+S, then draw a box/arrow |
-| Short video | Multi-step or intermittent bugs | Snipping Tool record / Cmd+Shift+5; 30–60 seconds |
+| Screenshot with the problem marked | Always | Scrnli: capture, then draw a box/arrow (or Win+Shift+S) |
+| Short video | Multi-step or intermittent bugs | Scrnli screen recording, saved as MP4 (or Snipping Tool / Cmd+Shift+5); 30–60 seconds |
 | Network request/response | Wrong data, errors, slow calls | DevTools → Network → right-click → Copy response, or save as HAR |
 | Console errors | Buttons that do nothing, blank areas | DevTools → Console → screenshot the red error |
 | Database query result | Wrong saved data | The SQL and its result (Module 20) |

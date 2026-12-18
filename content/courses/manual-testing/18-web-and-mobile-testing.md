@@ -3,6 +3,7 @@ title: Web and mobile application testing
 summary: A complete checklist for testing web pages (forms, navigation, sessions, cookies, browsers, responsive) and the extra things mobile apps need, with real bugs found by each check.
 part: Part 4 · Testing in real projects
 minutes: 30
+topics: How a web application works: browser, server and database, just enough to test it | Web checklist: forms and fields, navigation and links | Web checklist: sessions, cookies and login | Web checklist: data display, browsers and screen sizes, errors and messages | Mobile app checklist: install and update, permissions, interruptions, network changes | Mobile app checklist: devices and OS versions, orientation, background, gestures, notifications | Types of mobile apps: native, hybrid, cross-platform and mobile web | Tools: emulators, real devices, cloud device farms, and Appium for automation later
 ---
 
 ## How a web application works (just enough)

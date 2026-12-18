@@ -3,6 +3,7 @@ title: Functional testing types: smoke, sanity, regression and more
 summary: Every functional testing type you will hear at work, what it means, when it is done, and how they differ, with a real release-day example.
 part: Part 2 · Requirements and test design
 minutes: 30
+topics: Functional vs non-functional testing | Black box, white box and grey box testing | Smoke testing and sanity testing, and the difference between them | Retesting (confirmation testing) vs regression testing | Exploratory, ad-hoc and monkey testing | End-to-end (E2E) testing and UI / GUI testing | Other types you should know: positive, negative, database, API, localization, installation, recovery, compliance | Release-day example: which testing type happens when
 ---
 
 ## Functional vs non-functional

@@ -5,7 +5,16 @@
     "level": "Start here · No experience needed",
     "color": "#e8251a",
     "summary": "Everything a tester needs before automation: what testing is, how real IT teams test, how to design test cases, report bugs and work in Agile, explained with real-time examples from real projects.",
-    "covers": ["SDLC & STLC", "Testing types", "Test design", "Test cases", "Bug reports", "Agile", "API & SQL basics", "Interview prep"],
+    "covers": [
+      "SDLC & STLC",
+      "Testing types",
+      "Test design",
+      "Test cases",
+      "Bug reports",
+      "Agile",
+      "API & SQL basics",
+      "Interview prep"
+    ],
     "learn": [
       "Explain what testing is, why it matters, and where a tester fits in a real IT team",
       "Read a user story, find the gaps, and ask the right questions before testing starts",
@@ -20,7 +29,14 @@
       "People moving into IT from another field",
       "Developers or support staff who need to test properly",
       "Testers who learned on the job and want the complete picture before learning automation"
-    ]
+    ],
+    "parts": {
+      "Part 1 · Foundations": "Start from zero. Install the free tools a tester uses, learn what testing really is and why companies pay for it, how software is built (SDLC), the six phases of testing (STLC), and the basic words every tester must use correctly.",
+      "Part 2 · Requirements and test design": "Learn to read a requirement or user story like a tester, find its gaps, and turn it into test scenarios and test cases. Covers the levels and types of testing, non-functional testing, and the design techniques that find more bugs with fewer tests.",
+      "Part 3 · Planning, execution and defects": "How testing is planned, estimated and run in a real project: test plans, test data and environments, the defect life cycle, severity and priority, bug reports developers can fix in one try, daily status and the final test summary report.",
+      "Part 4 · Testing in real projects": "What a tester does in an Agile team every sprint, and hands-on testing of web pages, mobile apps, APIs with Postman and databases with SQL, the skills companies ask for in almost every job post.",
+      "Part 5 · Career": "Put everything together in a complete project you can talk about, then prepare for the interview: common questions by topic, scenario questions, explaining your project in two minutes, and a resume checklist."
+    }
   },
   {
     "slug": "selenium-java",
@@ -29,7 +45,335 @@
     "color": "#2e7d32",
     "soon": "Next · being written now",
     "summary": "Install Java, Eclipse and Maven step by step, learn the Java you need for Selenium, then WebDriver, TestNG, Page Object Model, data-driven and hybrid frameworks, SQL with JDBC, REST Assured, Jenkins and interview preparation.",
-    "covers": ["Setup & downloads", "Core Java for testers", "WebDriver", "Locators & waits", "TestNG", "POM framework", "JDBC & SQL", "REST Assured", "Jenkins & Grid"]
+    "covers": [
+      "Setup & downloads",
+      "Core Java for testers",
+      "WebDriver",
+      "Locators & waits",
+      "TestNG",
+      "POM framework",
+      "JDBC & SQL",
+      "REST Assured",
+      "Jenkins & Grid"
+    ],
+    "learn": [
+      "Install Java, Eclipse, Maven and the browser drivers without errors, and know what each one is for",
+      "Write Java code confidently: the basics, object-oriented programming, collections and exceptions a tester needs",
+      "Find any element with stable locators (id, CSS, XPath) and handle waits, frames, windows, alerts and dropdowns",
+      "Organise tests with TestNG and build a Page Object Model, data-driven and hybrid framework step by step",
+      "Write BDD tests with Cucumber, check the database with JDBC and test APIs with REST Assured",
+      "Run tests on every build with Git, GitHub, Jenkins and Selenium Grid, with reports and screenshots",
+      "Explain your framework and answer Selenium, Java and TestNG interview questions"
+    ],
+    "who": [
+      "Manual testers moving into automation",
+      "Freshers who finished the Manual Testing course",
+      "Anyone who wants an automation testing job with Java",
+      "Testers who use Selenium at work but never built a framework themselves"
+    ],
+    "parts": {
+      "Part 1 · Setup and Java for testers": "Install everything once, with download buttons and screenshots of each step, then learn just enough Java to write tests. No programming background is needed: every topic shows where it is used in real Selenium code.",
+      "Part 2 · Selenium WebDriver": "How Selenium controls a browser, how to find elements reliably, and how to handle everything a real website throws at you: waits, dropdowns, alerts, frames, new windows, tables and dynamic elements.",
+      "Part 3 · TestNG and frameworks": "Turn single scripts into a professional framework: TestNG for structure and reports, the Page Object Model, test data from Excel and JSON, a full hybrid framework, and Cucumber BDD.",
+      "Part 4 · Database, API and CI/CD": "The skills that make an automation engineer stand out: checking data with SQL and JDBC, testing APIs with REST Assured, and running tests automatically with Git, Jenkins and Selenium Grid.",
+      "Part 5 · Career": "Build a complete framework for a real website and put it on GitHub, then prepare for Selenium interviews."
+    },
+    "plan": [
+      {
+        "part": "Part 1 · Setup and Java for testers",
+        "modules": [
+          {
+            "title": "Set up your automation toolkit",
+            "summary": "Install Java, Eclipse and Maven, create your first project and open a browser with code.",
+            "topics": [
+              "Download and install the Java JDK, then set JAVA_HOME and Path",
+              "Install Eclipse IDE (or IntelliJ Community) and create a workspace",
+              "Create a Maven project and understand pom.xml",
+              "Add Selenium and TestNG dependencies (jar files) through Maven",
+              "How Selenium Manager downloads the right browser driver for you",
+              "Your first program: open Chrome, print the page title, close it",
+              "Common setup errors and how to fix them"
+            ]
+          },
+          {
+            "title": "Java basics for testers",
+            "summary": "The building blocks of every test script, each with a testing example.",
+            "topics": [
+              "Variables and data types (int, double, boolean, char, String)",
+              "Operators and conditions: if, else if, switch",
+              "Loops: for, while, do-while, for-each",
+              "Methods: parameters, return values, overloading",
+              "Strings and their methods (equals, contains, split, trim, replace)",
+              "Arrays and reading test data from them"
+            ]
+          },
+          {
+            "title": "Object-oriented Java",
+            "summary": "Classes, objects and the four OOP pillars, and where each appears in a framework.",
+            "topics": [
+              "Classes, objects and constructors",
+              "The this and super keywords",
+              "Inheritance (BaseTest and BasePage)",
+              "Polymorphism: overloading and overriding",
+              "Encapsulation with private fields and getters",
+              "Abstraction: abstract classes and interfaces (WebDriver is an interface)",
+              "static, final and access modifiers",
+              "Packages and imports"
+            ]
+          },
+          {
+            "title": "Collections, exceptions and files",
+            "summary": "Store lists of elements, handle errors and read test data files.",
+            "topics": [
+              "ArrayList, HashMap and HashSet with testing examples",
+              "Looping through collections",
+              "Exceptions: try, catch, finally and throws",
+              "Common Selenium exceptions (NoSuchElement, Timeout, StaleElementReference)",
+              "Reading config.properties files",
+              "Reading Excel with Apache POI (introduction)"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 2 · Selenium WebDriver",
+        "modules": [
+          {
+            "title": "How Selenium works",
+            "summary": "The architecture behind WebDriver, and your first test explained line by line.",
+            "topics": [
+              "Selenium components: WebDriver, Grid and IDE",
+              "WebDriver architecture and the W3C protocol",
+              "Browser commands: get, getTitle, getCurrentUrl",
+              "Navigation: back, forward, refresh",
+              "close() vs quit()",
+              "Your first real test, line by line"
+            ]
+          },
+          {
+            "title": "Locators",
+            "summary": "Find any element on a page, and choose locators that don't break.",
+            "topics": [
+              "id, name, className, tagName, linkText, partialLinkText",
+              "CSS selectors from simple to advanced",
+              "XPath: absolute vs relative, contains(), text(), starts-with()",
+              "XPath axes: parent, following-sibling, ancestor",
+              "Finding and testing locators in Chrome DevTools",
+              "Relative locators in Selenium 4",
+              "How to pick a stable locator (priority order)"
+            ]
+          },
+          {
+            "title": "Working with elements",
+            "summary": "Click, type, read text and check the state of elements.",
+            "topics": [
+              "click, sendKeys and clear",
+              "getText and getAttribute",
+              "isDisplayed, isEnabled, isSelected",
+              "findElements and working with lists",
+              "Checkboxes and radio buttons",
+              "Links: count them and find broken ones"
+            ]
+          },
+          {
+            "title": "Waits and synchronization",
+            "summary": "Why tests fail randomly and how to make them stable.",
+            "topics": [
+              "Why timing makes tests flaky",
+              "Implicit wait",
+              "Explicit wait with WebDriverWait and ExpectedConditions",
+              "Fluent wait",
+              "Why Thread.sleep is a bad idea",
+              "Handling StaleElementReferenceException"
+            ]
+          },
+          {
+            "title": "Dropdowns, alerts, frames and windows",
+            "summary": "The page elements that need special handling.",
+            "topics": [
+              "Select class: selectByVisibleText, selectByValue, selectByIndex",
+              "Custom (non-select) dropdowns",
+              "JavaScript alerts, confirms and prompts",
+              "iframes: switchTo().frame and back",
+              "Multiple windows and tabs with window handles",
+              "Opening a new window or tab in Selenium 4"
+            ]
+          },
+          {
+            "title": "Mouse, keyboard and JavaScript",
+            "summary": "Advanced user actions and what to do when a normal click doesn't work.",
+            "topics": [
+              "Actions class: hover, right-click, double-click, drag and drop",
+              "Keyboard keys and shortcuts",
+              "JavascriptExecutor: scroll, click, set values",
+              "File upload",
+              "Screenshots of the page and of one element",
+              "Date pickers and calendars"
+            ]
+          },
+          {
+            "title": "Tables and dynamic pages",
+            "summary": "Real-time scenarios that come up in projects and interviews.",
+            "topics": [
+              "Web tables: read rows and columns, find a row by text",
+              "Pagination",
+              "Dynamic ids and changing elements",
+              "Auto-suggest search boxes",
+              "Shadow DOM",
+              "Infinite scroll and lazy loading"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 3 · TestNG and frameworks",
+        "modules": [
+          {
+            "title": "TestNG",
+            "summary": "Structure, run and report your tests like a professional.",
+            "topics": [
+              "Annotations and the order they run in",
+              "Assertions: hard vs soft",
+              "priority, enabled and dependsOnMethods",
+              "Groups and testng.xml suites",
+              "Parameters and DataProvider",
+              "Listeners (ITestListener) and taking screenshots on failure",
+              "Retrying failed tests",
+              "Running tests in parallel"
+            ]
+          },
+          {
+            "title": "Page Object Model",
+            "summary": "Keep locators and actions in page classes so tests stay readable and easy to fix.",
+            "topics": [
+              "Why POM: the problem it solves",
+              "Page classes with By locators",
+              "PageFactory and @FindBy",
+              "BasePage with reusable wait and click helpers",
+              "BaseTest with setup and teardown",
+              "Project folder structure"
+            ]
+          },
+          {
+            "title": "Data-driven testing",
+            "summary": "Run the same test with many sets of data.",
+            "topics": [
+              "Test data in Excel with Apache POI",
+              "DataProvider reading from Excel",
+              "config.properties for URLs and settings",
+              "Test data in JSON",
+              "Switching environments (QA, UAT)"
+            ]
+          },
+          {
+            "title": "Hybrid framework, end to end",
+            "summary": "Build the complete framework companies use, step by step.",
+            "topics": [
+              "Framework layers: base, pages, tests, utils, data, reports",
+              "ThreadLocal WebDriver for parallel runs",
+              "Logging with Log4j2",
+              "Extent Reports with screenshots",
+              "Retry analyzer for flaky tests",
+              "Running everything with mvn test"
+            ]
+          },
+          {
+            "title": "Cucumber BDD",
+            "summary": "Write tests in plain English that business people can read.",
+            "topics": [
+              "Gherkin: Feature, Scenario, Given, When, Then",
+              "Scenario Outline with Examples",
+              "Step definitions",
+              "Hooks and tags",
+              "Runner class and Cucumber reports",
+              "Cucumber with Page Object Model"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 4 · Database, API and CI/CD",
+        "modules": [
+          {
+            "title": "SQL and JDBC for testers",
+            "summary": "Check that what the screen saved is really in the database.",
+            "topics": [
+              "SQL refresher: SELECT, WHERE, JOIN, GROUP BY",
+              "Connecting to MySQL with JDBC",
+              "Running queries from a test",
+              "Comparing UI data with database data"
+            ]
+          },
+          {
+            "title": "API testing with REST Assured",
+            "summary": "Test APIs in Java with given, when, then.",
+            "topics": [
+              "REST Assured setup and syntax",
+              "GET, POST, PUT and DELETE requests",
+              "Checking status codes, headers and the response body",
+              "JsonPath to read values",
+              "POJO classes for request and response",
+              "Authentication with tokens",
+              "JSON schema validation",
+              "Chaining requests"
+            ]
+          },
+          {
+            "title": "Git, GitHub and Jenkins",
+            "summary": "Share your code and run tests automatically on every build.",
+            "topics": [
+              "Git basics: clone, add, commit, push, pull",
+              "Branches and pull requests",
+              "Installing Jenkins",
+              "A Maven job in Jenkins",
+              "Scheduled nightly runs and reports",
+              "GitHub Actions as an alternative"
+            ]
+          },
+          {
+            "title": "Selenium Grid and cross-browser testing",
+            "summary": "Run tests on many browsers and machines at once.",
+            "topics": [
+              "Selenium Grid 4: standalone, hub and node",
+              "Selenium Grid in Docker",
+              "RemoteWebDriver",
+              "Running on Chrome, Firefox and Edge",
+              "Headless mode",
+              "Cloud grids (BrowserStack, Sauce Labs): an overview"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 5 · Career",
+        "modules": [
+          {
+            "title": "Capstone: build a framework for a real website",
+            "summary": "One complete project you can show on GitHub and explain in interviews.",
+            "topics": [
+              "Choosing the website and planning test cases",
+              "POM and data-driven tests",
+              "Reports and screenshots",
+              "Running in Jenkins or GitHub Actions",
+              "Writing a good README"
+            ]
+          },
+          {
+            "title": "Selenium interview preparation",
+            "summary": "The questions asked in automation interviews, with answers.",
+            "topics": [
+              "Core Java questions",
+              "Selenium WebDriver questions",
+              "TestNG and framework questions",
+              "Explain your framework in 2 minutes",
+              "Scenario questions: flaky tests, dynamic elements, failures",
+              "Coding questions testers are asked",
+              "Resume points for automation roles"
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "playwright-typescript",
@@ -38,6 +382,302 @@
     "color": "#2f5fbf",
     "soon": "Coming after Selenium",
     "summary": "Install Node.js, VS Code and Playwright, learn the TypeScript you need, then locators, auto-waiting, fixtures, API testing, network mocking, visual and accessibility checks, a full framework, CI with GitHub Actions and AI-assisted testing.",
-    "covers": ["Setup & downloads", "TypeScript for testers", "Locators", "Fixtures", "API testing", "Mocking", "UI/UX checks", "Framework", "CI & AI"]
+    "covers": [
+      "Setup & downloads",
+      "TypeScript for testers",
+      "Locators",
+      "Fixtures",
+      "API testing",
+      "Mocking",
+      "UI/UX checks",
+      "Framework",
+      "CI & AI"
+    ],
+    "learn": [
+      "Install Node.js, VS Code and Playwright, and run, debug and record tests",
+      "Write the TypeScript you need, including async and await, without a programming background",
+      "Find elements with Playwright's user-facing locators and use auto-waiting and web-first assertions",
+      "Build a framework with fixtures, the Page Object Model, test data and saved logins",
+      "Test APIs, mock network responses, and check visuals, responsive layouts and accessibility",
+      "Run tests in GitHub Actions and use AI assistants to write and review tests safely",
+      "Explain Playwright vs Selenium and answer Playwright interview questions"
+    ],
+    "who": [
+      "Selenium testers moving to a modern tool",
+      "Manual testers starting automation with JavaScript or TypeScript",
+      "Freshers who finished the Manual Testing course",
+      "Developers who want to write reliable end-to-end tests"
+    ],
+    "parts": {
+      "Part 1 · Setup and TypeScript for testers": "Install Node.js, VS Code and Playwright with download buttons for each step, then learn the JavaScript and TypeScript a tester needs, including async and await, the part most beginners find hardest.",
+      "Part 2 · Playwright core": "How Playwright drives Chromium, Firefox and WebKit, how to find elements the way a user sees them, act on them, check results, handle real pages, and debug failures quickly.",
+      "Part 3 · Framework design": "Grow from single tests to a framework: hooks and fixtures, the Page Object Model in TypeScript, test data and environments, and logging in once for all tests.",
+      "Part 4 · API, mocking, UI/UX and database": "Go beyond clicking: API tests, mocking the network to test error cases, visual and responsive checks, accessibility testing, and database checks from Node.js.",
+      "Part 5 · CI, AI and career": "Run everything in GitHub Actions, use AI assistants responsibly, move from Selenium, build a complete project, and prepare for interviews."
+    },
+    "plan": [
+      {
+        "part": "Part 1 · Setup and TypeScript for testers",
+        "modules": [
+          {
+            "title": "Set up your Playwright toolkit",
+            "summary": "Install everything and run your first test in minutes.",
+            "topics": [
+              "Install Node.js (LTS) and check node and npm",
+              "Install VS Code and the Playwright Test extension",
+              "npm init playwright@latest: what each generated file is for",
+              "playwright.config.ts explained",
+              "Run tests: headless, headed and UI mode",
+              "Record a test with codegen"
+            ]
+          },
+          {
+            "title": "JavaScript and TypeScript basics",
+            "summary": "Just the language features a tester uses every day.",
+            "topics": [
+              "let and const, strings, numbers, booleans",
+              "Arrays and objects",
+              "Functions and arrow functions",
+              "if, for loops and template strings",
+              "TypeScript types and interfaces",
+              "Classes",
+              "Modules: import and export"
+            ]
+          },
+          {
+            "title": "Async and await",
+            "summary": "Why almost every Playwright line starts with await.",
+            "topics": [
+              "What a promise is, in plain words",
+              "async functions and await",
+              "The missing-await mistake and how to spot it",
+              "try and catch",
+              "Promise.all for parallel steps"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 2 · Playwright core",
+        "modules": [
+          {
+            "title": "How Playwright works",
+            "summary": "Browsers, contexts, pages and the test runner.",
+            "topics": [
+              "Browser, context and page",
+              "Projects: Chromium, Firefox and WebKit",
+              "Auto-waiting: why you rarely need waits",
+              "Test isolation: a fresh context per test",
+              "Headless vs headed runs"
+            ]
+          },
+          {
+            "title": "Locators",
+            "summary": "Find elements the way a user sees the page.",
+            "topics": [
+              "getByRole, getByLabel, getByPlaceholder, getByText",
+              "getByTestId and data-testid",
+              "CSS and XPath when you really need them",
+              "Filtering and chaining locators",
+              "first, last and nth",
+              "Strict mode: one element per locator"
+            ]
+          },
+          {
+            "title": "Actions and assertions",
+            "summary": "Do things on the page and check the result.",
+            "topics": [
+              "click, fill, check, selectOption, press, hover",
+              "Drag and drop",
+              "Web-first assertions: toBeVisible, toHaveText, toHaveURL, toHaveCount",
+              "Soft assertions",
+              "expect.poll and custom timeouts"
+            ]
+          },
+          {
+            "title": "Real pages: frames, tabs, dialogs and files",
+            "summary": "The situations every project runs into.",
+            "topics": [
+              "iframes with frameLocator",
+              "New tabs and pop-ups",
+              "Alerts and confirm dialogs",
+              "File upload and download",
+              "Dropdowns, tables and date pickers",
+              "Shadow DOM (handled for you)"
+            ]
+          },
+          {
+            "title": "Debugging and reports",
+            "summary": "Find out why a test failed in minutes, not hours.",
+            "topics": [
+              "UI mode and the Inspector",
+              "Trace viewer",
+              "Screenshots and videos on failure",
+              "HTML reporter",
+              "Retries",
+              "test.only, skip, fixme, tags and grep"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 3 · Framework design",
+        "modules": [
+          {
+            "title": "Hooks, fixtures and test structure",
+            "summary": "Organise tests and share setup without copy-paste.",
+            "topics": [
+              "test.describe and beforeEach / afterEach / beforeAll",
+              "Built-in fixtures: page, context, request",
+              "Writing custom fixtures",
+              "Test vs worker scope",
+              "Parallel and serial runs"
+            ]
+          },
+          {
+            "title": "Page Object Model in TypeScript",
+            "summary": "Page classes that keep tests short and easy to maintain.",
+            "topics": [
+              "Page classes with a Page constructor",
+              "Locators and actions as class members",
+              "Reusable components (header, menu)",
+              "Creating page objects through fixtures",
+              "Folder structure"
+            ]
+          },
+          {
+            "title": "Test data and configuration",
+            "summary": "Run the same tests with different data and environments.",
+            "topics": [
+              "Test data from JSON and CSV",
+              "Environment variables and .env files",
+              "baseURL and several environments",
+              "Parameterized tests",
+              "Random data with Faker"
+            ]
+          },
+          {
+            "title": "Log in once: authentication",
+            "summary": "Skip the login screen in every test.",
+            "topics": [
+              "storageState: save and reuse a login",
+              "Setup projects",
+              "Several roles: admin and normal user",
+              "Logging in through the API to save time"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 4 · API, mocking, UI/UX and database",
+        "modules": [
+          {
+            "title": "API testing with Playwright",
+            "summary": "Test APIs with the same tool and the same reports.",
+            "topics": [
+              "The request fixture",
+              "GET, POST, PUT and DELETE",
+              "Checking status, headers and body",
+              "Tokens and authentication",
+              "Combining API and UI steps",
+              "JSON schema validation"
+            ]
+          },
+          {
+            "title": "Network mocking",
+            "summary": "Test error states and slow servers without touching the backend.",
+            "topics": [
+              "page.route: intercept requests",
+              "Mock a response",
+              "Simulate errors (500) and slow responses",
+              "Block images and third-party scripts",
+              "Record and replay with HAR files"
+            ]
+          },
+          {
+            "title": "Visual, responsive and accessibility checks",
+            "summary": "UI/UX checks that catch what functional tests miss.",
+            "topics": [
+              "Screenshot comparison with toHaveScreenshot",
+              "Phone and tablet viewports and devices",
+              "Accessibility testing with axe",
+              "Checking layout problems (overflow, overlap)",
+              "Basic page-speed checks"
+            ]
+          },
+          {
+            "title": "SQL and database checks from Node.js",
+            "summary": "Verify what the application saved.",
+            "topics": [
+              "SQL refresher for testers",
+              "Connecting to MySQL or PostgreSQL from Node.js",
+              "Comparing UI data with database data",
+              "Creating and cleaning test data"
+            ]
+          }
+        ]
+      },
+      {
+        "part": "Part 5 · CI, AI and career",
+        "modules": [
+          {
+            "title": "CI with GitHub Actions",
+            "summary": "Run every test on every push.",
+            "topics": [
+              "The workflow file, step by step",
+              "Running on push and pull request",
+              "Sharding across machines",
+              "Saving the HTML report and traces",
+              "Secrets for passwords and tokens",
+              "Running in Docker"
+            ]
+          },
+          {
+            "title": "AI-assisted testing",
+            "summary": "Use AI to work faster without trusting it blindly.",
+            "topics": [
+              "Recording tests with codegen",
+              "Drafting tests with an AI assistant",
+              "Reviewing AI-written tests: what to check",
+              "Good prompts for test cases and code",
+              "Where AI helps and where it doesn't"
+            ]
+          },
+          {
+            "title": "From Selenium to Playwright",
+            "summary": "For Selenium users: what changes and what stays.",
+            "topics": [
+              "Side-by-side: Selenium vs Playwright code",
+              "Mapping waits, locators and frameworks",
+              "When to choose which tool",
+              "Migrating a suite step by step"
+            ]
+          },
+          {
+            "title": "Capstone: a complete framework",
+            "summary": "One project that shows everything, ready for GitHub.",
+            "topics": [
+              "Planning the test cases",
+              "POM, fixtures and test data",
+              "API and mocked tests",
+              "CI with reports",
+              "Writing the README"
+            ]
+          },
+          {
+            "title": "Playwright interview preparation",
+            "summary": "The questions asked for Playwright and modern automation roles.",
+            "topics": [
+              "Playwright vs Selenium vs Cypress",
+              "TypeScript and async questions",
+              "Locator and waiting questions",
+              "Explain your framework in 2 minutes",
+              "Scenario and debugging questions",
+              "Coding tasks"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

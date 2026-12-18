@@ -3,6 +3,7 @@ title: SDLC: how software is built, and where the tester fits
 summary: The phases every software project goes through, the Waterfall, V-Model and Agile ways of running them, and what the tester does in each.
 part: Part 1 · Foundations
 minutes: 25
+topics: What the SDLC is: the 7 phases from requirement gathering to maintenance | Who leads each phase, and what the tester does in each one | A real-time example: building an "Old gold exchange" feature phase by phase | Waterfall model: how it works, when it fits, and its drawbacks | V-Model: every development phase paired with a testing level | Agile (Scrum): building and testing in short sprints | Other models to recognise: iterative, spiral, prototype and DevOps | Comparison table of the models (an interview favourite)
 ---
 
 ## What is the SDLC?

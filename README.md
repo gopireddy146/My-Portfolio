@@ -244,8 +244,8 @@ npx serve .
 | Section | Status |
 |---|---|
 | Manual Testing: Beginner to Advanced | **Live**: 22 modules in 5 parts, about 11 hours of reading |
-| Selenium with Java: Zero to Framework | Being written (setup and downloads first, then Java, WebDriver, TestNG, POM, JDBC, REST Assured, Jenkins, interviews) |
-| Playwright with TypeScript: Zero to Senior | Being written (setup and downloads first, then TypeScript, locators, fixtures, API, mocking, UI/UX checks, framework, CI, AI) |
+| Selenium with Java: Zero to Framework | Being written. Its page already shows the **full outline**: 5 parts, 22 modules and every topic |
+| Playwright with TypeScript: Zero to Senior | Being written. Its page already shows the **full outline**: 5 parts, 21 modules and every topic |
 | Languages: Java, TypeScript, JavaScript, Python | Being written |
 | Notes | 8 notes ready to sell, 4 being written |
 
@@ -259,7 +259,17 @@ npx serve .
 | 4 · Testing in real projects | Agile and Scrum · Web and mobile testing · API testing with Postman · Database testing with SQL |
 | 5 · Career | Capstone project (story to sign-off) · Interview preparation |
 
-Every module has: plain-English explanations, real-time examples from real projects (mostly a jewellery billing ERP, plus shopping and banking apps), tables, worked examples, a practice task and interview questions with model answers. Tool setup comes **before** the topics, with download buttons to the official sites.
+Every module has: plain-English explanations, real-time examples from real projects (mostly a jewellery billing ERP, plus shopping and banking apps), tables, worked examples, a practice task and interview questions with model answers. Tool setup comes **before** the topics, with download buttons to the official sites. Screenshots and screen recordings use **Scrnli** (Chrome extension and Windows app), set up in Module 1.
+
+### The course outline
+
+Each course page shows a detailed outline so a beginner knows what is coming:
+
+- **Every part** has a short plain-English description of what it teaches, with its number of modules and topics.
+- **Every module** lists the topics inside it under *Topics you will learn*. They come from the module's `##` headings (numbering like "1." is removed). *Practice task*, *Interview questions* and *Checklist* are shown on one line as *Also in this module*.
+- When the headings are too short to explain a module, add a `topics:` line to its front matter, with topics separated by ` | `. It replaces the list from the headings. Modules 3, 8, 12, 16, 18 and 22 (interview preparation) use this.
+
+Part descriptions live in `content/courses.json` under `"parts"`. A course that is still being written gets its outline page from `"plan"`: a list of parts, each with `modules` (`title`, `summary`, `topics`). Its catalogue card then says *See the full outline →*. When the first lesson file of that course is added, the real lessons replace the plan automatically.
 
 ### Add or change a lesson
 
@@ -272,8 +282,11 @@ Every module has: plain-English explanations, real-time examples from real proje
    summary: One line shown in the course outline
    part: Part 2 · Requirements and test design
    minutes: 25
+   topics: First topic | Second topic | Third topic
    ---
    ```
+
+   The `topics:` line is optional (see *The course outline* above).
 
 3. Extras you can use in the text:
 

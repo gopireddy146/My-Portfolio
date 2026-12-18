@@ -3,6 +3,7 @@ title: Test execution, daily status and the test summary report
 summary: How to run tests in a real cycle, track progress, send a daily status your manager can read in 30 seconds, and write the test summary report and metrics at the end.
 part: Part 3 · Planning, execution and defects
 minutes: 25
+topics: A test cycle in practice: the order to run tests on a new build | Marking results while executing: Pass, Fail, Blocked and Not run | The daily status report: a ready-to-use email format | Test execution metrics: progress, pass rate, fail rate, blocked, defects by severity | The test summary (closure) report: results, defects, open risks and the go / no-go recommendation
 ---
 
 ## A test cycle in practice

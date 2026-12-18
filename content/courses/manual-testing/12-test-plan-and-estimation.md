@@ -3,6 +3,7 @@ title: Test plan, test strategy and estimation
 summary: What goes into a test plan, how it differs from a test strategy, how to estimate testing effort, and how risk-based testing decides what to test first.
 part: Part 3 · Planning, execution and defects
 minutes: 30
+topics: Test strategy vs test plan: who writes each, and what each answers | What goes into a test plan: scope, approach, entry and exit criteria, schedule, risks, approvals | A filled-in test plan for a real release | Estimation method 1: work breakdown (the most common) | Estimation method 2: three-point estimation | Estimation method 3: past data and ratios, and estimating in Agile | Risk-based testing: risk = likelihood × impact, and what to test first
 ---
 
 ## Test strategy and test plan

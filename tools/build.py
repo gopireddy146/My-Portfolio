@@ -170,6 +170,66 @@ def module_list(track, current, depth, kind):
     return ''.join(out)
 
 
+EXTRA_TOPICS = {'practice task': 'Practice task', 'interview questions': 'Interview questions', 'checklist': 'Checklist',
+                'what you practised': 'What you practised', 'your turn': 'Your turn (practice)'}
+
+
+def module_topics(text):
+    """Topics a module covers = its H2 headings, without the numbering and the closing extras."""
+    _, toc = render_md(text)
+    topics, extras = [], []
+    for x in toc:
+        name = re.sub(r'^\d+\.\s+', '', x['name'])
+        if name.lower() in EXTRA_TOPICS:
+            extras.append(EXTRA_TOPICS[name.lower()])
+        else:
+            topics.append(name)
+    return topics, extras
+
+
+def outline_html(t, modules, live):
+    """Course outline: each part with what it teaches, each module with the topics inside it."""
+    groups = []
+    for m in modules:
+        if not groups or groups[-1][0] != m.get('part'):
+            groups.append((m.get('part'), []))
+        groups[-1][1].append(m)
+    descs = t.get('parts', {})
+    out = []
+    for pi, (part, mods) in enumerate(groups, 1):
+        rows = []
+        for m in mods:
+            topics = ''.join(f'<li>{esc(x)}</li>' for x in m['topics'])
+            extras = (f'<p class="oextra">Also in this module: {esc(" · ".join(m["extras"]))}</p>' if m.get('extras') else '')
+            head = (f'<span class="num">{m["n"]}</span><span class="otext"><b>{esc(m["title"])}</b>'
+                    f'<span>{esc(m.get("summary", ""))}</span></span>')
+            if live:
+                row = (f'<a href="{m["slug"]}.html" data-testid="course-module-link" data-module="{m["slug"]}">{head}'
+                       f'<span class="omin">{m.get("minutes", "")} min</span></a>')
+            else:
+                row = (f'<div class="orow" data-testid="planned-module" data-module="{m["n"]}">{head}'
+                       f'<span class="omin">Being written</span></div>')
+            rows.append(f'<li class="omod">{row}<div class="otopics"><p class="otlabel">Topics you will learn</p>'
+                        f'<ul data-testid="module-topics-list" data-module="{m["n"]}">{topics}</ul>{extras}</div></li>')
+        n_topics = sum(len(m['topics']) for m in mods)
+        desc = descs.get(part, '')
+        out.append(f'<div class="opart" data-testid="outline-part" data-part="{pi}">'
+                   f'<div class="ophead"><h3>{esc(part or "")}</h3><span class="opcount">{len(mods)} modules · {n_topics} topics</span></div>'
+                   + (f'<p class="opdesc" data-testid="outline-part-desc">{esc(desc)}</p>' if desc else '')
+                   + f'<ol class="olist">{"".join(rows)}</ol></div>')
+    return ''.join(out)
+
+
+def planned_modules(t):
+    """Modules of a course that is still being written, from the plan in its JSON."""
+    mods, n = [], 0
+    for part in t.get('plan', []):
+        for m in part['modules']:
+            n += 1
+            mods.append(dict(m, n=n, part=part['part'], extras=[]))
+    return mods
+
+
 def build_track(kind, label):
     tracks = load_track(kind)
     # Catalogue
@@ -180,7 +240,8 @@ def build_track(kind, label):
         mins = sum(int(m.get('minutes', 0) or 0) for m in t['modules'])
         stat = (f'<span class="pill live">{n} {"modules" if kind == "courses" else "lessons"} · about {round(mins / 60)} hours</span>'
                 if live else f'<span class="pill soon">{esc(t.get("soon", "Coming soon"))}</span>')
-        href = f'{t["slug"]}/' if live else None
+        planned = bool(t.get('plan')) and not live
+        href = f'{t["slug"]}/' if live or planned else None
         tag = 'a' if href else 'div'
         attr = f' href="{href}"' if href else ' aria-disabled="true"'
         bullets = ''.join(f'<li>{esc(b)}</li>' for b in t.get('covers', []))
@@ -189,7 +250,7 @@ def build_track(kind, label):
   <h2 class="ttitle">{esc(t["title"])}</h2>
   <p class="tsum">{esc(t["summary"])}</p>
   <ul class="tcovers">{bullets}</ul>
-  <span class="tgo">{"Start learning →" if live else "Being written now"}</span>
+  <span class="tgo">{"Start learning →" if live else "See the full outline →" if planned else "Being written now"}</span>
 </{tag}>''')
     intro = {'courses': ('Testing courses, from zero to job-ready',
                          'Free, step-by-step courses that take a complete beginner to the level of an experienced tester: '
@@ -213,42 +274,69 @@ def build_track(kind, label):
 
     # Each track
     for t in tracks:
-        if not t['modules']:
-            continue
-        mods = t['modules']
-        mins = sum(int(m.get('minutes', 0) or 0) for m in mods)
+        color = t.get("color", "#e8251a")
         learn = ''.join(f'<li>{esc(x)}</li>' for x in t.get('learn', []))
         who = ''.join(f'<li>{esc(x)}</li>' for x in t.get('who', []))
-        parts, part, rows = [], None, []
+        about = (f'''<section class="band" aria-label="About this course">
+  <div class="wrap two">
+    <div><h2 class="h3">What you will be able to do</h2><ul class="ticks">{learn}</ul></div>
+    <div><h2 class="h3">Who it is for</h2><ul class="ticks">{who}</ul></div>
+  </div>
+</section>''' if learn or who else '')
+        if not t['modules']:
+            if not t.get('plan'):
+                continue
+            plan = planned_modules(t)
+            n_topics = sum(len(m['topics']) for m in plan)
+            body = f'''<section class="band lhero" aria-labelledby="track-title" style="--c:{color}">
+  <div class="wrap">
+    {crumbs([("Home", "index.html"), (label, f"{kind}/"), (t["title"], None)], 2)}
+    <p class="tlevel big">{esc(t.get("level", ""))}</p>
+    <h1 id="track-title" data-testid="track-title">{esc(t["title"])}</h1>
+    <p class="lead">{esc(t["summary"])}</p>
+    <p class="plannote" id="track-status-text" data-testid="track-status-text"><span class="pill soon">{esc(t.get("soon", "Coming soon"))}</span> The lessons are being written. The full outline below shows every part, module and topic this course will cover.</p>
+    <ul class="facts-row" id="track-facts" data-testid="track-facts">
+      <li><b>{len(t["plan"])}</b> parts</li><li><b>{len(plan)}</b> modules</li><li><b>{n_topics}</b> topics</li><li><b>Free</b> to read</li>
+    </ul>
+    <a class="btn solid" href="#outline-title" id="track-outline-link" data-testid="track-outline-link">See the course outline</a>
+  </div>
+</section>
+{about}
+<section class="band panel" aria-labelledby="outline-title">
+  <div class="wrap"><h2 id="outline-title" data-testid="outline-title">Course outline</h2>
+  <p class="outline-intro">Each part builds on the one before it. Under every module you can see exactly which topics it teaches.</p>
+  <div class="outline" id="track-outline" data-testid="track-outline">{outline_html(t, plan, live=False)}</div></div>
+</section>'''
+            write(f'{kind}/{t["slug"]}/index.html',
+                  page(title=t['title'], desc=t['summary'], body=body, depth=2, active=kind,
+                       search=f'{t["title"]}: full outline of a free course being written on a QA portfolio. {t["summary"]}'))
+            continue
+        mods = t['modules']
         for m in mods:
-            if m.get('part') != part:
-                if rows:
-                    parts.append(f'<div class="opart"><h3>{esc(part)}</h3><ol class="olist">{"".join(rows)}</ol></div>')
-                part, rows = m.get('part'), []
-            rows.append(f'<li><a href="{m["slug"]}.html" data-testid="course-module-link" data-module="{m["slug"]}">'
-                        f'<span class="num">{m["n"]}</span><span class="otext"><b>{esc(m["title"])}</b>'
-                        f'<span>{esc(m.get("summary", ""))}</span></span><span class="omin">{m.get("minutes", "")} min</span></a></li>')
-        parts.append(f'<div class="opart"><h3>{esc(part)}</h3><ol class="olist">{"".join(rows)}</ol></div>')
-        body = f'''<section class="band lhero" aria-labelledby="track-title" style="--c:{t.get("color", "#e8251a")}">
+            # "topics: a | b | c" in a module's front matter replaces the list taken from its headings
+            override = m.get('topics') if isinstance(m.get('topics'), str) else ''
+            m['topics'], m['extras'] = module_topics(m['text'])
+            if override:
+                m['topics'] = [x.strip() for x in override.split(' | ') if x.strip()]
+        mins = sum(int(m.get('minutes', 0) or 0) for m in mods)
+        n_topics = sum(len(m['topics']) for m in mods)
+        body = f'''<section class="band lhero" aria-labelledby="track-title" style="--c:{color}">
   <div class="wrap">
     {crumbs([("Home", "index.html"), (label, f"{kind}/"), (t["title"], None)], 2)}
     <p class="tlevel big">{esc(t.get("level", ""))}</p>
     <h1 id="track-title" data-testid="track-title">{esc(t["title"])}</h1>
     <p class="lead">{esc(t["summary"])}</p>
     <ul class="facts-row" id="track-facts" data-testid="track-facts">
-      <li><b>{len(mods)}</b> modules</li><li><b>about {round(mins / 60)}</b> hours of reading</li><li><b>Free</b> to read</li>
+      <li><b>{len(mods)}</b> modules</li><li><b>{n_topics}</b> topics</li><li><b>about {round(mins / 60)}</b> hours of reading</li><li><b>Free</b> to read</li>
     </ul>
     <a class="btn solid" href="{mods[0]["slug"]}.html" id="track-start-link" data-testid="track-start-link">Start with module 1</a>
   </div>
 </section>
-<section class="band" aria-label="About this course">
-  <div class="wrap two">
-    <div><h2 class="h3">What you will be able to do</h2><ul class="ticks">{learn}</ul></div>
-    <div><h2 class="h3">Who it is for</h2><ul class="ticks">{who}</ul></div>
-  </div>
-</section>
+{about}
 <section class="band panel" aria-labelledby="outline-title">
-  <div class="wrap"><h2 id="outline-title" data-testid="outline-title">Course outline</h2><div class="outline" id="track-outline" data-testid="track-outline">{"".join(parts)}</div></div>
+  <div class="wrap"><h2 id="outline-title" data-testid="outline-title">Course outline</h2>
+  <p class="outline-intro">Each part builds on the one before it. Under every module you can see exactly which topics it teaches; click a module to open it.</p>
+  <div class="outline" id="track-outline" data-testid="track-outline">{outline_html(t, mods, live=True)}</div></div>
 </section>'''
         write(f'{kind}/{t["slug"]}/index.html',
               page(title=t['title'], desc=t['summary'], body=body, depth=2, active=kind,
