@@ -1,0 +1,1787 @@
+{
+ "v": 2,
+ "top": "notes",
+ "items": [
+  {
+   "folder": "",
+   "name": "Playwright and AI - Day by Day Plan.pdf",
+   "size": 444180,
+   "kind": "pdf",
+   "path": "notes/Playwright and AI - Day by Day Plan.pdf",
+   "pages": 32,
+   "status": "updated",
+   "changed": [
+    "Page 3: the heading said \"The seven phases\", but the plan has 8 phases. It now says \"The eight phases\".",
+    "Pages 3 and 31: \"Weeks 28–28\" now reads \"Week 28\".",
+    "Added 40 bookmarks: every phase and all 28 weeks, so you can jump to any week from the PDF's side panel. It had none."
+   ],
+   "checked": [
+    "168 days in 28 weeks, with a Done box for every day and a practice day every week.",
+    "Every file name it tells you to open exists in your folder."
+   ]
+  },
+  {
+   "folder": "API Testing",
+   "name": "API Testing - Study Plan and Notes.pdf",
+   "size": 787315,
+   "kind": "pdf",
+   "path": "notes/API Testing/API Testing - Study Plan and Notes.pdf",
+   "pages": 60,
+   "status": "updated",
+   "changed": [
+    "5 bookmark titles fixed. They showed twice (\"ContentsContents\") or with a missing space (\"Automation withPlaywright\")."
+   ],
+   "checked": [
+    "All 30 topics, Postman first and then Playwright, as your notes page says.",
+    "The page numbers on the Contents page match the chapters."
+   ]
+  },
+  {
+   "folder": "API Testing",
+   "name": "API Testing - practice files.zip",
+   "size": 43115,
+   "kind": "zip",
+   "path": "notes/API Testing/API Testing - practice files.zip",
+   "entries": [
+    [
+     "practice-files/",
+     0
+    ],
+    [
+     "practice-files/api/",
+     0
+    ],
+    [
+     "practice-files/api/goldbill.postman_collection.json",
+     6945
+    ],
+    [
+     "practice-files/README.txt",
+     165
+    ],
+    [
+     "practice-files/goldbill-course/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/models.ts",
+     1154
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/global.d.ts",
+     164
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/guards.ts",
+     605
+    ],
+    [
+     "practice-files/goldbill-course/solution/fixtures/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/fixtures/test.ts",
+     2217
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/ApiClient.ts",
+     1445
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/routes.ts",
+     820
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/incentives.spec.ts",
+     1320
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/billing.spec.ts",
+     2921
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/login.spec.ts",
+     1762
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/bills.spec.ts",
+     2210
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/api.spec.ts",
+     969
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/auth.setup.ts",
+     545
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/users.ts",
+     381
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/billCases.json",
+     364
+    ],
+    [
+     "practice-files/goldbill-course/solution/playwright.config.ts",
+     776
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/builder.ts",
+     1039
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/unique.ts",
+     353
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/money.ts",
+     211
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/step.ts",
+     481
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/IncentivesPage.ts",
+     315
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BillPage.ts",
+     1673
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/DataTable.ts",
+     853
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/LoginPage.ts",
+     669
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BasePage.ts",
+     558
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BillsPage.ts",
+     1330
+    ],
+    [
+     "practice-files/goldbill-course/.github/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/.github/workflows/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/.github/workflows/playwright.yml",
+     463
+    ],
+    [
+     "practice-files/goldbill-course/app/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/app/public/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/app/public/style.css",
+     1468
+    ],
+    [
+     "practice-files/goldbill-course/app/public/login.html",
+     873
+    ],
+    [
+     "practice-files/goldbill-course/app/public/common.js",
+     1202
+    ],
+    [
+     "practice-files/goldbill-course/app/public/incentives.html",
+     990
+    ],
+    [
+     "practice-files/goldbill-course/app/public/print.html",
+     777
+    ],
+    [
+     "practice-files/goldbill-course/app/public/bills.html",
+     2131
+    ],
+    [
+     "practice-files/goldbill-course/app/public/bill.html",
+     3567
+    ],
+    [
+     "practice-files/goldbill-course/app/server.js",
+     13354
+    ],
+    [
+     "practice-files/goldbill-course/README.md",
+     927
+    ],
+    [
+     "practice-files/goldbill-course/.gitignore",
+     54
+    ],
+    [
+     "practice-files/goldbill-course/package-lock.json",
+     29944
+    ],
+    [
+     "practice-files/goldbill-course/tests/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/tests/example.spec.ts",
+     207
+    ],
+    [
+     "practice-files/goldbill-course/package.json",
+     517
+    ],
+    [
+     "practice-files/goldbill-course/learn/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/learn/hello.ts",
+     71
+    ],
+    [
+     "practice-files/goldbill-course/playwright.config.ts",
+     595
+    ],
+    [
+     "practice-files/goldbill-course/tsconfig.json",
+     303
+    ]
+   ],
+   "status": "updated",
+   "changed": [
+    "README of goldbill-course: the buggy app has 8 planted bugs, not 5. 5 show on the screens and 3 are in the customers API."
+   ],
+   "checked": [
+    "The Postman collection: 9 requests and 11 checks, all pass on the practice app.",
+    "The app installs and runs with npm install and npm run app, as the notes say."
+   ]
+  },
+  {
+   "folder": "Playwright",
+   "name": "Playwright - Beginner to Senior Handbook.pdf",
+   "size": 2101914,
+   "kind": "pdf",
+   "path": "notes/Playwright/Playwright - Beginner to Senior Handbook.pdf",
+   "pages": 144,
+   "status": "updated",
+   "changed": [
+    "14 bookmark titles fixed, for example \"15 error messages explained15 error messages explained\" and \"Real problems andsolutions\"."
+   ],
+   "checked": [
+    "All 60 topics, the 8-step method, 15 error messages and 40 real problems.",
+    "The AI topic is current: the Planner, Generator and Healer agents, and Playwright MCP.",
+    "The page numbers on the Contents page match the chapters."
+   ]
+  },
+  {
+   "folder": "Playwright",
+   "name": "Playwright - practice files.zip",
+   "size": 73778,
+   "kind": "zip",
+   "path": "notes/Playwright/Playwright - practice files.zip",
+   "entries": [
+    [
+     "goldbill-playwright/",
+     0
+    ],
+    [
+     "goldbill-playwright/lessons/",
+     0
+    ],
+    [
+     "goldbill-playwright/lessons/19-tags.spec.ts",
+     847
+    ],
+    [
+     "goldbill-playwright/lessons/22-debug.spec.ts",
+     647
+    ],
+    [
+     "goldbill-playwright/lessons/42-parallel.spec.ts",
+     614
+    ],
+    [
+     "goldbill-playwright/lessons/30-files.spec.ts",
+     1505
+    ],
+    [
+     "goldbill-playwright/lessons/27-tabs.spec.ts",
+     881
+    ],
+    [
+     "goldbill-playwright/lessons/31-mouse.spec.ts",
+     1337
+    ],
+    [
+     "goldbill-playwright/lessons/51-checks.spec.ts",
+     1567
+    ],
+    [
+     "goldbill-playwright/lessons/23-dropdown.spec.ts",
+     993
+    ],
+    [
+     "goldbill-playwright/lessons/16-more-checks.spec.ts",
+     1246
+    ],
+    [
+     "goldbill-playwright/lessons/45-api.spec.ts",
+     913
+    ],
+    [
+     "goldbill-playwright/lessons/04-first.spec.ts",
+     493
+    ],
+    [
+     "goldbill-playwright/lessons/48-websocket.spec.ts",
+     710
+    ],
+    [
+     "goldbill-playwright/lessons/33-pretend.spec.ts",
+     1355
+    ],
+    [
+     "goldbill-playwright/lessons/helpers.ts",
+     350
+    ],
+    [
+     "goldbill-playwright/lessons/24-dates.spec.ts",
+     1062
+    ],
+    [
+     "goldbill-playwright/lessons/32-toast.spec.ts",
+     794
+    ],
+    [
+     "goldbill-playwright/lessons/18-hooks.spec.ts",
+     688
+    ],
+    [
+     "goldbill-playwright/lessons/26-dialogs.spec.ts",
+     1483
+    ],
+    [
+     "goldbill-playwright/lessons/25-tables.spec.ts",
+     1190
+    ],
+    [
+     "goldbill-playwright/lessons/09-context.spec.ts",
+     695
+    ],
+    [
+     "goldbill-playwright/lessons/13-actions.spec.ts",
+     901
+    ],
+    [
+     "goldbill-playwright/lessons/46-mix.spec.ts",
+     1126
+    ],
+    [
+     "goldbill-playwright/lessons/11-locators.spec.ts",
+     449
+    ],
+    [
+     "goldbill-playwright/lessons/47-mock.spec.ts",
+     1606
+    ],
+    [
+     "goldbill-playwright/lessons/52-database.spec.ts",
+     621
+    ],
+    [
+     "goldbill-playwright/lessons/prices.csv",
+     80
+    ],
+    [
+     "goldbill-playwright/lessons/14-autowait.spec.ts",
+     380
+    ],
+    [
+     "goldbill-playwright/lessons/29-shadow.spec.ts",
+     277
+    ],
+    [
+     "goldbill-playwright/lessons/36-fixture.spec.ts",
+     1119
+    ],
+    [
+     "goldbill-playwright/lessons/21-evidence.spec.ts",
+     414
+    ],
+    [
+     "goldbill-playwright/lessons/12-filter.spec.ts",
+     866
+    ],
+    [
+     "goldbill-playwright/lessons/15-checks.spec.ts",
+     474
+    ],
+    [
+     "goldbill-playwright/lessons/17-wait.spec.ts",
+     602
+    ],
+    [
+     "goldbill-playwright/lessons/28-iframe.spec.ts",
+     502
+    ],
+    [
+     "goldbill-playwright/lessons/20-data.spec.ts",
+     1173
+    ],
+    [
+     "goldbill-playwright/lessons.config.ts",
+     421
+    ],
+    [
+     "goldbill-playwright/eslint.config.mjs",
+     802
+    ],
+    [
+     "goldbill-playwright/src/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/components/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/components/Table.ts",
+     655
+    ],
+    [
+     "goldbill-playwright/src/components/Header.ts",
+     359
+    ],
+    [
+     "goldbill-playwright/src/reporters/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/reporters/summary.ts",
+     1035
+    ],
+    [
+     "goldbill-playwright/src/fixtures/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/fixtures/test.ts",
+     3087
+    ],
+    [
+     "goldbill-playwright/src/api/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/api/GoldBillApi.ts",
+     1618
+    ],
+    [
+     "goldbill-playwright/src/data/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/data/users.ts",
+     306
+    ],
+    [
+     "goldbill-playwright/src/data/bills.ts",
+     533
+    ],
+    [
+     "goldbill-playwright/src/utils/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/utils/unique.ts",
+     302
+    ],
+    [
+     "goldbill-playwright/src/utils/money.ts",
+     81
+    ],
+    [
+     "goldbill-playwright/src/pages/",
+     0
+    ],
+    [
+     "goldbill-playwright/src/pages/IncentivesPage.ts",
+     416
+    ],
+    [
+     "goldbill-playwright/src/pages/BillPage.ts",
+     2077
+    ],
+    [
+     "goldbill-playwright/src/pages/LoginPage.ts",
+     504
+    ],
+    [
+     "goldbill-playwright/src/pages/BillsPage.ts",
+     1390
+    ],
+    [
+     "goldbill-playwright/.github/",
+     0
+    ],
+    [
+     "goldbill-playwright/.github/workflows/",
+     0
+    ],
+    [
+     "goldbill-playwright/.github/workflows/playwright.yml",
+     1258
+    ],
+    [
+     "goldbill-playwright/app/",
+     0
+    ],
+    [
+     "goldbill-playwright/app/public/",
+     0
+    ],
+    [
+     "goldbill-playwright/app/public/lab-frame.html",
+     302
+    ],
+    [
+     "goldbill-playwright/app/public/style.css",
+     1468
+    ],
+    [
+     "goldbill-playwright/app/public/login.html",
+     873
+    ],
+    [
+     "goldbill-playwright/app/public/common.js",
+     1202
+    ],
+    [
+     "goldbill-playwright/app/public/lab.html",
+     8974
+    ],
+    [
+     "goldbill-playwright/app/public/incentives.html",
+     990
+    ],
+    [
+     "goldbill-playwright/app/public/print.html",
+     777
+    ],
+    [
+     "goldbill-playwright/app/public/bills.html",
+     2131
+    ],
+    [
+     "goldbill-playwright/app/public/bill.html",
+     3567
+    ],
+    [
+     "goldbill-playwright/app/server.cjs",
+     13445
+    ],
+    [
+     "goldbill-playwright/README.md",
+     984
+    ],
+    [
+     "goldbill-playwright/.gitignore",
+     72
+    ],
+    [
+     "goldbill-playwright/package-lock.json",
+     51560
+    ],
+    [
+     "goldbill-playwright/tests/",
+     0
+    ],
+    [
+     "goldbill-playwright/tests/incentives.spec.ts",
+     1673
+    ],
+    [
+     "goldbill-playwright/tests/customers.api.spec.ts",
+     1592
+    ],
+    [
+     "goldbill-playwright/tests/billing.spec.ts",
+     2950
+    ],
+    [
+     "goldbill-playwright/tests/network.spec.ts",
+     1263
+    ],
+    [
+     "goldbill-playwright/tests/login.spec.ts",
+     2041
+    ],
+    [
+     "goldbill-playwright/tests/quality.spec.ts",
+     1224
+    ],
+    [
+     "goldbill-playwright/tests/bills.spec.ts",
+     2537
+    ],
+    [
+     "goldbill-playwright/tests/mobile.spec.ts",
+     418
+    ],
+    [
+     "goldbill-playwright/tests/auth.setup.ts",
+     563
+    ],
+    [
+     "goldbill-playwright/tests/journey.spec.ts",
+     1226
+    ],
+    [
+     "goldbill-playwright/package.json",
+     727
+    ],
+    [
+     "goldbill-playwright/.env.example",
+     149
+    ],
+    [
+     "goldbill-playwright/playwright.config.ts",
+     1485
+    ],
+    [
+     "goldbill-playwright/tsconfig.json",
+     271
+    ]
+   ],
+   "status": "checked",
+   "checked": [
+    "Installs cleanly; type check and lint pass.",
+    "48 of 49 tests pass on the first run. The visual test Q04 saves its picture on the first run, as the README says.",
+    "On the buggy app 12 tests turn red from 8 bugs, exactly as the handbook says."
+   ]
+  },
+  {
+   "folder": "Python",
+   "name": "Python for Playwright - Study Plan and Notes.pdf",
+   "size": 1977715,
+   "kind": "pdf",
+   "path": "notes/Python/Python for Playwright - Study Plan and Notes.pdf",
+   "pages": 132,
+   "status": "updated",
+   "changed": [
+    "12 bookmark titles fixed, for example \"Python forPlaywright\" and \"When a Python test failsWhen a Python test fails\"."
+   ],
+   "checked": [
+    "All 50 topics, and the Python and TypeScript examples side by side.",
+    "The page numbers on the Contents page match the chapters."
+   ]
+  },
+  {
+   "folder": "Python",
+   "name": "Python for Playwright - practice files.zip",
+   "size": 60214,
+   "kind": "zip",
+   "path": "notes/Python/Python for Playwright - practice files.zip",
+   "entries": [
+    [
+     "goldbill-python/",
+     0
+    ],
+    [
+     "goldbill-python/lessons/",
+     0
+    ],
+    [
+     "goldbill-python/lessons/test_40_cache.py",
+     689
+    ],
+    [
+     "goldbill-python/lessons/test_16_pytest.py",
+     261
+    ],
+    [
+     "goldbill-python/lessons/test_21_markers.py",
+     640
+    ],
+    [
+     "goldbill-python/lessons/test_15_errors.py",
+     412
+    ],
+    [
+     "goldbill-python/lessons/test_34_dates.py",
+     589
+    ],
+    [
+     "goldbill-python/lessons/test_26_classes.py",
+     746
+    ],
+    [
+     "goldbill-python/lessons/test_45_excel.py",
+     584
+    ],
+    [
+     "goldbill-python/lessons/test_20_dialog.py",
+     355
+    ],
+    [
+     "goldbill-python/lessons/test_12_arguments.py",
+     397
+    ],
+    [
+     "goldbill-python/lessons/test_35_regex.py",
+     789
+    ],
+    [
+     "goldbill-python/lessons/test_17_page.py",
+     733
+    ],
+    [
+     "goldbill-python/lessons/test_03_variables.py",
+     792
+    ],
+    [
+     "goldbill-python/lessons/test_28_components.py",
+     328
+    ],
+    [
+     "goldbill-python/lessons/test_06_if.py",
+     298
+    ],
+    [
+     "goldbill-python/lessons/test_38_generators.py",
+     769
+    ],
+    [
+     "goldbill-python/lessons/test_04_text.py",
+     423
+    ],
+    [
+     "goldbill-python/lessons/test_18_locators.py",
+     965
+    ],
+    [
+     "goldbill-python/lessons/test_22_parametrize.py",
+     1474
+    ],
+    [
+     "goldbill-python/lessons/test_11_functions.py",
+     544
+    ],
+    [
+     "goldbill-python/lessons/test_47_parallel.py",
+     276
+    ],
+    [
+     "goldbill-python/lessons/test_08_lists.py",
+     733
+    ],
+    [
+     "goldbill-python/lessons/test_37_context_manager.py",
+     653
+    ],
+    [
+     "goldbill-python/lessons/test_27_properties.py",
+     772
+    ],
+    [
+     "goldbill-python/lessons/test_05_money.py",
+     747
+    ],
+    [
+     "goldbill-python/lessons/test_48_stable.py",
+     215
+    ],
+    [
+     "goldbill-python/lessons/test_23_fixtures.py",
+     469
+    ],
+    [
+     "goldbill-python/lessons/test_33_lambda.py",
+     554
+    ],
+    [
+     "goldbill-python/lessons/test_13_modules.py",
+     281
+    ],
+    [
+     "goldbill-python/lessons/test_36_decorators.py",
+     924
+    ],
+    [
+     "goldbill-python/lessons/prices.csv",
+     99
+    ],
+    [
+     "goldbill-python/lessons/test_09_dicts.py",
+     412
+    ],
+    [
+     "goldbill-python/lessons/test_02_first.py",
+     185
+    ],
+    [
+     "goldbill-python/lessons/test_30_dataclass.py",
+     340
+    ],
+    [
+     "goldbill-python/lessons/test_10_sets.py",
+     575
+    ],
+    [
+     "goldbill-python/lessons/test_32_comprehension.py",
+     673
+    ],
+    [
+     "goldbill-python/lessons/conftest.py",
+     441
+    ],
+    [
+     "goldbill-python/lessons/test_24_scopes.py",
+     1299
+    ],
+    [
+     "goldbill-python/lessons/test_29_types.py",
+     445
+    ],
+    [
+     "goldbill-python/lessons/test_20_with.py",
+     848
+    ],
+    [
+     "goldbill-python/lessons/test_19_expect.py",
+     589
+    ],
+    [
+     "goldbill-python/lessons/test_42_api.py",
+     1185
+    ],
+    [
+     "goldbill-python/lessons/test_14_files.py",
+     627
+    ],
+    [
+     "goldbill-python/lessons/test_43_mock.py",
+     1285
+    ],
+    [
+     "goldbill-python/lessons/test_07_loops.py",
+     825
+    ],
+    [
+     "goldbill-python/lessons/test_31_enum.py",
+     441
+    ],
+    [
+     "goldbill-python/requirements.txt",
+     188
+    ],
+    [
+     "goldbill-python/.github/",
+     0
+    ],
+    [
+     "goldbill-python/.github/workflows/",
+     0
+    ],
+    [
+     "goldbill-python/.github/workflows/tests.yml",
+     940
+    ],
+    [
+     "goldbill-python/app/",
+     0
+    ],
+    [
+     "goldbill-python/app/public/",
+     0
+    ],
+    [
+     "goldbill-python/app/public/lab-frame.html",
+     302
+    ],
+    [
+     "goldbill-python/app/public/style.css",
+     1468
+    ],
+    [
+     "goldbill-python/app/public/login.html",
+     873
+    ],
+    [
+     "goldbill-python/app/public/common.js",
+     1202
+    ],
+    [
+     "goldbill-python/app/public/lab.html",
+     8974
+    ],
+    [
+     "goldbill-python/app/public/incentives.html",
+     990
+    ],
+    [
+     "goldbill-python/app/public/print.html",
+     777
+    ],
+    [
+     "goldbill-python/app/public/bills.html",
+     2131
+    ],
+    [
+     "goldbill-python/app/public/bill.html",
+     3567
+    ],
+    [
+     "goldbill-python/app/server.cjs",
+     13445
+    ],
+    [
+     "goldbill-python/pytest.ini",
+     420
+    ],
+    [
+     "goldbill-python/README.md",
+     940
+    ],
+    [
+     "goldbill-python/api/",
+     0
+    ],
+    [
+     "goldbill-python/api/goldbill_api.py",
+     1431
+    ],
+    [
+     "goldbill-python/api/__init__.py",
+     0
+    ],
+    [
+     "goldbill-python/.gitignore",
+     107
+    ],
+    [
+     "goldbill-python/tests/",
+     0
+    ],
+    [
+     "goldbill-python/tests/test_network.py",
+     1083
+    ],
+    [
+     "goldbill-python/tests/test_bills.py",
+     2322
+    ],
+    [
+     "goldbill-python/tests/test_login.py",
+     1886
+    ],
+    [
+     "goldbill-python/tests/test_incentives.py",
+     1634
+    ],
+    [
+     "goldbill-python/tests/test_billing.py",
+     2562
+    ],
+    [
+     "goldbill-python/tests/test_journey.py",
+     938
+    ],
+    [
+     "goldbill-python/tests/test_customers_api.py",
+     1277
+    ],
+    [
+     "goldbill-python/tests/test_quality.py",
+     941
+    ],
+    [
+     "goldbill-python/tests/conftest.py",
+     3122
+    ],
+    [
+     "goldbill-python/tests/test_mobile.py",
+     435
+    ],
+    [
+     "goldbill-python/data/",
+     0
+    ],
+    [
+     "goldbill-python/data/users.py",
+     386
+    ],
+    [
+     "goldbill-python/data/__init__.py",
+     0
+    ],
+    [
+     "goldbill-python/data/models.py",
+     784
+    ],
+    [
+     "goldbill-python/pyproject.toml",
+     190
+    ],
+    [
+     "goldbill-python/.env.example",
+     118
+    ],
+    [
+     "goldbill-python/conftest.py",
+     1130
+    ],
+    [
+     "goldbill-python/utils/",
+     0
+    ],
+    [
+     "goldbill-python/utils/__init__.py",
+     0
+    ],
+    [
+     "goldbill-python/utils/unique.py",
+     278
+    ],
+    [
+     "goldbill-python/utils/money.py",
+     640
+    ],
+    [
+     "goldbill-python/pages/",
+     0
+    ],
+    [
+     "goldbill-python/pages/incentives_page.py",
+     318
+    ],
+    [
+     "goldbill-python/pages/bills_page.py",
+     1451
+    ],
+    [
+     "goldbill-python/pages/__init__.py",
+     0
+    ],
+    [
+     "goldbill-python/pages/login_page.py",
+     328
+    ],
+    [
+     "goldbill-python/pages/bill_page.py",
+     1666
+    ],
+    [
+     "goldbill-python/pages/components.py",
+     1019
+    ],
+    [
+     "goldbill-python/pages/base_page.py",
+     413
+    ]
+   ],
+   "status": "checked",
+   "checked": [
+    "ruff and mypy are clean, run the way the notes run them.",
+    "All 46 tests and the 77 lesson examples pass.",
+    "On the buggy app 12 tests turn red, as the notes say."
+   ]
+  },
+  {
+   "folder": "Python",
+   "name": "Python with AI and ML - Study Plan and Notes.pdf",
+   "size": 1124537,
+   "kind": "pdf",
+   "path": "notes/Python/Python with AI and ML - Study Plan and Notes.pdf",
+   "pages": 78,
+   "status": "updated",
+   "changed": [
+    "5 bookmark titles fixed, for example \"Python with AI andML\"."
+   ],
+   "checked": [
+    "All 40 topics, each with a working example and a task.",
+    "The examples print the same numbers on the practice data (checked the bills summary and the test-run correlations)."
+   ]
+  },
+  {
+   "folder": "Python",
+   "name": "Python with AI and ML - practice files.zip",
+   "size": 48420,
+   "kind": "zip",
+   "path": "notes/Python/Python with AI and ML - practice files.zip",
+   "entries": [
+    [
+     "practice-files/",
+     0
+    ],
+    [
+     "practice-files/python/",
+     0
+    ],
+    [
+     "practice-files/python/data/",
+     0
+    ],
+    [
+     "practice-files/python/data/test_runs.csv",
+     9748
+    ],
+    [
+     "practice-files/python/data/bugs.csv",
+     9778
+    ],
+    [
+     "practice-files/python/data/bills.csv",
+     5912
+    ],
+    [
+     "practice-files/python/charts/",
+     0
+    ],
+    [
+     "practice-files/python/charts/readme.txt",
+     25
+    ],
+    [
+     "practice-files/README.txt",
+     189
+    ],
+    [
+     "practice-files/goldbill-course/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/models.ts",
+     1154
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/global.d.ts",
+     164
+    ],
+    [
+     "practice-files/goldbill-course/solution/types/guards.ts",
+     605
+    ],
+    [
+     "practice-files/goldbill-course/solution/fixtures/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/fixtures/test.ts",
+     2217
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/ApiClient.ts",
+     1445
+    ],
+    [
+     "practice-files/goldbill-course/solution/api/routes.ts",
+     820
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/incentives.spec.ts",
+     1320
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/billing.spec.ts",
+     2921
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/login.spec.ts",
+     1762
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/bills.spec.ts",
+     2210
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/api.spec.ts",
+     969
+    ],
+    [
+     "practice-files/goldbill-course/solution/tests/auth.setup.ts",
+     545
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/users.ts",
+     381
+    ],
+    [
+     "practice-files/goldbill-course/solution/data/billCases.json",
+     364
+    ],
+    [
+     "practice-files/goldbill-course/solution/playwright.config.ts",
+     776
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/builder.ts",
+     1039
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/unique.ts",
+     353
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/money.ts",
+     211
+    ],
+    [
+     "practice-files/goldbill-course/solution/utils/step.ts",
+     481
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/IncentivesPage.ts",
+     315
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BillPage.ts",
+     1673
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/DataTable.ts",
+     853
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/LoginPage.ts",
+     669
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BasePage.ts",
+     558
+    ],
+    [
+     "practice-files/goldbill-course/solution/pages/BillsPage.ts",
+     1330
+    ],
+    [
+     "practice-files/goldbill-course/.github/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/.github/workflows/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/.github/workflows/playwright.yml",
+     463
+    ],
+    [
+     "practice-files/goldbill-course/app/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/app/public/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/app/public/style.css",
+     1468
+    ],
+    [
+     "practice-files/goldbill-course/app/public/login.html",
+     873
+    ],
+    [
+     "practice-files/goldbill-course/app/public/common.js",
+     1202
+    ],
+    [
+     "practice-files/goldbill-course/app/public/incentives.html",
+     990
+    ],
+    [
+     "practice-files/goldbill-course/app/public/print.html",
+     777
+    ],
+    [
+     "practice-files/goldbill-course/app/public/bills.html",
+     2131
+    ],
+    [
+     "practice-files/goldbill-course/app/public/bill.html",
+     3567
+    ],
+    [
+     "practice-files/goldbill-course/app/server.js",
+     13354
+    ],
+    [
+     "practice-files/goldbill-course/README.md",
+     927
+    ],
+    [
+     "practice-files/goldbill-course/.gitignore",
+     54
+    ],
+    [
+     "practice-files/goldbill-course/package-lock.json",
+     29944
+    ],
+    [
+     "practice-files/goldbill-course/tests/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/tests/example.spec.ts",
+     207
+    ],
+    [
+     "practice-files/goldbill-course/package.json",
+     517
+    ],
+    [
+     "practice-files/goldbill-course/learn/",
+     0
+    ],
+    [
+     "practice-files/goldbill-course/learn/hello.ts",
+     71
+    ],
+    [
+     "practice-files/goldbill-course/playwright.config.ts",
+     595
+    ],
+    [
+     "practice-files/goldbill-course/tsconfig.json",
+     303
+    ]
+   ],
+   "status": "updated",
+   "changed": [
+    "README of goldbill-course: the buggy app has 8 planted bugs, not 5. 5 show on the screens and 3 are in the customers API."
+   ],
+   "checked": [
+    "bills.csv, bugs.csv and test_runs.csv have the columns the notes use."
+   ]
+  },
+  {
+   "folder": "SQL",
+   "name": "SQL - practice files.zip",
+   "size": 3094,
+   "kind": "zip",
+   "path": "notes/SQL/SQL - practice files.zip",
+   "entries": [
+    [
+     "practice-files/",
+     0
+    ],
+    [
+     "practice-files/sql/",
+     0
+    ],
+    [
+     "practice-files/sql/goldbill.db",
+     28672
+    ],
+    [
+     "practice-files/sql/goldbill.sql",
+     2112
+    ],
+    [
+     "practice-files/README.txt",
+     78
+    ]
+   ],
+   "status": "checked",
+   "checked": [
+    "goldbill.db and goldbill.sql hold the same 5 tables and the same rows."
+   ]
+  },
+  {
+   "folder": "SQL",
+   "name": "SQL for Testers - Study Plan and Notes.pdf",
+   "size": 899416,
+   "kind": "pdf",
+   "path": "notes/SQL/SQL for Testers - Study Plan and Notes.pdf",
+   "pages": 63,
+   "status": "updated",
+   "changed": [
+    "6 bookmark titles fixed, for example \"Changing data anddesign\" and \"running totals andcomparisons\"."
+   ],
+   "checked": [
+    "All 72 SQL statements in the notes run on the practice database. The one stored procedure is marked as SQL Server.",
+    "The paid-bills example prints the same answer: 8 bills, 676000.",
+    "The page numbers on the Contents page match the chapters."
+   ]
+  },
+  {
+   "folder": "TypeScript",
+   "name": "TypeScript - course project.zip",
+   "size": 39511,
+   "kind": "zip",
+   "path": "notes/TypeScript/TypeScript - course project.zip",
+   "entries": [
+    [
+     "goldbill-course/",
+     0
+    ],
+    [
+     "goldbill-course/solution/",
+     0
+    ],
+    [
+     "goldbill-course/solution/types/",
+     0
+    ],
+    [
+     "goldbill-course/solution/types/models.ts",
+     1154
+    ],
+    [
+     "goldbill-course/solution/types/global.d.ts",
+     164
+    ],
+    [
+     "goldbill-course/solution/types/guards.ts",
+     605
+    ],
+    [
+     "goldbill-course/solution/fixtures/",
+     0
+    ],
+    [
+     "goldbill-course/solution/fixtures/test.ts",
+     2217
+    ],
+    [
+     "goldbill-course/solution/api/",
+     0
+    ],
+    [
+     "goldbill-course/solution/api/ApiClient.ts",
+     1445
+    ],
+    [
+     "goldbill-course/solution/api/routes.ts",
+     820
+    ],
+    [
+     "goldbill-course/solution/tests/",
+     0
+    ],
+    [
+     "goldbill-course/solution/tests/incentives.spec.ts",
+     1320
+    ],
+    [
+     "goldbill-course/solution/tests/billing.spec.ts",
+     2921
+    ],
+    [
+     "goldbill-course/solution/tests/login.spec.ts",
+     1762
+    ],
+    [
+     "goldbill-course/solution/tests/bills.spec.ts",
+     2210
+    ],
+    [
+     "goldbill-course/solution/tests/api.spec.ts",
+     969
+    ],
+    [
+     "goldbill-course/solution/tests/auth.setup.ts",
+     545
+    ],
+    [
+     "goldbill-course/solution/data/",
+     0
+    ],
+    [
+     "goldbill-course/solution/data/users.ts",
+     381
+    ],
+    [
+     "goldbill-course/solution/data/billCases.json",
+     364
+    ],
+    [
+     "goldbill-course/solution/playwright.config.ts",
+     776
+    ],
+    [
+     "goldbill-course/solution/utils/",
+     0
+    ],
+    [
+     "goldbill-course/solution/utils/builder.ts",
+     1039
+    ],
+    [
+     "goldbill-course/solution/utils/unique.ts",
+     353
+    ],
+    [
+     "goldbill-course/solution/utils/money.ts",
+     211
+    ],
+    [
+     "goldbill-course/solution/utils/step.ts",
+     481
+    ],
+    [
+     "goldbill-course/solution/pages/",
+     0
+    ],
+    [
+     "goldbill-course/solution/pages/IncentivesPage.ts",
+     315
+    ],
+    [
+     "goldbill-course/solution/pages/BillPage.ts",
+     1673
+    ],
+    [
+     "goldbill-course/solution/pages/DataTable.ts",
+     853
+    ],
+    [
+     "goldbill-course/solution/pages/LoginPage.ts",
+     669
+    ],
+    [
+     "goldbill-course/solution/pages/BasePage.ts",
+     558
+    ],
+    [
+     "goldbill-course/solution/pages/BillsPage.ts",
+     1330
+    ],
+    [
+     "goldbill-course/.github/",
+     0
+    ],
+    [
+     "goldbill-course/.github/workflows/",
+     0
+    ],
+    [
+     "goldbill-course/.github/workflows/playwright.yml",
+     463
+    ],
+    [
+     "goldbill-course/app/",
+     0
+    ],
+    [
+     "goldbill-course/app/public/",
+     0
+    ],
+    [
+     "goldbill-course/app/public/style.css",
+     1468
+    ],
+    [
+     "goldbill-course/app/public/login.html",
+     873
+    ],
+    [
+     "goldbill-course/app/public/common.js",
+     1202
+    ],
+    [
+     "goldbill-course/app/public/incentives.html",
+     990
+    ],
+    [
+     "goldbill-course/app/public/print.html",
+     777
+    ],
+    [
+     "goldbill-course/app/public/bills.html",
+     2131
+    ],
+    [
+     "goldbill-course/app/public/bill.html",
+     3567
+    ],
+    [
+     "goldbill-course/app/server.js",
+     13354
+    ],
+    [
+     "goldbill-course/README.md",
+     927
+    ],
+    [
+     "goldbill-course/.gitignore",
+     54
+    ],
+    [
+     "goldbill-course/package-lock.json",
+     29944
+    ],
+    [
+     "goldbill-course/tests/",
+     0
+    ],
+    [
+     "goldbill-course/tests/example.spec.ts",
+     207
+    ],
+    [
+     "goldbill-course/package.json",
+     517
+    ],
+    [
+     "goldbill-course/learn/",
+     0
+    ],
+    [
+     "goldbill-course/learn/hello.ts",
+     71
+    ],
+    [
+     "goldbill-course/playwright.config.ts",
+     595
+    ],
+    [
+     "goldbill-course/tsconfig.json",
+     303
+    ]
+   ],
+   "status": "updated",
+   "changed": [
+    "README: the buggy app has 8 planted bugs, not 5, and a pointer to the new Tooling topic."
+   ],
+   "checked": [
+    "Installs cleanly and the type check passes.",
+    "All 35 final-project tests pass; on the buggy app they catch the 5 bugs on the screens."
+   ]
+  },
+  {
+   "folder": "TypeScript",
+   "name": "TypeScript for Playwright - Beginner Handbook.pdf",
+   "size": 1888693,
+   "kind": "pdf",
+   "path": "notes/TypeScript/TypeScript for Playwright - Beginner Handbook.pdf",
+   "pages": 110,
+   "status": "updated",
+   "changed": [
+    "New extra topic \"Tooling: tsc, tsconfig.json and ESLint\" on pages 107 to 110. Your notes page promises tooling and linting, but the handbook had no topic on it. It follows the handbook's own layout: What it is, Why we need it, How to write it, Common mistake, In Playwright, Try it.",
+    "A correction note: the buggy app has 8 planted bugs, not 5.",
+    "4 bookmark titles fixed, for example \"TypeScript forPlaywright\"."
+   ],
+   "checked": [
+    "All 45 topics have What it is, Common mistake, In Playwright and Try it.",
+    "Every command and output in the new topic was run on the course project."
+   ],
+   "jump": 107,
+   "jumplabel": "the new topic"
+  },
+  {
+   "folder": "TypeScript",
+   "name": "TypeScript for Playwright.pdf",
+   "size": 658789,
+   "kind": "pdf",
+   "path": "notes/TypeScript/TypeScript for Playwright.pdf",
+   "pages": 67,
+   "status": "updated",
+   "changed": [
+    "New page 67: a printable progress tracker with a tick box for each of the 66 days. Your notes page promises tick boxes, but the plan had none."
+   ],
+   "checked": [
+    "All 45 topics with \"Where you use it in Playwright\" and an example, and the 12 final-project days."
+   ],
+   "jump": 67,
+   "jumplabel": "the tracker"
+  }
+ ],
+ "all": {
+  "name": "notes.zip",
+  "size": 9365419,
+  "path": "notes.zip"
+ },
+ "summary": {
+  "added": [
+   "A missing topic in the TypeScript handbook: tsc, tsconfig.json and ESLint (4 pages).",
+   "A tick-box progress tracker for the TypeScript study plan (1 page).",
+   "Two wrong headings in the day-by-day plan (\"seven phases\", \"Weeks 28–28\").",
+   "The planted-bug count in the course project README (8, not 5), in 3 zips.",
+   "46 broken bookmark titles in 6 PDFs, plus 40 new bookmarks in the day-by-day plan."
+  ],
+  "checked": [
+   "Every note covers what its notes page promises, and every Contents page number is right.",
+   "All 5 practice projects install and pass their tests: 35, 49 and 46 tests, plus the Postman collection.",
+   "The buggy apps turn exactly the promised tests red.",
+   "The SQL database, the AI and ML data and their example outputs match the notes."
+  ],
+  "missing": [
+   "Manual Testing: Complete Notes",
+   "Selenium with Java",
+   "Java for Testers",
+   "JavaScript for Testers"
+  ],
+  "missingNote": "Your Notes page lists these 4 as being written."
+ }
+}

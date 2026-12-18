@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Writes drafts/index.html: the private Drafts folder, unlocked with a password.
+"""Writes drafts/index.html: the Drafts folder (public: anyone can open and download).
    Run: python tools/drafts_page.py   (only needed when the header or this page's markup changes)
-   The files themselves are made by tools/drafts_encrypt.py."""
+   The files and drafts/data/manifest.json are made by tools/drafts_build.py."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menu_html import header
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
-EYE = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>'
 DL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 html = f'''<!DOCTYPE html>
@@ -18,52 +16,30 @@ html = f'''<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drafts · Gopi Reddy</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="A private folder of draft notes. A password is needed to open it.">
-  <meta name="claude:search" content="Private drafts folder on a QA portfolio, opened with a password. After unlocking it works like a file browser with folders of study notes; PDFs open in a built-in reader and every file can be downloaded.">
+  <meta name="description" content="Draft study notes for software testers: Playwright, TypeScript, Python, SQL and API testing. Open the PDFs or download every file.">
+  <meta name="claude:search" content="Drafts folder on a QA portfolio: a file browser with folders of study notes for testers. PDFs open in a built-in reader and every PDF and zip can be downloaded.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/drafts.css">
 </head>
-<body id="page-body" data-testid="page-body" data-state="locked">
+<body id="page-body" data-testid="page-body">
   <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
 {header('../', on_home=False, active='drafts')}
   <main id="main-content" data-testid="main-content">
 
-    <!-- ========== LOCKED: ask for the password ========== -->
-    <section id="drafts-lock-screen" data-testid="drafts-lock-screen" class="band lockband" aria-labelledby="drafts-lock-title">
-      <form id="drafts-unlock-form" data-testid="drafts-unlock-form" class="card lockcard" novalidate>
-        <span class="lockicon">{LOCK}</span>
-        <h1 id="drafts-lock-title" data-testid="drafts-lock-title">Drafts</h1>
-        <p class="lockline">This folder is private. Please enter the password to open it.</p>
-        <div class="field">
-          <label for="drafts-password-input">Password</label>
-          <div class="pwrow">
-            <input type="password" id="drafts-password-input" data-testid="drafts-password-input" name="password"
-                   autocomplete="current-password" autocapitalize="off" spellcheck="false" required aria-describedby="drafts-unlock-error">
-            <button type="button" id="drafts-show-password-btn" data-testid="drafts-show-password-btn" class="eyebtn"
-                    aria-label="Show password" aria-pressed="false">{EYE}</button>
-          </div>
-        </div>
-        <p id="drafts-unlock-error" data-testid="drafts-unlock-error" class="lockerr" role="alert" hidden></p>
-        <button type="submit" id="drafts-unlock-btn" data-testid="drafts-unlock-btn" class="btn solid">Open drafts</button>
-        <a href="../index.html" id="drafts-back-link" data-testid="drafts-back-link" class="backlink">Back to the portfolio</a>
-      </form>
-    </section>
-
-    <!-- ========== UNLOCKED: the folder ========== -->
-    <div id="drafts-open-screen" data-testid="drafts-open-screen" hidden>
+    <!-- ========== The folder ========== -->
+    <div id="drafts-open-screen" data-testid="drafts-open-screen">
       <section class="band draftstop" aria-labelledby="drafts-title">
         <div class="wrap">
-          <p class="eyebrow">Private</p>
+          <p class="eyebrow">Notes in progress</p>
           <h1 id="drafts-title" data-testid="drafts-title" tabindex="-1">Drafts</h1>
           <p class="lead">My notes folder, checked and updated. Open any PDF right here, or download any file. Every change is listed under the file it belongs to.</p>
           <div class="toprow">
             <div class="figs" id="drafts-figures" data-testid="drafts-figures"></div>
             <div class="topbtns">
-              <button type="button" class="btn solid" id="drafts-download-all-btn" data-testid="drafts-download-all-btn">{DL}<span>Download all files</span><span class="sz" id="drafts-download-all-size"></span></button>
-              <button type="button" class="btn small" id="drafts-lock-btn" data-testid="drafts-lock-btn">Lock</button>
+              <a class="btn solid" id="drafts-download-all-btn" data-testid="drafts-download-all-btn" download hidden>{DL}<span>Download all files</span><span class="sz" id="drafts-download-all-size"></span></a>
             </div>
           </div>
         </div>

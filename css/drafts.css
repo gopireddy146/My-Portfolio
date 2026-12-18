@@ -1,25 +1,9 @@
 /* ============================================================
-   Drafts (private folder) — styles only. Tests use id / data-testid.
+   Drafts folder — styles only. Tests use id / data-testid.
    ============================================================ */
 [hidden]{display:none!important}
 
-/* ---------- Locked ---------- */
-.lockband{background:var(--panel);min-height:calc(100dvh - 69px);display:grid;place-items:center}
-.lockcard{width:min(440px,100%);display:grid;gap:16px;padding:32px 28px}
-.lockicon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--red);color:#fff}
-.lockcard h1{font-size:clamp(34px,5vw,44px)}
-.lockline{color:var(--muted)}
-.pwrow{position:relative}
-.pwrow input{padding-right:56px}
-.eyebtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
-.eyebtn:hover,.eyebtn[aria-pressed=true]{color:var(--ink);background:var(--soft)}
-.lockerr{color:var(--accent);font-weight:600;font-size:15px}
-.lockcard .btn{width:100%}
-.lockcard .btn[aria-busy=true]{opacity:.7;cursor:progress}
-.backlink{justify-self:center;color:var(--muted);font-size:15px;padding:8px}
-.backlink:hover{color:var(--ink)}
-
-/* ---------- Open: top ---------- */
+/* ---------- Top ---------- */
 .draftstop{background:var(--panel);padding-block:clamp(40px,6vw,72px)}
 .toprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px}
 .figs{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--muted)}
@@ -28,7 +12,7 @@
 .topbtns .btn{gap:8px}
 .topbtns .sz{font-weight:500;opacity:.75}
 
-/* ---------- Open: folder browser ---------- */
+/* ---------- Folder browser ---------- */
 .browser{padding-block:28px 12px}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 12px;font-size:15px}
 .crumbs a,.crumbs span{padding:8px;border-radius:8px}
@@ -67,7 +51,7 @@
   .more{padding-left:6px}
 }
 
-/* ---------- Open: summary ---------- */
+/* ---------- Summary ---------- */
 .sum{padding-block:40px 64px}
 .sum h2{font-size:clamp(28px,3.4vw,38px)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
