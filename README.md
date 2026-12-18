@@ -21,18 +21,19 @@ The site is also built as a **practice target for test automation**: every eleme
 6. [Project structure](#project-structure)
 7. [Run it locally](#run-it-locally)
 8. [Deploy to GitHub Pages](#deploy-to-github-pages)
-9. [Courses, Languages and Notes](#courses-languages-and-notes)
-10. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
-11. [Drafts](#drafts)
-12. [Links: Find me online](#links-find-me-online)
-13. [Media: photos and videos](#media-photos-and-videos)
-14. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-15. [Form rules (validation)](#form-rules-validation)
-16. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-17. [Test scenarios to practise](#test-scenarios-to-practise)
-18. [Customising the content](#customising-the-content)
-19. [Accessibility and browser support](#accessibility-and-browser-support)
-20. [Author](#author)
+9. [Testing site and live site](#testing-site-and-live-site)
+10. [Courses, Languages and Notes](#courses-languages-and-notes)
+11. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
+12. [Drafts](#drafts)
+13. [Links: Find me online](#links-find-me-online)
+14. [Media: photos and videos](#media-photos-and-videos)
+15. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+16. [Form rules (validation)](#form-rules-validation)
+17. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+18. [Test scenarios to practise](#test-scenarios-to-practise)
+19. [Customising the content](#customising-the-content)
+20. [Accessibility and browser support](#accessibility-and-browser-support)
+21. [Author](#author)
 
 ---
 
@@ -247,6 +248,29 @@ npx serve .
 5. Every new push to `main` updates the live site automatically.
 
 ---
+
+## Testing site and live site
+
+Changes are made and checked on a **testing site** first. The **live site** changes only when the owner says "make it live".
+
+| | Repo | Address |
+|---|---|---|
+| Testing site | `gopireddy146/testing-portfolio` | https://gopireddy146.github.io/testing-portfolio/ |
+| Live site | `gopireddy146/qa-portfolio` | https://gopireddy146.github.io/qa-portfolio/ (later www.qaportfolio.com) |
+
+Both repos hold **the same code**. On the testing address only, `js/menu.js` shows a yellow strip ("Testing site: changes here are not live yet"), adds "[Testing]" to the tab title, and asks search engines not to list the page. The live site never shows it.
+
+How a change goes live:
+
+```bash
+git remote add testing https://github.com/gopireddy146/testing-portfolio.git   # once
+git remote add live    https://github.com/gopireddy146/qa-portfolio.git        # once
+
+git push testing main      # 1. every change: check it on the testing site
+git push live main         # 2. only after "make it live": the same version goes live
+```
+
+To switch on the testing site once: in `testing-portfolio`, **Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save**.
 
 ## Courses, Languages and Notes
 
