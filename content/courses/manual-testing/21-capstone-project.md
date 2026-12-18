@@ -1,5 +1,6 @@
 ---
 title: Capstone: test a real feature from story to sign-off
+short: Capstone project
 summary: Put everything together on one realistic feature: read the story, ask questions, design scenarios and cases, prepare data, execute, report bugs, run regression and write the closure report.
 part: Part 5 · Career
 minutes: 45

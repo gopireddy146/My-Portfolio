@@ -1,5 +1,6 @@
 ---
 title: Test execution, daily status and the test summary report
+short: Test execution and reporting
 summary: How to run tests in a real cycle, track progress, send a daily status your manager can read in 30 seconds, and write the test summary report and metrics at the end.
 part: Part 3 · Planning, execution and defects
 minutes: 25

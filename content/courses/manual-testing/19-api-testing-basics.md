@@ -1,5 +1,6 @@
 ---
 title: API testing for manual testers (with Postman)
+short: API testing with Postman
 summary: What an API is, HTTP methods and status codes, JSON, and how to test APIs by hand in Postman, with your first requests, checks and environment variables.
 part: Part 4 · Testing in real projects
 minutes: 40

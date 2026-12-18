@@ -209,7 +209,7 @@ def outline_html(t, modules, live):
             else:
                 row = (f'<div class="orow" data-testid="planned-module" data-module="{m["n"]}">{head}'
                        f'<span class="omin">Being written</span></div>')
-            rows.append(f'<li class="omod">{row}<div class="otopics"><p class="otlabel">Topics you will learn</p>'
+            rows.append(f'<li class="omod" id="module-{m["n"]}">{row}<div class="otopics"><p class="otlabel">Topics you will learn</p>'
                         f'<ul data-testid="module-topics-list" data-module="{m["n"]}">{topics}</ul>{extras}</div></li>')
         n_topics = sum(len(m['topics']) for m in mods)
         desc = descs.get(part, '')
@@ -218,6 +218,13 @@ def outline_html(t, modules, live):
                    + (f'<p class="opdesc" data-testid="outline-part-desc">{esc(desc)}</p>' if desc else '')
                    + f'<ol class="olist">{"".join(rows)}</ol></div>')
     return ''.join(out)
+
+
+def short_title(m):
+    """Short module name for chips: the front-matter "short", else the title before a colon."""
+    if m.get('short'):
+        return m['short']
+    return m['title'].split(':')[0].strip()
 
 
 def planned_modules(t):
@@ -237,21 +244,40 @@ def build_track(kind, label):
     for t in tracks:
         n = len(t['modules'])
         live = n > 0
+        planned = bool(t.get('plan')) and not live
         mins = sum(int(m.get('minutes', 0) or 0) for m in t['modules'])
         stat = (f'<span class="pill live">{n} {"modules" if kind == "courses" else "lessons"} · about {round(mins / 60)} hours</span>'
                 if live else f'<span class="pill soon">{esc(t.get("soon", "Coming soon"))}</span>')
-        planned = bool(t.get('plan')) and not live
         href = f'{t["slug"]}/' if live or planned else None
-        tag = 'a' if href else 'div'
-        attr = f' href="{href}"' if href else ' aria-disabled="true"'
-        bullets = ''.join(f'<li>{esc(b)}</li>' for b in t.get('covers', []))
-        cards.append(f'''<{tag} class="tcard" id="{kind}-{t["slug"]}-card" data-testid="{kind[:-1]}-card" data-{kind[:-1]}="{t["slug"]}" data-state="{"live" if live else "soon"}"{attr} style="--c:{t.get("color", "#e8251a")}">
+        # Chips: every module by name, each opening that module; 5 shown, the rest behind "+N more"
+        if live or planned:
+            mods = t['modules'] if live else planned_modules(t)
+            chips = []
+            for i, m in enumerate(mods):
+                to = f'{t["slug"]}/{m["slug"]}.html' if live else f'{t["slug"]}/#module-{m["n"]}'
+                more = ' class="more" hidden' if i >= 5 else ''
+                chips.append(f'<li{more}><a href="{to}" data-testid="{kind[:-1]}-topic-link" data-module="{m["n"]}">'
+                             f'<span class="cnum">{m["n"]}</span>{esc(short_title(m))}</a></li>')
+            extra = len(mods) - 5
+            if extra > 0:
+                chips.append(f'<li class="morechip"><button type="button" class="morebtn" data-testid="{kind[:-1]}-topics-more-btn" data-{kind[:-1]}="{t["slug"]}" '
+                             f'data-more="{extra}" aria-expanded="false" aria-controls="{t["slug"]}-topics">+{extra} more</button></li>')
+            bullets = (f'<ul class="tcovers links" id="{t["slug"]}-topics" data-testid="{kind[:-1]}-topics-list" '
+                       f'aria-label="{esc(t["title"])} modules">{"".join(chips)}</ul>')
+        else:
+            bullets = '<ul class="tcovers">' + ''.join(f'<li>{esc(b)}</li>' for b in t.get('covers', [])) + '</ul>'
+        go = "Start learning →" if live else "See the full outline →" if planned else "Being written now"
+        title = (f'<a href="{href}" data-testid="{kind[:-1]}-title-link">{esc(t["title"])}</a>' if href else esc(t["title"]))
+        go_html = (f'<a class="tgo" href="{href}" data-testid="{kind[:-1]}-start-link">{go}</a>' if href
+                   else f'<span class="tgo">{go}</span>')
+        attr = '' if href else ' aria-disabled="true"'
+        cards.append(f'''<article class="tcard" id="{kind}-{t["slug"]}-card" data-testid="{kind[:-1]}-card" data-{kind[:-1]}="{t["slug"]}" data-state="{"live" if live else "soon"}"{attr} style="--c:{t.get("color", "#e8251a")}">
   <span class="tband"><span class="tlevel">{esc(t.get("level", ""))}</span>{stat}</span>
-  <h2 class="ttitle">{esc(t["title"])}</h2>
+  <h2 class="ttitle">{title}</h2>
   <p class="tsum">{esc(t["summary"])}</p>
-  <ul class="tcovers">{bullets}</ul>
-  <span class="tgo">{"Start learning →" if live else "See the full outline →" if planned else "Being written now"}</span>
-</{tag}>''')
+  {bullets}
+  {go_html}
+</article>''')
     intro = {'courses': ('Testing courses, from zero to job-ready',
                          'Free, step-by-step courses that take a complete beginner to the level of an experienced tester: '
                          'every topic with a real-time example from real IT projects, installation guides with download buttons, '
@@ -283,6 +309,11 @@ def build_track(kind, label):
     <div><h2 class="h3">Who it is for</h2><ul class="ticks">{who}</ul></div>
   </div>
 </section>''' if learn or who else '')
+        method = ''.join(f'<li><span class="mstep">{i}</span>{esc(x)}</li>' for i, x in enumerate(t.get('method', []), 1))
+        if method:
+            about += (f'<section class="band tight" aria-labelledby="method-title"><div class="wrap"><h2 class="h3" id="method-title">How every topic is taught</h2>'
+                      f'<p class="outline-intro">Code is never shown alone. Each topic follows the same five steps, so you understand it before you type it.</p>'
+                      f'<ol class="method" id="track-method" data-testid="track-method">{method}</ol></div></section>')
         if not t['modules']:
             if not t.get('plan'):
                 continue

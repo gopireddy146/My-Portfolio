@@ -1,5 +1,6 @@
 ---
 title: Writing bug reports developers can fix in one try
+short: Writing bug reports
 summary: The fields of a bug report, how to write a title, steps, expected and actual results, what evidence to attach, and a complete real example in Jira.
 part: Part 3 · Planning, execution and defects
 minutes: 30

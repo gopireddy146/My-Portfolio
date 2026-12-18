@@ -1,5 +1,6 @@
 ---
 title: The defect life cycle, severity and priority
+short: Defect life cycle, severity and priority
 summary: Every status a bug goes through, who moves it, severity vs priority with real examples for each combination, and how bug triage works.
 part: Part 3 · Planning, execution and defects
 minutes: 25

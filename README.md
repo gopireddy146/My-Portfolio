@@ -269,6 +269,10 @@ Each course page shows a detailed outline so a beginner knows what is coming:
 - **Every module** lists the topics inside it under *Topics you will learn*. They come from the module's `##` headings (numbering like "1." is removed). *Practice task*, *Interview questions* and *Checklist* are shown on one line as *Also in this module*.
 - When the headings are too short to explain a module, add a `topics:` line to its front matter, with topics separated by ` | `. It replaces the list from the headings. Modules 3, 8, 12, 16, 18 and 22 (interview preparation) use this.
 
+On the **Courses** page, each card lists its modules by name. Each name opens that module (for a course still being written, it jumps to that module in the outline). The first 5 are shown; the rest open with the **+N more** button. The chip uses the module's `short:` name from its front matter, or the part of the title before a colon.
+
+**Coding courses teach theory first, never code alone.** Selenium with Java, Playwright with TypeScript and the Languages follow the same five steps for every topic: (1) the theory in plain words, (2) a real-time example, (3) the code explained line by line, (4) the output and common mistakes, (5) a practice task and interview questions. These steps are listed in `"method"` in `content/courses.json` and shown on the course page.
+
 Part descriptions live in `content/courses.json` under `"parts"`. A course that is still being written gets its outline page from `"plan"`: a list of parts, each with `modules` (`title`, `summary`, `topics`). Its catalogue card then says *See the full outline →*. When the first lesson file of that course is added, the real lessons replace the plan automatically.
 
 ### Add or change a lesson
@@ -279,6 +283,7 @@ Part descriptions live in `content/courses.json` under `"parts"`. A course that 
    ```markdown
    ---
    title: Module title
+   short: Short name for the course card (optional)
    summary: One line shown in the course outline
    part: Part 2 · Requirements and test design
    minutes: 25

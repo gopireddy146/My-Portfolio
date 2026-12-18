@@ -1,5 +1,6 @@
 ---
 title: Database testing with SQL for manual testers
+short: Database testing with SQL
 summary: Why testers check the database, the SQL you need (SELECT, WHERE, ORDER BY, GROUP BY, JOIN), and the checks that find real bugs: saved data, duplicates, orphans and totals.
 part: Part 4 · Testing in real projects
 minutes: 40

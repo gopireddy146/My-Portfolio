@@ -1,5 +1,6 @@
 ---
 title: The 7 testing principles and the words testers use
+short: 7 testing principles and key terms
 summary: The seven principles every interviewer asks about, explained with real project situations, plus static vs dynamic testing and the main testing roles.
 part: Part 1 · Foundations
 minutes: 20

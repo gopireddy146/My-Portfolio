@@ -1,5 +1,6 @@
 ---
 title: Testing in Agile and Scrum
+short: Agile and Scrum
 summary: How testing really works in a 2-week sprint: the Scrum roles and events, the tester's work each day, Definition of Ready and Done, three amigos, shift-left and where automation fits.
 part: Part 4 · Testing in real projects
 minutes: 30

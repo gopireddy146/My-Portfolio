@@ -373,6 +373,13 @@
           }
         ]
       }
+    ],
+    "method": [
+      "Theory first: what the topic is and why a tester needs it, in plain words",
+      "A real-time example from a real project, before any code",
+      "The code, explained line by line, with a Copy button",
+      "The output you should see, and the common mistakes and errors",
+      "A practice task and the interview questions on that topic"
     ]
   },
   {
@@ -678,6 +685,13 @@
           }
         ]
       }
+    ],
+    "method": [
+      "Theory first: what the topic is and why a tester needs it, in plain words",
+      "A real-time example from a real project, before any code",
+      "The code, explained line by line, with a Copy button",
+      "The output you should see, and the common mistakes and errors",
+      "A practice task and the interview questions on that topic"
     ]
   }
 ]

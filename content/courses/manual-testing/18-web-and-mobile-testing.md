@@ -1,5 +1,6 @@
 ---
 title: Web and mobile application testing
+short: Web and mobile testing
 summary: A complete checklist for testing web pages (forms, navigation, sessions, cookies, browsers, responsive) and the extra things mobile apps need, with real bugs found by each check.
 part: Part 4 · Testing in real projects
 minutes: 30

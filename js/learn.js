@@ -13,6 +13,20 @@
   const current = document.querySelector('.side a[aria-current]');
   if (current && modules?.open) current.scrollIntoView({ block: 'center' });
 
+  /* ---------- Course cards: "+N more" shows every module ---------- */
+  all('.morebtn').forEach(btn => {
+    const list = byId(btn.getAttribute('aria-controls'));
+    if (!list) return;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      all('li.more', list).forEach(li => { li.hidden = !open; });
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Show less' : `+${btn.dataset.more} more`;
+      // Keyboard users land on the first module that just appeared
+      if (open) list.querySelector('li.more a')?.focus({ preventScroll: true });
+    });
+  });
+
   /* ---------- Copy buttons on code blocks ---------- */
   all('.prose .hl').forEach((box, i) => {
     const btn = document.createElement('button');
