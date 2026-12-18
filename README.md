@@ -20,13 +20,14 @@ The site is also built as a **practice target for test automation**: every eleme
 5. [Deploy to GitHub Pages](#deploy-to-github-pages)
 6. [Courses, Languages and Notes](#courses-languages-and-notes)
 7. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
-8. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-9. [Form rules (validation)](#form-rules-validation)
-10. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-11. [Test scenarios to practise](#test-scenarios-to-practise)
-12. [Customising the content](#customising-the-content)
-13. [Accessibility and browser support](#accessibility-and-browser-support)
-14. [Author](#author)
+8. [Links: Find me online](#links-find-me-online)
+9. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+10. [Form rules (validation)](#form-rules-validation)
+11. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+12. [Test scenarios to practise](#test-scenarios-to-practise)
+13. [Customising the content](#customising-the-content)
+14. [Accessibility and browser support](#accessibility-and-browser-support)
+15. [Author](#author)
 
 ---
 
@@ -41,6 +42,7 @@ The site is also built as a **practice target for test automation**: every eleme
 | **Projects** | Test suites I've built, with filters (All, Web UI, API, Mobile, CI/CD), a live count and a details pop-up for each project |
 | **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
 | **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
+| **Links** (`#links`) | "Find me online": my profile links (LinkedIn, GitHub, YouTube, Facebook…). Clicking a link opens a pop-up with **Open link** and **Copy link**. An **Add link** button adds more |
 | **Contact** | Contact details and a contact form that emails the message to me |
 | **Courses** (`courses/`) | Free courses from zero to job-ready. **Manual Testing: Beginner to Advanced** is live (22 modules); **Selenium with Java** and **Playwright with TypeScript** are being written |
 | **Languages** (`languages/`) | Java, TypeScript, JavaScript and Python taught for testers (being written) |
@@ -83,7 +85,8 @@ My-Portfolio/
 ├── js/
 │   ├── main.js                Portfolio: menu, filters, dialog, tabs, contact form
 │   ├── learn.js               Courses and notes: menu, copy buttons, filters, unlock pop-up
-│   └── payment-links.js       Instamojo links for each notes (edit this to start selling)
+│   ├── payment-links.js       Instamojo links for each notes (edit this to start selling)
+│   └── links.js               The links shown to everyone in "Find me online"
 ├── img/
 │   └── gopi-portrait.jpg      Photo in the hero section
 └── README.md
@@ -209,6 +212,53 @@ Commit. No rebuild is needed. Until a link is filled in, its button says *"Payme
 To change a price, edit `content/notes.json`, run `python tools/build.py`, update the Instamojo product price to match, and push.
 
 > A view-only link can still be shared by a buyer. Watermarking the PDFs with your name and site helps discourage sharing.
+
+---
+
+## Links: Find me online
+
+The **Links** section shows my profiles as cards. Each card shows a coloured initial, the name and the site.
+
+**Clicking a card never opens the link directly.** It opens a pop-up with:
+
+- the full URL,
+- **Open link**: opens it in a new tab,
+- **Copy link**: copies it to the clipboard (if the browser blocks copying, the URL is selected so it can be copied with Ctrl+C),
+- **Remove this link**: only for links added in this browser.
+
+### Add link
+
+The **Add link** button opens a form with two fields:
+
+| Field | Rules |
+|---|---|
+| **Name of the link** | Required, up to 40 characters, e.g. `LinkedIn` |
+| **URL** | Required; must be a web address (`https://` is added if left out); no spaces; no `javascript:` or other non-web links; not already in the list |
+
+Links added with this button are saved **in that browser only** (localStorage), marked "Added in this browser". A website on GitHub Pages has no server, so it can't save a visitor's input for everyone.
+
+### Show a link to every visitor
+
+Add it to `js/links.js` (you can edit it on GitHub in the browser), then commit. No rebuild needed:
+
+```js
+window.SITE_LINKS = [
+  { name: 'GitHub',   url: 'https://github.com/gopireddy146' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/your-name' },
+  { name: 'YouTube',  url: 'https://www.youtube.com/@your-channel' },
+  { name: 'Facebook', url: 'https://www.facebook.com/your-page' },
+];
+```
+
+### Locators
+
+| Element | id / data-testid |
+|---|---|
+| Add link button | `links-add-btn` |
+| Link card | `link-card` with `data-link` (e.g. `github`), `data-site`, `data-source` (`site` or `browser`) |
+| Pop-up | `link-dialog`; title `link-dialog-title`; URL `link-dialog-url` |
+| Open / Copy / Remove | `link-dialog-open-link`, `link-dialog-copy-btn` (`data-state` idle/copied/selected), `link-dialog-remove-btn` |
+| Add link form | `add-link-dialog`, `add-link-name-input`, `add-link-url-input`, `add-link-name-error`, `add-link-url-error`, `add-link-save-btn`, `add-link-cancel-btn` |
 
 ---
 
@@ -496,6 +546,13 @@ test('pick tomorrow in the date wheel', async ({ page }) => {
 - Esc closes the picker without changing the date
 - For today, past start times are greyed out
 - End time less than 15 minutes after start is not allowed
+
+**Links**
+- Clicking a link card opens the pop-up and does **not** navigate
+- Copy link puts the exact URL on the clipboard
+- Add link: blank name, blank URL, `linkedin`, `javascript:alert(1)`, a URL with spaces and a duplicate are all rejected with the right message
+- `www.linkedin.com/in/x` is saved as `https://www.linkedin.com/in/x`
+- Added links survive a page reload; Remove deletes only browser-added links
 
 **Other sections**
 - Project filters show the right cards and count

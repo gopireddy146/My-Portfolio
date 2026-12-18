@@ -51,6 +51,7 @@
         <li><a href="courses/"    id="nav-courses-link"    data-testid="nav-courses-link">Courses</a></li>
         <li><a href="languages/"  id="nav-languages-link"  data-testid="nav-languages-link">Languages</a></li>
         <li><a href="notes/"      id="nav-notes-link"      data-testid="nav-notes-link">Notes</a></li>
+        <li><a href="#links"      id="nav-links-link"      data-testid="nav-links-link"      data-section="links">Links</a></li>
         <li><a href="#contact"    id="nav-contact-link"    data-testid="nav-contact-link"    data-section="contact" class="cta">Contact</a></li>
       </ul>
     </nav>
@@ -466,6 +467,9 @@
               <tr data-testid="locator-row" data-element="date-value"><td>Chosen date (yyyy-mm-dd)</td><td><code>contact-call-date-input</code></td><td><code>input[name='callDate']</code></td><td><code>//input[@name='callDate']</code></td></tr>
               <tr data-testid="locator-row" data-element="time-select"><td>From hour</td><td><code>contact-time-from-hour-select</code></td><td><code>select[name='fromHour']</code></td><td><code>//select[@name='fromHour']</code></td></tr>
               <tr data-testid="locator-row" data-element="error"><td>Email error</td><td><code>contact-email-error</code></td><td><code>#contact-email-error</code></td><td><code>//*[@id='contact-email-error']</code></td></tr>
+              <tr data-testid="locator-row" data-element="add-link"><td>Add link button</td><td><code>links-add-btn</code></td><td><code>#links button[aria-controls='add-link-dialog']</code></td><td><code>//button[normalize-space()='Add link']</code></td></tr>
+              <tr data-testid="locator-row" data-element="link-card"><td>Link card (GitHub)</td><td><code>link-card</code></td><td><code>[data-testid='link-card'][data-link='github']</code></td><td><code>//ul[@id='links-list']//button[.//*[text()='GitHub']]</code></td></tr>
+              <tr data-testid="locator-row" data-element="link-copy"><td>Copy link (pop-up)</td><td><code>link-dialog-copy-btn</code></td><td><code>#link-dialog button[data-state]</code></td><td><code>//dialog[@id='link-dialog']//button[normalize-space()='Copy link']</code></td></tr>
               <tr data-testid="locator-row" data-element="submit"><td>Send button</td><td><code>contact-submit-btn</code></td><td><code>button[type='submit']</code></td><td><code>//button[text()='Send message']</code></td></tr>
               <tr data-testid="locator-row" data-element="status"><td>Form status</td><td><code>contact-status</code></td><td><code>#contact-status[data-state='success']</code></td><td><code>//*[@role='status']</code></td></tr>
             </tbody>
@@ -624,6 +628,26 @@ test('request a call with country search, date and time range', async ({ page })
 });</code></pre>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========================= LINKS ========================= -->
+    <!-- Published links come from js/links.js. "Add link" saves extra links in the visitor's own browser.
+         A link card is a button: it opens a pop-up with "Open link" and "Copy link", never the link itself. -->
+    <section id="links" data-testid="links-section" class="band dark linksband" aria-labelledby="links-title">
+      <div class="wrap">
+        <div class="headrow">
+          <div>
+            <h2 id="links-title" data-testid="links-title">Find me online</h2>
+            <p id="links-lead-text" data-testid="links-lead-text" class="lead">My profiles and channels. Click a link to open it or copy it.</p>
+          </div>
+          <button type="button" id="links-add-btn" data-testid="links-add-btn" class="btn solid" aria-haspopup="dialog" aria-controls="add-link-dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add link</span>
+          </button>
+        </div>
+        <ul id="links-list" data-testid="links-list" class="linkgrid" aria-label="My links"></ul>
+        <p id="links-empty-text" data-testid="links-empty-text" class="linkempty" hidden>No links yet. Use Add link to add your first one.</p>
+        <p id="links-note-text" data-testid="links-note-text" class="note">Links added with “Add link” are kept in this browser.</p>
       </div>
     </section>
 
@@ -842,6 +866,58 @@ test('request a call with country search, date and time range', async ({ page })
     <div id="project-dialog-body" data-testid="project-dialog-body" class="dlg-body"></div>
   </dialog>
 
+  <!-- ========================= LINK DIALOGS ========================= -->
+  <dialog id="link-dialog" data-testid="link-dialog" aria-labelledby="link-dialog-title" data-link="">
+    <div class="dlg-head">
+      <h3 id="link-dialog-title" data-testid="link-dialog-title">Link</h3>
+      <button type="button" id="link-dialog-close-btn" data-testid="link-dialog-close-btn" class="x" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p id="link-dialog-url" data-testid="link-dialog-url" class="linkurl"></p>
+      <div class="linkactions">
+        <a id="link-dialog-open-link" data-testid="link-dialog-open-link" class="btn solid" href="#" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open link</span>
+        </a>
+        <button type="button" id="link-dialog-copy-btn" data-testid="link-dialog-copy-btn" class="btn line" data-state="idle">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Copy link</span>
+        </button>
+      </div>
+      <p id="link-dialog-status" data-testid="link-dialog-status" class="linkstatus" role="status" aria-live="polite"></p>
+      <button type="button" id="link-dialog-remove-btn" data-testid="link-dialog-remove-btn" class="textbtn" hidden>Remove this link</button>
+    </div>
+  </dialog>
+
+  <dialog id="add-link-dialog" data-testid="add-link-dialog" aria-labelledby="add-link-dialog-title">
+    <form id="add-link-form" data-testid="add-link-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="add-link-dialog-title" data-testid="add-link-dialog-title">Add a link</h3>
+        <button type="button" id="add-link-close-btn" data-testid="add-link-close-btn" class="x" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="dlg-body">
+        <div class="field">
+          <label for="add-link-name-input" id="add-link-name-label">Name of the link <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="add-link-name-input" data-testid="add-link-name-input" name="linkName" maxlength="40" autocomplete="off"
+                 required aria-describedby="add-link-name-error" aria-invalid="false" placeholder="e.g. LinkedIn">
+          <p class="error" id="add-link-name-error" data-testid="add-link-name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="add-link-url-input" id="add-link-url-label">URL <span class="req" aria-hidden="true">*</span></label>
+          <input type="url" id="add-link-url-input" data-testid="add-link-url-input" name="linkUrl" maxlength="300" autocomplete="off" inputmode="url"
+                 spellcheck="false" required aria-describedby="add-link-url-error" aria-invalid="false" placeholder="https://www.linkedin.com/in/your-name">
+          <p class="error" id="add-link-url-error" data-testid="add-link-url-error" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button type="submit" id="add-link-save-btn" data-testid="add-link-save-btn" class="btn solid">Add link</button>
+          <button type="button" id="add-link-cancel-btn" data-testid="add-link-cancel-btn" class="btn line">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <!-- ========================= FOOTER ========================= -->
   <footer id="site-footer" data-testid="site-footer" class="band dark foot">
     <div class="wrap footrow">
@@ -858,6 +934,7 @@ test('request a call with country search, date and time range', async ({ page })
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
+  <script src="js/links.js"></script>
   <script src="js/main.js"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>

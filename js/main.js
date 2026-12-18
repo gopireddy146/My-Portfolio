@@ -137,6 +137,220 @@
     }
   }));
 
+  /* ---------- Links: each card opens a pop-up with "Open link" and "Copy link" ---------- */
+  // Links for every visitor come from js/links.js; "Add link" keeps extra links in this browser.
+  const LINKS_KEY = 'portfolio-links-v1';
+  const linksList = byId('links-list');
+  const linksEmpty = byId('links-empty-text');
+  const linksNote = byId('links-note-text');
+  const addLinkBtn = byId('links-add-btn');
+  const linkDialog = byId('link-dialog');
+  const linkTitle = byId('link-dialog-title');
+  const linkUrlText = byId('link-dialog-url');
+  const openLinkA = byId('link-dialog-open-link');
+  const copyLinkBtn = byId('link-dialog-copy-btn');
+  const linkStatus = byId('link-dialog-status');
+  const removeLinkBtn = byId('link-dialog-remove-btn');
+  const addDialog = byId('add-link-dialog');
+  const addForm = byId('add-link-form');
+  const linkName = byId('add-link-name-input');
+  const linkUrl = byId('add-link-url-input');
+  const linkNameErr = byId('add-link-name-error');
+  const linkUrlErr = byId('add-link-url-error');
+
+  const isWebUrl = u => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
+  const published = (Array.isArray(window.SITE_LINKS) ? window.SITE_LINKS : [])
+    .filter(l => l && typeof l.name === 'string' && l.name.trim() && isWebUrl(l.url));
+  const readSaved = () => {
+    try {
+      const v = JSON.parse(localStorage.getItem(LINKS_KEY) || '[]');
+      return Array.isArray(v) ? v.filter(l => l && typeof l.name === 'string' && isWebUrl(l.url)) : [];
+    } catch { return []; }
+  };
+  const writeSaved = list => { try { localStorage.setItem(LINKS_KEY, JSON.stringify(list)); return true; } catch { return false; } };
+  let savedLinks = readSaved();
+
+  // Colours for well-known sites (a coloured initial, not the site's logo); any other site gets red
+  const SITES = [
+    [/(^|\.)linkedin\.com$/, 'linkedin', '#0a66c2'], [/(^|\.)github\.com$/, 'github', '#24292f'],
+    [/(^|\.)(youtube\.com|youtu\.be)$/, 'youtube', '#e62117'], [/(^|\.)(facebook\.com|fb\.com)$/, 'facebook', '#1877f2'],
+    [/(^|\.)instagram\.com$/, 'instagram', '#c13584'], [/(^|\.)(x\.com|twitter\.com)$/, 'x', '#3a3f45'],
+    [/(^|\.)medium\.com$/, 'medium', '#3a3f45'], [/(^|\.)stackoverflow\.com$/, 'stackoverflow', '#f48024'],
+  ];
+  const siteOf = url => {
+    let host = '';
+    try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { /* not a URL */ }
+    const m = SITES.find(([re]) => re.test(host));
+    return { host, key: m ? m[1] : 'web', color: m ? m[2] : '#e8251a' };
+  };
+  const slugOf = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'link';
+  const allLinks = () => [...published.map(l => ({ name: l.name.trim(), url: l.url, source: 'site' })),
+                          ...savedLinks.map(l => ({ name: l.name, url: l.url, source: 'browser' }))];
+
+  const renderLinks = focusKey => {
+    const used = new Set();
+    const items = allLinks().map(l => {
+      let key = slugOf(l.name);
+      for (let n = 2; used.has(key); n++) key = `${slugOf(l.name)}-${n}`;
+      used.add(key);
+      const site = siteOf(l.url);
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'linkcard';
+      btn.id = `link-${key}-btn`;
+      btn.dataset.testid = 'link-card';
+      btn.dataset.link = key;
+      btn.dataset.site = site.key;
+      btn.dataset.source = l.source;
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.style.setProperty('--brand', site.color);
+      const badge = document.createElement('span');
+      badge.className = 'linkbadge';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = ([...l.name][0] || '?').toUpperCase();
+      const text = document.createElement('span');
+      text.className = 'linktext';
+      const name = document.createElement('b');
+      name.textContent = l.name;
+      const host = document.createElement('span');
+      host.textContent = site.host || l.url;
+      text.append(name, host);
+      if (l.source === 'browser') {
+        const mine = document.createElement('small');
+        mine.className = 'linkmine';
+        mine.textContent = 'Added in this browser';
+        text.append(mine);
+      }
+      btn.append(badge, text);
+      btn.addEventListener('click', () => showLink(l, btn));
+      li.append(btn);
+      return li;
+    });
+    linksList.replaceChildren(...items);
+    linksList.dataset.count = String(items.length);
+    linksEmpty.hidden = items.length > 0;
+    if (focusKey) byId(`link-${focusKey}-btn`)?.focus();
+  };
+
+  /* The pop-up for one link */
+  let currentLink = null;
+  let linkOpener = null;
+  const showLink = (l, btn) => {
+    currentLink = l;
+    linkOpener = btn;
+    linkDialog.dataset.link = btn.dataset.link;
+    linkTitle.textContent = l.name;
+    linkUrlText.textContent = l.url;
+    openLinkA.href = l.url;
+    copyLinkBtn.dataset.state = 'idle';
+    copyLinkBtn.querySelector('span').textContent = 'Copy link';
+    linkStatus.textContent = '';
+    removeLinkBtn.hidden = l.source !== 'browser';
+    if (typeof linkDialog.showModal === 'function') linkDialog.showModal();
+    else linkDialog.setAttribute('open', '');
+  };
+  openLinkA.addEventListener('click', () => setTimeout(() => linkDialog.close(), 0));
+  copyLinkBtn.addEventListener('click', async () => {
+    if (!currentLink) return;
+    const label = copyLinkBtn.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(currentLink.url);
+      copyLinkBtn.dataset.state = 'copied';
+      label.textContent = 'Copied';
+      linkStatus.textContent = 'Link copied. You can paste it anywhere.';
+    } catch {
+      // Clipboard blocked: select the address so the visitor can copy it by hand
+      const range = document.createRange();
+      range.selectNodeContents(linkUrlText);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      copyLinkBtn.dataset.state = 'selected';
+      label.textContent = 'Press Ctrl+C';
+      linkStatus.textContent = 'Copying was blocked. The link is selected: press Ctrl+C, or long-press it on a phone.';
+    }
+  });
+  removeLinkBtn.addEventListener('click', () => {
+    if (!currentLink || currentLink.source !== 'browser') return;
+    savedLinks = savedLinks.filter(x => !(x.name === currentLink.name && x.url === currentLink.url));
+    writeSaved(savedLinks);
+    linkOpener = addLinkBtn;
+    linkDialog.close();
+    renderLinks();
+  });
+  byId('link-dialog-close-btn').addEventListener('click', () => linkDialog.close());
+  linkDialog.addEventListener('click', e => { if (e.target === linkDialog) linkDialog.close(); });
+  linkDialog.addEventListener('close', () => {
+    linkDialog.dataset.link = '';
+    (linkOpener?.isConnected ? linkOpener : addLinkBtn).focus();
+  });
+
+  /* The "Add link" pop-up: name and URL */
+  const LINK_EXAMPLE = 'Enter a valid URL, like https://www.linkedin.com/in/your-name';
+  const checkLinkName = () => {
+    const v = linkName.value.trim();
+    if (!v) return 'Enter a name for the link, like LinkedIn.';
+    if (v.length > 40) return 'Keep the name to 40 characters or fewer.';
+    return true;
+  };
+  // Returns { url } or { error }. Adds https:// when the scheme is left out.
+  const cleanLinkUrl = () => {
+    let v = linkUrl.value.trim();
+    if (!v) return { error: 'Enter the URL of the link.' };
+    if (/\s/.test(v)) return { error: 'A URL can’t contain spaces.' };
+    if (!/^[a-z][a-z0-9+-]*:/i.test(v)) v = `https://${v}`;
+    let u;
+    try { u = new URL(v); } catch { return { error: LINK_EXAMPLE }; }
+    if (!/^https?:$/.test(u.protocol)) return { error: 'Only web links starting with https:// or http:// can be added.' };
+    if (!u.hostname.includes('.') || u.hostname.endsWith('.')) return { error: LINK_EXAMPLE };
+    if (allLinks().some(l => l.url.replace(/\/$/, '') === u.href.replace(/\/$/, ''))) return { error: 'This link is already in your list.' };
+    return { url: u.href };
+  };
+  const markLinkField = (el, err, msg) => {
+    el.setAttribute('aria-invalid', String(!!msg));
+    err.textContent = msg || '';
+  };
+  const openAddLink = () => {
+    addForm.reset();
+    markLinkField(linkName, linkNameErr, '');
+    markLinkField(linkUrl, linkUrlErr, '');
+    if (typeof addDialog.showModal === 'function') addDialog.showModal();
+    else addDialog.setAttribute('open', '');
+    linkName.focus();
+  };
+  addLinkBtn.addEventListener('click', openAddLink);
+  [byId('add-link-close-btn'), byId('add-link-cancel-btn')].forEach(b => b.addEventListener('click', () => addDialog.close()));
+  addDialog.addEventListener('click', e => { if (e.target === addDialog) addDialog.close(); });
+  addDialog.addEventListener('close', () => { if (!addDialog.dataset.added) addLinkBtn.focus(); delete addDialog.dataset.added; });
+  linkName.addEventListener('input', () => {
+    if (linkName.getAttribute('aria-invalid') === 'true') { const r = checkLinkName(); markLinkField(linkName, linkNameErr, r === true ? '' : r); }
+  });
+  linkUrl.addEventListener('input', () => {
+    if (linkUrl.getAttribute('aria-invalid') === 'true') markLinkField(linkUrl, linkUrlErr, cleanLinkUrl().error);
+  });
+  addForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const nameOk = checkLinkName();
+    const url = cleanLinkUrl();
+    markLinkField(linkName, linkNameErr, nameOk === true ? '' : nameOk);
+    markLinkField(linkUrl, linkUrlErr, url.error);
+    if (nameOk !== true) { linkName.focus(); return; }
+    if (url.error) { linkUrl.focus(); return; }
+    const entry = { name: linkName.value.trim(), url: url.url };
+    savedLinks.push(entry);
+    const stored = writeSaved(savedLinks);
+    linksNote.textContent = stored
+      ? 'Links added with “Add link” are kept in this browser.'
+      : 'This browser doesn’t allow saving, so links you add disappear when you leave the page.';
+    addDialog.dataset.added = 'true';
+    addDialog.close();
+    renderLinks();
+    const cards = [...linksList.querySelectorAll('[data-testid="link-card"]')];
+    cards[cards.length - 1]?.focus();
+  });
+
+  renderLinks();
+
   /* ---------- Contact form ---------- */
   const form = byId('contact-form');
   const status = byId('contact-status');
