@@ -477,7 +477,9 @@ When a visitor presses **Send message**:
 2. The message is sent to **FormSubmit**, which emails it to **gopireddy1426@gmail.com**.
 3. The email contains all the details in a table: name, subject, preferred reply, email or phone and best time to call, and the message.
 4. The email's **Reply-To** is the visitor's address, so pressing **Reply** in Gmail answers them directly.
-5. The visitor sees: *"Thanks, \<name\>! Your message has been sent to my inbox."* and the form clears.
+5. A pop-up says **Message sent successfully** (*"Thanks, \<name\>! Your message has reached my inbox."*), and the form clears. **OK** closes it.
+
+**Send never leaves the page and never opens an email app** (Gmail or any other).
 
 ### One-time activation (required)
 
@@ -487,19 +489,27 @@ FormSubmit needs the receiving address to be confirmed once:
 2. FormSubmit emails **gopireddy1426@gmail.com** an **Activate Form** link. Click it.
 3. From then on, every message is delivered to the inbox.
 
-### Fallback
+### If a message can't be sent
 
-If the message cannot be sent (form not activated yet, no internet, or the page is opened somewhere that blocks other sites, such as inside Claude), **Send** opens the visitor's own email app with my address, a subject and their message filled in. The page also shows **Open email app** and **Copy message** buttons. It never claims the message was sent unless FormSubmit confirms it.
+The visitor stays on the page, everything they typed is kept, **Send** is ready again, and a message under the form says why:
+
+| Cause | Message |
+|---|---|
+| No internet, or FormSubmit can't be reached | *Your message couldn't be sent. Check your internet connection and press Send again.* |
+| The form isn't activated yet (see above) | *Your message couldn't be sent yet: this contact form is still being switched on. Please try again a little later.* |
+| Any other refusal | *Your message couldn't be sent right now. Please press Send again in a minute.* |
+
+It only says "sent" when FormSubmit confirms it.
 
 ### Change the receiving email
 
-The form sends to the address shown in the contact details. To change it, edit this line in `index.html`:
+The form sends to the address shown in the contact details, which comes from `js/profile-data.js`:
 
-```html
-<dd id="contact-email-text" data-testid="contact-email-text">gopireddy1426@gmail.com</dd>
+```js
+"email": "gopireddy1426@gmail.com",      // js/profile-data.js
 ```
 
-Then repeat the one-time activation for the new address.
+Or change **Email** in **Menu → Edit portfolio** and publish. Then repeat the one-time activation for the new address.
 
 ---
 
@@ -613,9 +623,8 @@ Locator priority I follow: **id → data-testid → name → short CSS → XPath
 | Send button | `contact-submit-btn` | `disabled` until valid; `data-state` enabled/disabled/sending |
 | Send hint | `contact-submit-hint` | hidden when Send is enabled |
 | Clear button | `contact-reset-btn` | |
-| Form status | `contact-status` | `data-state`: `sending`, `success` (sent), `handoff` (email app), `error` |
-| Open email app | `contact-email-app-link` | shown on handoff |
-| Copy message | `contact-copy-message-btn` | shown on handoff |
+| Form status | `contact-status` | `data-state`: `sending`, `success` (sent), `error` (not sent, or fields to fix) |
+| Sent pop-up | `contact-sent-dialog` | `contact-sent-title` ("Message sent successfully"), `contact-sent-text`, `contact-sent-ok-btn` |
 
 ### Sample test: Selenium (Java, TestNG style page object)
 
@@ -751,6 +760,8 @@ test('pick tomorrow in the date wheel', async ({ page }) => {
 - Message counter updates and stops at 500
 - Switching Email ↔ Phone call shows the right fields and re-checks Send
 - Clear empties every field and disables Send
+- A sent message shows the **Message sent successfully** pop-up and clears the form; OK closes it
+- When sending fails (mock FormSubmit with `route.abort()`, a `"needs Activation"` answer, or a 500), the right error shows, the fields keep their text, Send is ready again, and no email app opens
 
 **Mobile number**
 - Letters, `.`, `-`, `+` and spaces are blocked

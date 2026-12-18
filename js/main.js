@@ -872,8 +872,8 @@
   const formatDate = v => parseLocal(v).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 
   /* Delivery: FormSubmit (formsubmit.co) emails each message to the address shown on the page, with
-     Reply-To set to the visitor, so a plain Reply in Gmail answers them. Pages hosted inside Claude cannot
-     reach other sites, so there (or if sending fails) Send opens the visitor's own email app instead. */
+     Reply-To set to the visitor, so a plain Reply in Gmail answers them. Send never leaves the page and
+     never opens an email app: it either shows "Message sent successfully" or says why it couldn't send. */
   const MAIL_ENDPOINT = to => `https://formsubmit.co/ajax/${encodeURIComponent(to)}`;
   const deliver = async (to, fieldsToSend) => {
     try {
@@ -881,14 +881,26 @@
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: new URLSearchParams(fieldsToSend),          // a simple form post: no CORS preflight
-        signal: AbortSignal.timeout(10000),
+        signal: AbortSignal.timeout(15000),
       });
       const data = await res.json().catch(() => ({}));
-      return res.ok && String(data.success) === 'true';
+      if (res.ok && String(data.success) === 'true') return { ok: true };
+      // FormSubmit answers "This form needs Activation" until the owner clicks the link in its first email
+      return { ok: false, reason: /activat/i.test(String(data.message || '')) ? 'activation' : 'rejected' };
     } catch {
-      return false;                                       // blocked, offline, timed out
+      return { ok: false, reason: 'network' };           // blocked, offline, timed out
     }
   };
+  // "Message sent successfully" pop-up
+  const sentDialog = byId('contact-sent-dialog');
+  const showSent = text => {
+    byId('contact-sent-text').textContent = text;
+    if (typeof sentDialog.showModal === 'function') sentDialog.showModal(); else sentDialog.setAttribute('open', '');
+    byId('contact-sent-ok-btn').focus();
+  };
+  byId('contact-sent-ok-btn').addEventListener('click', () => sentDialog.close());
+  sentDialog.addEventListener('click', e => { if (e.target === sentDialog) sentDialog.close(); });
+  sentDialog.addEventListener('close', () => fields.name.el.focus({ preventScroll: true }));
   let sending = false;
 
   form.addEventListener('submit', async e => {
@@ -909,78 +921,47 @@
     const first = sender.split(/\s+/)[0];
     const myEmail = byId('contact-email-text').textContent.trim();
     const topic = fields.subject.el.selectedOptions[0].text;
-    const lines = [`Name: ${sender}`, `Subject: ${topic}`];
     const mailFields = { Name: sender, Subject: topic };
     let replyLine;
     if (replyMode() === 'email') {
       const email = fields.email.el.value.trim();
-      lines.push(`Reply by email: ${email}`);
       Object.assign(mailFields, { 'Preferred reply': 'Email', Email: email, _replyto: email });
       replyLine = `I'll reply to you at ${email}.`;
     } else {
       const c = findCountry(countryValue.value);
       const phone = `${c.dial} ${phoneInput.value.trim()}`;
       const when = `${formatDate(dateInput.value)}, ${timeLabel('from')} to ${timeLabel('to')} (${timeZone})`;
-      lines.push(`Reply by phone: ${phone}`, `Best time to call: ${when}`);
       Object.assign(mailFields, { 'Preferred reply': 'Phone call', Phone: phone, 'Best time to call': when });
       replyLine = `I'll call you on ${phone} on ${formatDate(dateInput.value)} ` +
         `between ${timeLabel('from')} and ${timeLabel('to')} (${timeZone}).`;
     }
     const mailSubject = `${topic} from ${sender}`;
-    const body = `${lines.join('\n')}\n\n${message.value.trim()}`;
     Object.assign(mailFields, { Message: message.value.trim(), _subject: `Portfolio: ${mailSubject}`, _template: 'table', _captcha: 'false' });
 
-    // 1. Try to send it straight to the inbox
     sending = true;
     submitBtn.disabled = true;
     submitBtn.dataset.state = 'sending';
     submitBtn.textContent = 'Sending…';
     setStatus('sending', 'Sending your message…');
-    const sent = await deliver(myEmail, mailFields);
+    const result = await deliver(myEmail, mailFields);
     sending = false;
     submitBtn.textContent = 'Send message';
-    if (sent) {
+    if (result.ok) {
       form.reset();                                       // clears the fields; the thank-you is set after the reset has run
-      setTimeout(() => setStatus('success', `Thanks, ${first}! Your message has been sent to my inbox. ${replyLine}`), 0);
+      setTimeout(() => {
+        setStatus('success', `Thanks, ${first}! Your message has been sent. ${replyLine}`);
+        showSent(`Thanks, ${first}! Your message has reached my inbox. ${replyLine}`);
+      }, 0);
       return;
     }
 
-    // 2. Could not send from here: hand the message to the visitor's own email app
+    // Not sent: stay on the page, keep everything the visitor typed, and let them press Send again
     updateSend();
-
-    const mailLink = document.createElement('a');
-    mailLink.id = 'contact-email-app-link';
-    mailLink.dataset.testid = 'contact-email-app-link';
-    mailLink.className = 'btn small';
-    mailLink.href = `mailto:${myEmail}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(body)}`;
-    mailLink.target = '_blank';
-    mailLink.rel = 'noopener';
-    mailLink.textContent = 'Open email app';
-
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button';
-    copyBtn.id = 'contact-copy-message-btn';
-    copyBtn.dataset.testid = 'contact-copy-message-btn';
-    copyBtn.className = 'btn small';
-    copyBtn.textContent = 'Copy message';
-    copyBtn.addEventListener('click', async () => {
-      const text = `To: ${myEmail}\nSubject: ${mailSubject}\n\n${body}`;
-      try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied'; copyBtn.dataset.state = 'copied'; }
-      catch { copyBtn.textContent = 'Copy blocked: select the message and press Ctrl+C'; copyBtn.dataset.state = 'blocked'; }
-    });
-
-    setStatus('handoff', `Thanks, ${first}! Your email app should open with your message to ${myEmail} ready. ` +
-      `Press Send there to deliver it. ${replyLine}`);
-    const help = document.createElement('p');
-    help.className = 'status-help';
-    help.id = 'contact-status-help';
-    help.dataset.testid = 'contact-status-help';
-    help.textContent = `Nothing opened? Use Open email app, or copy the message and email it to ${myEmail}.`;
-    const row = document.createElement('div');
-    row.className = 'status-actions';
-    row.append(mailLink, copyBtn);
-    status.append(help, row);
-    mailLink.click();   // still inside the Send click, so the browser lets the email app open
+    setStatus('error', {
+      network: 'Your message couldn’t be sent. Check your internet connection and press Send again. Nothing you typed is lost.',
+      activation: 'Your message couldn’t be sent yet: this contact form is still being switched on. Please try again a little later. Nothing you typed is lost.',
+      rejected: 'Your message couldn’t be sent right now. Please press Send again in a minute. Nothing you typed is lost.',
+    }[result.reason]);
   });
 
   form.addEventListener('reset', () => {

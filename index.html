@@ -555,6 +555,16 @@
     </section>
   </main>
 
+  <!-- ========================= CONTACT: MESSAGE SENT ========================= -->
+  <dialog id="contact-sent-dialog" data-testid="contact-sent-dialog" class="sentdialog" aria-labelledby="contact-sent-title" aria-describedby="contact-sent-text">
+    <div class="sentbody">
+      <span class="senticon" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3 id="contact-sent-title" data-testid="contact-sent-title">Message sent successfully</h3>
+      <p id="contact-sent-text" data-testid="contact-sent-text"></p>
+      <button type="button" id="contact-sent-ok-btn" data-testid="contact-sent-ok-btn" class="btn solid">OK</button>
+    </div>
+  </dialog>
+
   <!-- ========================= PROJECT DIALOG ========================= -->
   <dialog id="project-dialog" data-testid="project-dialog" aria-labelledby="project-dialog-title" data-project="">
     <div class="dlg-head">
