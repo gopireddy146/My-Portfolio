@@ -10,31 +10,6 @@
   /* ---------- Footer year ---------- */
   byId('footer-year-text').textContent = String(new Date().getFullYear());
 
-  /* ---------- Mobile menu ---------- */
-  const menuBtn = byId('nav-menu-toggle-btn');
-  const menu = byId('nav-menu-list');
-  const setMenu = open => {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.dataset.state = open ? 'open' : 'closed';
-  };
-  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.dataset.state === 'open') { setMenu(false); menuBtn.focus(); }
-  });
-
-  /* ---------- Active nav link while scrolling (aria-current) ---------- */
-  const navLinks = all('#nav-menu-list a[data-section]');
-  const markActive = id => navLinks.forEach(a => {
-    if (a.dataset.section === id) a.setAttribute('aria-current', 'location');
-    else a.removeAttribute('aria-current');
-  });
-  const sectionSpy = new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) markActive(en.target.id); });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  all('main > section[id]').forEach(s => sectionSpy.observe(s));
-
   /* ---------- Back to top ---------- */
   const topBtn = byId('back-to-top-btn');
   const onScroll = () => { topBtn.dataset.state = window.scrollY > 600 ? 'visible' : 'hidden'; };
@@ -44,98 +19,6 @@
     window.scrollTo({ top: 0 });
     byId('nav-logo-link').focus({ preventScroll: true });
   });
-
-  /* ---------- Project filters ---------- */
-  const filterBtns = all('[data-testid="projects-filter-btn"]');
-  const cards = all('[data-testid="project-card"]');
-  const countText = byId('projects-count-text');
-  const applyFilter = filter => {
-    let shown = 0;
-    cards.forEach(card => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-    byId('projects-grid').dataset.filter = filter;
-    countText.textContent = `Showing ${shown} of ${cards.length} project${cards.length === 1 ? '' : 's'}`;
-  };
-  filterBtns.forEach(b => b.addEventListener('click', () => applyFilter(b.dataset.filter)));
-
-  /* ---------- Project details dialog ---------- */
-  const dialog = byId('project-dialog');
-  const dlgTitle = byId('project-dialog-title');
-  const dlgBody = byId('project-dialog-body');
-  let opener = null;
-  const openProject = (key, btn) => {
-    const tpl = byId(`details-${key}`);
-    const title = byId(`project-${key}-title`);
-    if (!tpl || !title) return;
-    dlgTitle.textContent = title.textContent;
-    dlgBody.replaceChildren(tpl.content.cloneNode(true));
-    dialog.dataset.project = key;
-    opener = btn;
-    if (typeof dialog.showModal === 'function') dialog.showModal();
-    else dialog.setAttribute('open', '');
-  };
-  const closeProject = () => {
-    if (dialog.open) dialog.close();
-  };
-  all('[data-testid="project-details-btn"]').forEach(btn =>
-    btn.addEventListener('click', () => openProject(btn.dataset.project, btn)));
-  byId('project-dialog-close-btn').addEventListener('click', closeProject);
-  dialog.addEventListener('click', e => { if (e.target === dialog) closeProject(); });
-  dialog.addEventListener('close', () => { dialog.dataset.project = ''; opener?.focus(); });
-
-  /* ---------- Code sample tabs ---------- */
-  const tabs = all('#snippet-tablist [role="tab"]');
-  const snippetCopy = byId('snippet-copy-btn');
-  const selectTab = tab => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      byId(t.getAttribute('aria-controls')).hidden = !on;
-    });
-    snippetCopy.dataset.copy = byId(tab.getAttribute('aria-controls')).querySelector('pre').id;
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', e => {
-      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!step) return;
-      e.preventDefault();
-      const next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      selectTab(next);
-    });
-  });
-
-  /* ---------- Copy buttons ---------- */
-  const flash = (btn, label, state) => {
-    btn.textContent = label;
-    btn.dataset.state = state;
-    clearTimeout(btn._t);
-    btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.dataset.state = 'idle'; }, 1800);
-  };
-  const selectText = el => {
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  };
-  all('button[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
-    const src = byId(btn.dataset.copy);
-    if (!src) return;
-    try {
-      await navigator.clipboard.writeText(src.innerText);
-      flash(btn, 'Copied', 'copied');
-    } catch {
-      selectText(src);
-      flash(btn, 'Press Ctrl+C', 'selected');
-    }
-  }));
 
   /* ---------- Links: each card opens a pop-up with "Open link" and "Copy link" ---------- */
   // Links for every visitor come from js/links.js; "Add link" keeps extra links in this browser.

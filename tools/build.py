@@ -26,6 +26,9 @@ Markdown extras:
     !!! example "Real-time example"      boxed notes (example, tip, warning, info, interview)
     [Download Postman](https://...){.dl}  a download button
 """
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from menu_html import header
 import html
 import json
 import re
@@ -74,19 +77,8 @@ def render_md(text):
     return body, md.toc_tokens
 
 
-NAV = [('About', 'index.html#about', 'about'), ('Skills', 'index.html#skills', 'skills'),
-       ('Experience', 'index.html#experience', 'experience'), ('Projects', 'index.html#projects', 'projects'),
-       ('Framework', 'index.html#framework', 'framework'), ('Locators', 'index.html#locators', 'locators'),
-       ('Courses', 'courses/', 'courses'), ('Languages', 'languages/', 'languages'), ('Notes', 'notes/', 'notes')]
-
-
 def page(*, title, desc, body, depth, active, search):
     p = '../' * depth
-    items = ''.join(
-        f'<li><a href="{p}{href}" id="nav-{key}-link" data-testid="nav-{key}-link"'
-        f'{" aria-current=\"page\"" if key == active else ""}>{label}</a></li>'
-        for label, href, key in NAV)
-    items += f'<li><a href="{p}index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" class="cta">Contact</a></li>'
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -104,22 +96,13 @@ def page(*, title, desc, body, depth, active, search):
 </head>
 <body id="page-body" data-testid="page-body" data-section="{active}">
   <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
-  <header id="site-header" data-testid="site-header" class="head">
-    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
-      <a href="{p}index.html" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, home">
-        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
-      </a>
-      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger" aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu"><span></span><span></span><span></span></button>
-      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed">{items}</ul>
-    </nav>
-  </header>
+{header(p, on_home=False, active=active)}
   <main id="main-content" data-testid="main-content">
 {body}
   </main>
   <footer id="site-footer" data-testid="site-footer" class="band dark foot">
     <div class="wrap footrow">
-      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 Gopi Reddy · Automation test engineer</p>
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 <span id="footer-name-text" data-testid="footer-name-text">Gopi Reddy</span> · Automation test engineer</p>
       <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
         <li><a href="{p}courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
         <li><a href="{p}notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
@@ -127,6 +110,8 @@ def page(*, title, desc, body, depth, active, search):
       </ul>
     </div>
   </footer>
+  <script src="{p}js/profile-data.js"></script>
+  <script src="{p}js/menu.js"></script>
   <script src="{p}js/payment-links.js"></script>
   <script src="{p}js/learn.js"></script>
 </body>

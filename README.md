@@ -1,7 +1,7 @@
 # Gopi Reddy — Automation Test Engineer Portfolio
 
 Personal portfolio of **Gopi Reddy**, automation test engineer (SDET).
-It shows my skills, experience, test-automation projects and framework design, and has a working contact form.
+The home page is a short brief (name, role, summary, key skills, selected projects). Everything else opens from the **Menu**: about, skills, experience, projects, contact, a **resume builder**, courses, languages, notes, media and links. All the portfolio content can be **edited on the site** and **published** to the live site.
 
 The site is also built as a **practice target for test automation**: every element has a stable `id` and `data-testid`, so you can point Selenium or Playwright at it and write real tests.
 
@@ -14,21 +14,24 @@ The site is also built as a **practice target for test automation**: every eleme
 ## Contents
 
 1. [What's on the site](#whats-on-the-site)
-2. [Tech stack](#tech-stack)
-3. [Project structure](#project-structure)
-4. [Run it locally](#run-it-locally)
-5. [Deploy to GitHub Pages](#deploy-to-github-pages)
-6. [Courses, Languages and Notes](#courses-languages-and-notes)
-7. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
-8. [Links: Find me online](#links-find-me-online)
-9. [Media: photos and videos](#media-photos-and-videos)
-10. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-11. [Form rules (validation)](#form-rules-validation)
-12. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-13. [Test scenarios to practise](#test-scenarios-to-practise)
-14. [Customising the content](#customising-the-content)
-15. [Accessibility and browser support](#accessibility-and-browser-support)
-16. [Author](#author)
+2. [Home page and menu](#home-page-and-menu)
+3. [Editing your portfolio](#editing-your-portfolio)
+4. [Resume builder](#resume-builder)
+5. [Tech stack](#tech-stack)
+6. [Project structure](#project-structure)
+7. [Run it locally](#run-it-locally)
+8. [Deploy to GitHub Pages](#deploy-to-github-pages)
+9. [Courses, Languages and Notes](#courses-languages-and-notes)
+10. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
+11. [Links: Find me online](#links-find-me-online)
+12. [Media: photos and videos](#media-photos-and-videos)
+13. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+14. [Form rules (validation)](#form-rules-validation)
+15. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+16. [Test scenarios to practise](#test-scenarios-to-practise)
+17. [Customising the content](#customising-the-content)
+18. [Accessibility and browser support](#accessibility-and-browser-support)
+19. [Author](#author)
 
 ---
 
@@ -36,21 +39,111 @@ The site is also built as a **practice target for test automation**: every eleme
 
 | Section | What it shows |
 |---|---|
-| **Home** | My name, role (Automation test engineer · SDET), a short summary, core stack, photo, a CI pipeline and a terminal test run |
-| **About** | How I moved from manual testing to automation, testing types I cover, and my process from story to green build |
-| **Skills** | UI automation, languages, frameworks and patterns, API testing, CI/CD, reporting and process |
-| **Experience** | Timeline of roles and what I delivered in each |
-| **Projects** | Test suites I've built, with filters (All, Web UI, API, Mobile, CI/CD), a live count and a details pop-up for each project |
-| **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
-| **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
+| **Home** (the brief) | Photo, name, role, a short description, key skills, **Contact me** and **View my projects**, and the first three projects |
+| **About** (`#about`) | About text, testing I cover, roles I'm open to |
+| **Skills** (`#skills`) | Skill groups (UI automation, languages, API testing, CI/CD…) |
+| **Experience** (`#experience`) | Jobs, newest first, with what I did in each |
+| **Projects** (`#projects`) | Test suites I've built, with filters by type, a live count and a details pop-up |
+| **Resume builder** (`resume/`) | ATS-friendly testing resume templates for freshers and experienced testers, a resume check, job-description match and PDF download |
+| **Edit portfolio** (`#edit`) | Change every detail above and publish it to the live site |
 | **Links** (`#links`) | "Find me online": my profile links (LinkedIn, GitHub, YouTube, Facebook…). Clicking a link opens a pop-up with **Open link** and **Copy link**. An **Add link** button adds more |
 | **Media** (`#media`) | Photos and videos in a grid with All / Photos / Videos filters. Clicking one opens a full-screen viewer: previous and next (buttons, arrow keys, swipe, scroll wheel, thumbnail strip), **Download** in the original quality, **Share**, **Full screen**, **Edit**, **Delete**, and for videos the site's own player with a ⋮ menu (Download, Playback speed, Mini player). An **Add media** button adds files in full quality |
-| **Contact** | Contact details and a contact form that emails the message to me |
+| **Contact** (`#contact`) | Contact details and a contact form that emails the message to me |
 | **Courses** (`courses/`) | Free courses from zero to job-ready. **Manual Testing: Beginner to Advanced** is live (22 modules); **Selenium with Java** and **Playwright with TypeScript** are being written |
 | **Languages** (`languages/`) | Java, TypeScript, JavaScript and Python taught for testers (being written) |
 | **Notes** (`notes/`) | Study notes for sale: the index of each is free to read; the full notes unlock for a "Read online" or "Read + download" price |
 
-Other features: sticky navigation that highlights the current section, mobile menu, back-to-top button, light and dark themes (follows the device setting).
+Each menu item opens its own page (view); nothing else is on screen until you open it. Other features: back-to-top button, light and dark themes (follows the device setting).
+
+
+## Home page and menu
+
+The home page is only the brief: **photo, name, role, short description, key skills**, the **Contact me** and **View my projects** buttons, and the first three projects with **See all projects**.
+
+Everything else is in the **Menu** (top right on every page, also on the course, notes and resume pages). It opens a side panel:
+
+| Group | Items |
+|---|---|
+| Portfolio | Home, About, Skills, Experience, Projects, Contact |
+| Career | Resume builder |
+| Learn | Courses, Languages, Notes |
+| More | Media, Links |
+| | Edit portfolio |
+
+Each item opens one page at a time; the address shows it (`#about`, `#skills` …), so the browser's Back button and shared links work. The current page is marked in the menu (`aria-current="page"`). A tap outside the panel, ✕, Esc or choosing an item closes it. On a computer the header also has a **Contact me** button.
+
+---
+
+## Editing your portfolio
+
+Open **Menu → Edit portfolio**.
+
+**Your details** (one form): photo, name, role, short description (home page), key skills, email, phone, location, LinkedIn, GitHub, about heading and text, testing you cover, roles you're open to. **Save changes** turns on only when something changed and every field is valid (name of at least 2 letters, a valid email, a phone with 7 to 15 digits, web addresses that start with `https://`, added for you if missing). **Undo edits in this form** puts the saved values back. **Change photo** takes a JPG, PNG or WebP photo; it is resized to at most 1200 px for the page. **Use the published photo** undoes it.
+
+**Skills, experience and projects:** switch on **Show edit buttons on the pages**, then open the page from the menu (or the *Edit skills / experience / projects* links). An "Editing is on" bar shows at the top.
+
+| Page | What you can do |
+|---|---|
+| Skills | Add a skill to a group (several at once with commas; blank and duplicates are refused), delete a skill with × (**Undo** in the message at the bottom), **Add a skill group**, rename a group (pencil), delete a group (bin, press twice) |
+| Experience | **Add a job** (title, company, from, to or *I work here now*, points one per line), **Edit**, **Delete** (press twice). Jobs are sorted newest first |
+| Projects | **Add a project** (name, type, short description, tools, goal, what you tested, how), **Edit**, **Delete** (press twice). New projects go first, so they show on the home page |
+
+Every change shows at once everywhere (home page, menu pages, header and footer name, page titles) **in this browser**, and is kept after a reload.
+
+### Publish: show the changes to everyone
+
+The **Publish** box says whether you have unpublished changes.
+
+- **Publish to the live site** saves `js/profile-data.js` (and a new photo as `img/profile-<date>.jpg`) to your GitHub repository through the GitHub API. GitHub Pages updates the live site about a minute later.
+- It needs a **fine-grained personal access token** that can only write to this repository. Under *GitHub connection*:
+  1. Open GitHub → **Settings → Developer settings → Fine-grained tokens → Generate new token**.
+  2. **Repository access:** *Only select repositories* → `My-Portfolio`.
+  3. **Permissions → Repository permissions → Contents: Read and write**. Generate it and paste it into **Access token**.
+  4. Repository (`gopireddy146/My-Portfolio`) and branch (`main`) are filled in for you.
+- The token stays in this browser only: for this tab, or on this device if you tick **Remember the token on this device**. **Forget the token** removes it. Never put the token in a file, a commit or a message.
+- Clear messages for a wrong or expired token (401), a token without write access (403), a wrong repository or branch (404), and network problems.
+- **Download the data file** is the manual way: it downloads `profile-data.js` (and the new photo). Upload them on GitHub into `js/` and `img/` and commit.
+- **Discard my changes** (press twice) goes back to what is published.
+
+Visitors never see your unpublished changes. Anyone can open Edit portfolio, but their changes stay in their own browser: only someone with a token for the repository can publish.
+
+You can also edit `js/profile-data.js` directly on GitHub; the site reads it on every visit.
+
+---
+
+## Resume builder
+
+**Menu → Resume builder** (`resume/`). Resumes are saved in your browser; download a PDF to keep or send one.
+
+### How the templates were designed
+
+They follow what recruiters and applicant tracking systems (ATS) look for:
+
+- **One column, standard headings, no tables, text boxes, photos, icons or graphics.** Parsers read text in order, and columns and tables can scramble it ([Jobscan](https://www.jobscan.co/blog/resume-tables-columns-ats/)).
+- **Nothing in page headers or footers**; the contact line is plain text in the page body.
+- **A common font** (Arial, Calibri, Georgia, Times New Roman) at 10.5 pt, one font per resume.
+- **The first look is short.** Recruiters spent about 7.4 seconds on the first scan in the [Ladders eye-tracking study](https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-74-seconds/541582/), mostly on titles, companies, dates and education, so those are easy to find.
+- **Length:** one page for freshers, at most two for experienced testers.
+
+| Template | For | Section order |
+|---|---|---|
+| Fresher · Skills first | Beginner: course, internship or training | Summary, Skills, Projects, Internship, Education, Certifications, Achievements, Languages |
+| Fresher · Projects first | Beginner: hands-on testing projects | Summary, Projects, Skills, Education, Certifications, Internship, Achievements, Languages |
+| Career switcher | Beginner: moving into testing from another job | Summary, Skills, Training and certifications, Projects, Previous experience, Education, Languages |
+| Experienced · Classic | 1 to 5 years | Summary, Skills, Experience, Projects, Certifications, Education, Achievements, Languages |
+| Automation / SDET | Automation engineers | Summary, Technical skills, Experience, Key projects, Certifications, Education, Achievements |
+| Senior / Test lead | 5+ years, leading testers | Summary, Key achievements, Experience, Core skills, Certifications, Education, Languages |
+
+### Using it
+
+1. **Create a resume** → filter **All / Beginner (fresher) / Experienced** → **Use this template**. Your name, email, phone, location and links come from your portfolio; the rest is **sample content to replace**.
+2. Fill in the form: personal details, summary, skills, experience, projects, education, certifications, achievements, languages. Required sections are marked. Add, remove (press twice) and move items up and down.
+3. **Preview** shows the A4 resume as it will print, with a dashed line where each page starts and "about N pages".
+4. **Check** scores the resume (out of 100) and lists what to fix: contact details, a professional email, the job title, LinkedIn, summary length (25 to 90 words), at least 8 skills, testing keywords, projects/education/certification for freshers, dates and points for each job, numbers in your points, points that start with a verb, overlong points, clichés, length, and sample text left in.
+5. **Match a job description:** paste a job post to see which of its testing skills your resume mentions and which are missing. Add a missing skill only if you really have it.
+6. **Download PDF** opens the print window with only the resume on A4; choose **Save as PDF**. The PDF has real text (ATS can read it) and the file name is your name and title.
+7. **Copy as text** copies a plain-text version for job-portal forms. **Fill from my portfolio** (press twice) replaces details, summary, skills, experience and projects with your portfolio's.
+8. **My resumes:** open, **Duplicate** and **Delete** (press twice); rename a resume in the editor. Switching the template keeps everything you typed.
 
 ---
 
@@ -62,6 +155,8 @@ Other features: sticky navigation that highlights the current section, mobile me
 - **Courses and lessons:** written in Markdown, turned into static pages by `tools/build.py` (Python, with the `markdown` and `pygments` packages)
 - **Notes payments:** [Instamojo](https://www.instamojo.com) payment links
 - **Media added in the browser:** kept in IndexedDB (the browser's own storage), as the original file
+- **Editing and publishing:** edits kept in localStorage; publishing uses the [GitHub REST API](https://docs.github.com/en/rest/repos/contents) with a fine-grained token
+- **Resumes:** saved in localStorage; PDF through the browser's own print to PDF
 - **Hosting:** GitHub Pages (free)
 
 ---
@@ -70,7 +165,8 @@ Other features: sticky navigation that highlights the current section, mobile me
 
 ```
 My-Portfolio/
-├── index.html                 The portfolio page (all sections)
+├── index.html                 The portfolio: the brief home page and every menu page (views)
+├── resume/index.html          The resume builder
 ├── courses/                   Built pages: course list, each course, each module   (generated)
 ├── languages/                 Built pages: language list                           (generated)
 ├── notes/                     Built pages: notes list and one page per notes       (generated)
@@ -80,21 +176,30 @@ My-Portfolio/
 │   ├── languages.json         Language list
 │   └── notes.json             Notes: prices, index, what's inside, status
 ├── tools/
-│   └── build.py               Turns content/ into the courses/, languages/ and notes/ pages
+│   ├── build.py               Turns content/ into the courses/, languages/ and notes/ pages
+│   ├── menu_html.py           The header and Menu used by every page
+│   └── resume_page.py         Writes resume/index.html
 ├── css/
 │   ├── style.css              Portfolio styles, light/dark theme, responsive layout
 │   ├── learn.css              Courses, lessons and notes styles
+│   ├── resume.css             Resume builder and the printed resume
 │   └── code.css               Code colours                                         (generated)
 ├── js/
-│   ├── main.js                Portfolio: menu, filters, dialog, tabs, contact form
-│   ├── learn.js               Courses and notes: menu, copy buttons, filters, unlock pop-up
+│   ├── profile-data.js        Your portfolio content: name, role, photo, skills, experience, projects …
+│   ├── portfolio.js           Home page, menu pages, editing and publishing
+│   ├── menu.js                The Menu panel (every page)
+│   ├── main.js                Links section, contact form, back-to-top
+│   ├── resume-templates.js    Resume templates, sample content, testing keywords
+│   ├── resume.js              Resume builder
+│   ├── learn.js               Courses and notes: copy buttons, filters, unlock pop-up
 │   ├── payment-links.js       Instamojo links for each notes (edit this to start selling)
 │   ├── links.js               The links shown to everyone in "Find me online"
 │   ├── media.js               Media: grid, viewer, download, share, full screen, mini player, Add media
 │   └── media-items.js         The photos and videos shown to everyone in Media
 ├── media/                     Photo and video files shown to everyone (listed in js/media-items.js)
 ├── img/
-│   └── gopi-portrait.jpg      Photo in the hero section (also the first item in Media)
+│   ├── gopi-portrait.jpg      Photo on the home page (also the first item in Media)
+│   └── profile-<date>.jpg     A photo published from Edit portfolio
 └── README.md
 ```
 
@@ -470,13 +575,25 @@ Locator priority I follow: **id → data-testid → name → short CSS → XPath
 
 | Element | id / data-testid | Notes |
 |---|---|---|
-| Mobile menu button | `nav-menu-toggle-btn` | `aria-expanded` true/false |
-| Nav link (Projects) | `nav-projects-link` | `aria-current="location"` on the visible section |
-| Project filter (API) | `projects-filter-api-btn` | `aria-pressed` |
+| Menu button | `nav-menu-toggle-btn` | `aria-expanded` true/false; opens `site-menu-dialog` |
+| Menu link (Projects) | `nav-projects-link` | `data-view`; `aria-current="page"` on the open page; also `nav-home-link`, `nav-resume-link`, `nav-edit-link` … |
+| Menu close | `site-menu-close-btn` | |
+| A page (view) | `section[data-view="projects"]` | only the open one is not `hidden` |
+| Home: name, role, description | `hero-name-title`, `hero-role-value`, `hero-summary-text` | key skills: `hero-stack-item` |
+| Home project card | `home-project-card` | `data-project` |
+| Project filter | `projects-filter-btn` | `data-filter` (`all`, `web-ui`, `api` …), `aria-pressed` |
 | Project card (any) | `project-card` | `data-project`, `data-category` |
 | Project count | `projects-count-text` | e.g. "Showing 5 of 5 projects" |
-| Project details button | `project-<key>-details-btn` | opens `project-dialog` |
-| Code sample tab | `snippet-java-tab`, `snippet-playwright-tab` | `aria-selected` |
+| Project details button | `project-details-btn` | opens `project-dialog` |
+| Edit mode switch | `edit-mode-checkbox` | bar: `edit-mode-bar`, `edit-mode-off-btn` |
+| Skills editing | `skill-add-input`, `skill-add-btn`, `skill-add-error`, `skill-delete-btn`, `skills-add-group-btn`, `skill-group-rename-btn`, `skill-group-delete-btn` | `data-group`, `data-skill`, `data-state` |
+| Job / project editing | `experience-add-btn`, `experience-edit-btn`, `experience-delete-btn`, `job-dialog` (`job-title-input` …); `projects-add-btn`, `project-edit-btn`, `project-delete-btn`, `project-edit-dialog` (`project-name-input` …) | delete buttons: `data-state` idle/confirm |
+| Profile form | `profile-form`, `profile-name-input` … `profile-open-to-input`, `profile-photo-input`, `profile-save-btn`, `profile-undo-btn`, `profile-status` | errors: `profile-<field>-error` |
+| Publish | `publish-card` (`data-state` clean/dirty/waiting), `publish-btn`, `publish-download-btn`, `publish-discard-btn`, `publish-status`, `github-repo-input`, `github-branch-input`, `github-token-input`, `github-remember-checkbox` | |
+| Undo message | `edit-toast`, `edit-toast-text`, `edit-toast-undo-btn` | |
+| Resume builder | `resume-new-link`, `resume-filter-btn` (`data-filter`), `resume-template-card` (`data-template`, `data-level`), `resume-template-use-btn`, `resume-card`, `resume-open-link`, `resume-duplicate-btn`, `resume-delete-btn` | |
+| Resume editor | `resume-name-input`, `resume-template-select`, `resume-fill-btn`, `resume-copy-btn`, `resume-pdf-btn`, `resume-pane-btn` (`data-pane`), form fields `rf-personal-name`, `rf-summary`, `rf-experience-0-role` …, `rf-add-experience-btn`, `rf-remove-btn`, `rf-up-btn`, `rf-down-btn` | |
+| Resume preview and check | `resume-paper`, `resume-pages-text` (`data-pages`), `resume-score-text`, `resume-check-item` (`data-check`, `data-state` pass/fail), `resume-jd-input`, `resume-match-text` (`data-percent`), `resume-match-found-item`, `resume-match-missing-item` | |
 | Full name | `contact-name-input` | error: `contact-name-error` |
 | Subject | `contact-subject-select` | values: `job`, `freelance`, `framework`, `other` |
 | Reply by email / phone | `contact-reply-email-radio`, `contact-reply-phone-radio` | |
@@ -674,24 +791,44 @@ test('pick tomorrow in the date wheel', async ({ page }) => {
 - Added, edited and deleted items stay that way after a reload
 - Opening `#media-gopi-portrait` opens the viewer on that photo
 
-**Other sections**
-- Project filters show the right cards and count
-- Project dialog opens, shows the right project, closes with ✕, Esc and backdrop click
-- Code tabs switch with click and arrow keys; Copy buttons copy the code
-- Mobile menu opens/closes and highlights the current section
+**Home page and menu**
+- The home page shows only the brief; About, Skills … are hidden until opened from the Menu
+- Each menu item opens only its page, updates the address and title, marks the item, and closes the menu; Back returns to the previous page
+- An unknown address (`#nope`) shows the home page; Contact me opens the contact page
+- Project filters show the right cards and count; the details pop-up closes with ✕, Esc and backdrop click
+
+**Editing and publishing**
+- Save is off until something changes; blank name, `gopi@` and a 5-digit phone show the right errors
+- A saved name shows on the home page, header, footer and page title; another browser still shows the published name
+- Skills: blank and duplicate skills are refused; Undo brings back a deleted skill; a group needs a unique name
+- Jobs: required fields; an end before the start is refused; *I work here now* turns off **To**; the current job goes first
+- A new project appears first, also on the home page, whatever filter was on
+- Publish without a token opens the GitHub settings; 401 and 403 show their messages (mock the API with `page.route('https://api.github.com/**', …)`)
+- A successful publish sends two PUTs (photo, then `js/profile-data.js` with the file's `sha`) with `Authorization: Bearer …`, and the token is not kept unless *Remember* is ticked
+- Discard (press twice) goes back to the published content
+
+**Resume builder**
+- Filters: All 6, Beginner 3, Experienced 3
+- Typing updates the preview; phone, email and URL are checked when you leave the field
+- `coolboy123@gmail.com` fails the email check; `gopireddy1426@gmail.com` passes
+- The preview's page count equals the downloaded PDF's (`pdfinfo`), and the PDF text is extractable (`pdftotext`) with no menu or buttons in it
+- A job description with Selenium, Jenkins and Kubernetes shows which are found and which are missing, with the right percentage
+- Switching the template keeps the details and changes the section order
+- Duplicate, Delete (press twice), rename and reload all keep the list right
 
 ---
 
 ## Customising the content
 
-These parts are **sample content** and should be replaced with real details in `index.html`:
+Everything on the portfolio pages (name, role, description, photo, skills, experience, projects, contact details) is edited on the site: **Menu → Edit portfolio**, then **Publish** (see [Editing your portfolio](#editing-your-portfolio)). The data lives in `js/profile-data.js`.
 
-- **Experience** timeline (roles, companies, dates, bullet points)
-- **Projects** cards and their details (the `<template id="details-…">` blocks)
-- **LinkedIn** and **GitHub** links in the Contact section and footer (currently placeholders `linkedin.com/in/your-profile` and `github.com/your-username`)
+Still to replace:
+
+- **Experience** and **projects** that came with the site are samples: replace them with your own on the site
+- Your **LinkedIn** URL (Edit portfolio → LinkedIn URL)
 - The **index of each existing notes** in `content/notes.json`: currently a section-level outline; replace it with the exact topic list from each PDF
-- The note *"Sample content: the experience and project details are placeholders…"* under the hero (delete it once real details are in)
-- Photo: replace `img/gopi-portrait.jpg` (keep the same name, or update the `src` in the hero)
+
+The header and Menu for every page are in `tools/menu_html.py`; after changing them, run `python tools/build.py` and `python tools/resume_page.py` (the portfolio page's header is the same markup).
 
 Colours, fonts and spacing are set at the top of `css/style.css` (`:root` variables).
 

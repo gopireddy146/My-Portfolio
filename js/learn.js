@@ -1,24 +1,11 @@
 /* ============================================================
-   Learn section behaviour: menu, copy buttons on code, notes
+   Learn section behaviour: copy buttons on code, notes
    filters and the unlock dialog. Elements are found by id or
    data-testid, the same locators a test would use.
    ============================================================ */
 {
   const byId = id => document.getElementById(id);
   const all = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-  /* ---------- Mobile menu ---------- */
-  const menuBtn = byId('nav-menu-toggle-btn');
-  const menu = byId('nav-menu-list');
-  const setMenu = open => {
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.dataset.state = open ? 'open' : 'closed';
-  };
-  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.dataset.state === 'open') { setMenu(false); menuBtn.focus(); }
-  });
 
   /* ---------- Module list: closed by default on small screens ---------- */
   const modules = byId('lesson-modules');

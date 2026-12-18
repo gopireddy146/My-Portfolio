@@ -2,7 +2,7 @@
 <!--
   Automation-ready portfolio
   ===========================
-  Locator rules used on every element (see LOCATORS.md):
+  Locator rules used on every element (see README.md):
     1. Unique element   -> id and data-testid are the same value.
     2. Repeated element -> data-testid is shared (e.g. "project-card"),
                            id is unique, and a data-* key identifies it (data-project, data-skill ...).
@@ -16,8 +16,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Automation tester portfolio</title>
-  <meta name="claude:search" content="A personal portfolio website for an automation test engineer, covering skills, experience, test automation projects, framework design and a contact form. Every element carries stable ids and data-testid attributes so the site itself can be automated with Selenium or Playwright, and a locator guide lists them. Clean steel-grey and white layout with black bands and red accents; a portrait photo in the hero beside a terminal test run.">
+  <title>Gopi Reddy · Automation test engineer</title>
+  <meta name="claude:search" content="Portfolio of an automation test engineer: a brief home page with name, role, summary, key skills and selected projects, and a menu that opens about, skills, experience, projects, media, links, contact, a resume builder, courses and notes. Everything can be edited on the site and published to GitHub.">
   <meta name="description" content="Automation test engineer portfolio: Selenium, Playwright, Java, TestNG, REST Assured, Jenkins.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,614 +28,131 @@
 
   <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
 
-  <!-- ========================= HEADER / NAVIGATION ========================= -->
   <header id="site-header" data-testid="site-header" class="head">
     <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
-      <a href="#home" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Gopi Reddy, back to top">
+      <a href="#home" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Home">
         <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
       </a>
-
-      <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="burger"
-              aria-expanded="false" aria-controls="nav-menu-list" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-
-      <ul id="nav-menu-list" data-testid="nav-menu-list" class="menu" data-state="closed">
-        <li><a href="#about"      id="nav-about-link"      data-testid="nav-about-link"      data-section="about">About</a></li>
-        <li><a href="#skills"     id="nav-skills-link"     data-testid="nav-skills-link"     data-section="skills">Skills</a></li>
-        <li><a href="#experience" id="nav-experience-link" data-testid="nav-experience-link" data-section="experience">Experience</a></li>
-        <li><a href="#projects"   id="nav-projects-link"   data-testid="nav-projects-link"   data-section="projects">Projects</a></li>
-        <li><a href="#framework"  id="nav-framework-link"  data-testid="nav-framework-link"  data-section="framework">Framework</a></li>
-        <li><a href="#locators"   id="nav-locators-link"   data-testid="nav-locators-link"   data-section="locators">Locators</a></li>
-        <li><a href="courses/"    id="nav-courses-link"    data-testid="nav-courses-link">Courses</a></li>
-        <li><a href="languages/"  id="nav-languages-link"  data-testid="nav-languages-link">Languages</a></li>
-        <li><a href="notes/"      id="nav-notes-link"      data-testid="nav-notes-link">Notes</a></li>
-        <li><a href="#media"      id="nav-media-link"      data-testid="nav-media-link"      data-section="media">Media</a></li>
-        <li><a href="#links"      id="nav-links-link"      data-testid="nav-links-link"      data-section="links">Links</a></li>
-        <li><a href="#contact"    id="nav-contact-link"    data-testid="nav-contact-link"    data-section="contact" class="cta">Contact</a></li>
-      </ul>
+      <div class="navright">
+        <a href="#contact" id="nav-contact-btn" data-testid="nav-contact-btn" class="btn solid navcta">Contact me</a>
+        <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="menubtn"
+                aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu-dialog">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mlabel">Menu</span>
+        </button>
+      </div>
     </nav>
   </header>
+  <dialog id="site-menu-dialog" data-testid="site-menu-dialog" class="drawer" aria-labelledby="site-menu-title">
+    <div class="drawerhead">
+      <p id="site-menu-title" data-testid="site-menu-title" class="drawertitle">Menu</p>
+      <button type="button" id="site-menu-close-btn" data-testid="site-menu-close-btn" class="x" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav id="site-menu-nav" data-testid="site-menu-nav" aria-label="Site"><p class="mgroup" id="menu-group-portfolio-text">Portfolio</p><ul class="mlist" aria-labelledby="menu-group-portfolio-text"><li><a href="#home" id="nav-home-link" data-testid="nav-home-link" data-view="home">Home</a></li><li><a href="#about" id="nav-about-link" data-testid="nav-about-link" data-view="about">About</a></li><li><a href="#skills" id="nav-skills-link" data-testid="nav-skills-link" data-view="skills">Skills</a></li><li><a href="#experience" id="nav-experience-link" data-testid="nav-experience-link" data-view="experience">Experience</a></li><li><a href="#projects" id="nav-projects-link" data-testid="nav-projects-link" data-view="projects">Projects</a></li><li><a href="#contact" id="nav-contact-link" data-testid="nav-contact-link" data-view="contact">Contact</a></li></ul><p class="mgroup" id="menu-group-career-text">Career</p><ul class="mlist" aria-labelledby="menu-group-career-text"><li><a href="resume/" id="nav-resume-link" data-testid="nav-resume-link" data-view="resume">Resume builder</a></li></ul><p class="mgroup" id="menu-group-learn-text">Learn</p><ul class="mlist" aria-labelledby="menu-group-learn-text"><li><a href="courses/" id="nav-courses-link" data-testid="nav-courses-link" data-view="courses">Courses</a></li><li><a href="languages/" id="nav-languages-link" data-testid="nav-languages-link" data-view="languages">Languages</a></li><li><a href="notes/" id="nav-notes-link" data-testid="nav-notes-link" data-view="notes">Notes</a></li></ul><p class="mgroup" id="menu-group-more-text">More</p><ul class="mlist" aria-labelledby="menu-group-more-text"><li><a href="#media" id="nav-media-link" data-testid="nav-media-link" data-view="media">Media</a></li><li><a href="#links" id="nav-links-link" data-testid="nav-links-link" data-view="links">Links</a></li></ul><ul class="mlist medit"><li><a href="#edit" id="nav-edit-link" data-testid="nav-edit-link" data-view="edit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Edit portfolio</a></li></ul></nav>
+  </dialog>
+
+  <div id="edit-mode-bar" data-testid="edit-mode-bar" class="editbar" hidden>
+    <div class="wrap editbarrow">
+      <p id="edit-mode-text" data-testid="edit-mode-text"><b>Editing is on.</b> <span id="edit-mode-state-text" data-testid="edit-mode-state-text">Changes are saved in this browser.</span></p>
+      <div class="editbarbtns">
+        <a href="#edit" id="edit-mode-publish-link" data-testid="edit-mode-publish-link" class="textbtn">Publish</a>
+        <button type="button" id="edit-mode-off-btn" data-testid="edit-mode-off-btn" class="textbtn">Turn off editing</button>
+      </div>
+    </div>
+  </div>
 
   <main id="main-content" data-testid="main-content">
 
-    <!-- ========================= HERO ========================= -->
-    <section id="home" data-testid="hero-section" class="band hero" aria-labelledby="hero-name-title">
+    <!-- ========================= HOME: the brief ========================= -->
+    <!-- Every view below is filled from js/profile-data.js (plus this browser's unpublished edits) by js/portfolio.js.
+         Only the view named in the address (#about, #projects ...) is shown; the home view shows when there is none. -->
+    <section id="home" data-view="home" data-testid="hero-section" class="view band hero" aria-labelledby="hero-name-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1 id="hero-name-title" data-testid="hero-name-title">Gopi Reddy</h1>
-          <p id="hero-role-text" data-testid="hero-role-text" class="role"><span class="pulse" aria-hidden="true"></span>Automation test engineer <span class="sep">·</span> <span class="acc">SDET</span></p>
-          <p id="hero-summary-text" data-testid="hero-summary-text" class="lead">
-            I design test automation frameworks for web and API applications with Selenium, Java, TestNG and REST Assured,
-            run them in Jenkins on every build, and report defects the team can act on the same day.
-          </p>
+          <p id="hero-role-text" data-testid="hero-role-text" class="role"><span class="pulse" aria-hidden="true"></span><span id="hero-role-value" data-testid="hero-role-value">Automation test engineer · SDET</span></p>
+          <p id="hero-summary-text" data-testid="hero-summary-text" class="lead"></p>
           <div class="actions">
-            <a href="#projects" id="hero-projects-link" data-testid="hero-projects-link" class="btn solid">View my projects</a>
-            <a href="#contact"  id="hero-contact-link"  data-testid="hero-contact-link"  class="btn line">Contact me</a>
+            <a href="#contact"  id="hero-contact-link"  data-testid="hero-contact-link"  class="btn solid">Contact me</a>
+            <a href="#projects" id="hero-projects-link" data-testid="hero-projects-link" class="btn line">View my projects</a>
+            <a href="#edit" id="hero-edit-link" data-testid="hero-edit-link" class="btn line edit-only"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Edit profile</span></a>
           </div>
-          <ul id="hero-stack-list" data-testid="hero-stack-list" class="stackline" aria-label="Core stack">
-            <li data-testid="hero-stack-item" data-skill="selenium">Selenium</li>
-            <li data-testid="hero-stack-item" data-skill="java">Java</li>
-            <li data-testid="hero-stack-item" data-skill="testng">TestNG</li>
-            <li data-testid="hero-stack-item" data-skill="playwright">Playwright</li>
-            <li data-testid="hero-stack-item" data-skill="rest-assured">REST Assured</li>
-            <li data-testid="hero-stack-item" data-skill="jenkins">Jenkins</li>
-          </ul>
-          <p id="hero-sample-note" data-testid="hero-sample-note" class="note">Sample content: the experience and project details are placeholders to replace with your own.</p>
+          <ul id="hero-stack-list" data-testid="hero-stack-list" class="stackline" aria-label="Key skills"></ul>
         </div>
-
-        <!-- Hero picture: a portrait photo, the CI pipeline and the test run in a terminal -->
-        <figure id="hero-visual" data-testid="hero-visual" class="rig" aria-label="Photo of Gopi Reddy, a CI pipeline and test results in a terminal">
-          <div class="pipe" aria-hidden="true">
-            <span class="ok">Checkout</span><i></i><span class="ok">Build</span><i></i><span class="bad">Test · 1 failed</span><i></i><span class="ok">Report</span>
-          </div>
-          <div id="hero-portrait" data-testid="hero-portrait" class="portrait hl">
-            <span id="hero-portrait-tag" data-testid="hero-portrait-tag" class="tag" aria-hidden="true">#hero-portrait-img</span>
-            <div class="shot">
-              <img id="hero-portrait-img" data-testid="hero-portrait-img" src="img/gopi-portrait.jpg" width="698" height="554" alt="Gopi Reddy smiling in warm evening light" decoding="async">
-            </div>
-          </div>
-          <div class="term" aria-hidden="true">
-            <div class="t-bar">Terminal — mvn test -Dsuite=regression</div>
-<pre>  <span class="t-ok">✔</span> LoginTest.validUserLandsOnDashboard      1.8s
-  <span class="t-ok">✔</span> LoginTest.lockedUserSeesError            1.1s
-  <span class="t-ok">✔</span> CartTest.addItemUpdatesBadge             2.3s
-  <span class="t-ok">✔</span> OrdersApiTest.postOrderReturns201        0.4s
-  <span class="t-bad">✘ SearchTest.filterByPriceRange           3.0s</span>
-  <span class="t-dim">Tests run: 25, Failures: 1, Skipped: 0</span><span class="caret"></span></pre>
-          </div>
+        <figure id="hero-visual" data-testid="hero-visual" class="photo">
+          <img id="hero-portrait-img" data-testid="hero-portrait-img" src="img/gopi-portrait.jpg" alt="Gopi Reddy" decoding="async">
         </figure>
       </div>
     </section>
 
+    <section id="home-projects" data-view="home" data-testid="home-projects-section" class="view band" aria-labelledby="home-projects-title">
+      <div class="wrap">
+        <div class="headrow">
+          <h2 id="home-projects-title" data-testid="home-projects-title">Selected projects</h2>
+          <a href="#projects" id="home-all-projects-link" data-testid="home-all-projects-link" class="btn line">See all projects</a>
+        </div>
+        <div id="home-projects-grid" data-testid="home-projects-grid" class="grid3"></div>
+      </div>
+    </section>
+
     <!-- ========================= ABOUT ========================= -->
-    <section id="about" data-testid="about-section" class="band" aria-labelledby="about-title">
+    <section id="about" data-view="about" data-testid="about-section" class="view band" aria-labelledby="about-title" hidden>
       <div class="wrap two">
         <div>
-          <h2 id="about-title" data-testid="about-title">I turn manual regression packs into stable automated suites</h2>
-          <p id="about-summary-text" data-testid="about-summary-text" class="lead">
-            I started in manual testing, writing test cases and logging defects, and moved into automation once I saw how much
-            time the team lost to repeated regression runs. Today I build frameworks that are easy to read, easy to extend,
-            and quick to tell you exactly what broke and where.
-          </p>
-          <h3 class="sub">Testing I cover</h3>
-          <ul id="about-testing-types-list" data-testid="about-testing-types-list" class="chips">
-            <li data-testid="testing-type-item" data-type="functional">Functional</li>
-            <li data-testid="testing-type-item" data-type="regression">Regression</li>
-            <li data-testid="testing-type-item" data-type="smoke-sanity">Smoke &amp; sanity</li>
-            <li data-testid="testing-type-item" data-type="api">API</li>
-            <li data-testid="testing-type-item" data-type="cross-browser">Cross-browser</li>
-            <li data-testid="testing-type-item" data-type="data-driven">Data-driven</li>
-            <li data-testid="testing-type-item" data-type="end-to-end">End-to-end</li>
-            <li data-testid="testing-type-item" data-type="database">Database (SQL)</li>
-          </ul>
+          <p class="eyebrow">About</p>
+          <h2 id="about-title" data-testid="about-title"></h2>
+          <p id="about-summary-text" data-testid="about-summary-text" class="lead"></p>
+          <a href="#edit" id="about-edit-link" data-testid="about-edit-link" class="btn line small edit-only"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Edit about</span></a>
         </div>
-
         <div>
-          <h3 class="sub">How I take a feature from story to green build</h3>
-          <ol id="about-process-list" data-testid="about-process-list" class="flow">
-            <li id="process-analyse-item"  data-testid="process-step" data-step="analyse"><b>Analyse</b><span>Read the story and acceptance criteria, ask about edge cases, agree what “done” means.</span></li>
-            <li id="process-design-item"   data-testid="process-step" data-step="design"><b>Design tests</b><span>Write scenarios and test data: positive, negative and boundary cases.</span></li>
-            <li id="process-automate-item" data-testid="process-step" data-step="automate"><b>Automate</b><span>Add page objects and tests to the framework with stable locators and explicit waits.</span></li>
-            <li id="process-run-item"      data-testid="process-step" data-step="run"><b>Run in CI</b><span>Trigger on every pull request and nightly across browsers.</span></li>
-            <li id="process-report-item"   data-testid="process-step" data-step="report"><b>Report</b><span>Share reports with screenshots and logs; raise defects in JIRA with clear steps.</span></li>
-          </ol>
+          <h3 class="sub">Testing I cover</h3>
+          <ul id="about-testing-types-list" data-testid="about-testing-types-list" class="chips"></ul>
+          <h3 class="sub">Roles I'm open to</h3>
+          <ul id="about-roles-list" data-testid="about-roles-list" class="chips"></ul>
         </div>
       </div>
     </section>
 
     <!-- ========================= SKILLS ========================= -->
-    <section id="skills" data-testid="skills-section" class="band panel" aria-labelledby="skills-title">
+    <section id="skills" data-view="skills" data-testid="skills-section" class="view band panel" aria-labelledby="skills-title" hidden>
       <div class="wrap">
-        <h2 id="skills-title" data-testid="skills-title">Tools I use every day</h2>
-        <div id="skills-grid" data-testid="skills-grid" class="grid3">
-
-          <article id="skills-ui-card" data-testid="skill-group-card" data-group="ui" class="card">
-            <h3 id="skills-ui-title">UI automation</h3>
-            <ul class="chips">
-              <li id="skill-selenium-chip"   data-testid="skill-chip" data-skill="selenium">Selenium WebDriver</li>
-              <li id="skill-playwright-chip" data-testid="skill-chip" data-skill="playwright">Playwright</li>
-              <li id="skill-cypress-chip"    data-testid="skill-chip" data-skill="cypress">Cypress</li>
-              <li id="skill-appium-chip"     data-testid="skill-chip" data-skill="appium">Appium</li>
-              <li id="skill-grid-chip"       data-testid="skill-chip" data-skill="selenium-grid">Selenium Grid</li>
-            </ul>
-          </article>
-
-          <article id="skills-languages-card" data-testid="skill-group-card" data-group="languages" class="card">
-            <h3 id="skills-languages-title">Languages</h3>
-            <ul class="chips">
-              <li id="skill-java-chip"       data-testid="skill-chip" data-skill="java">Java</li>
-              <li id="skill-javascript-chip" data-testid="skill-chip" data-skill="javascript">JavaScript</li>
-              <li id="skill-python-chip"     data-testid="skill-chip" data-skill="python">Python</li>
-              <li id="skill-sql-chip"        data-testid="skill-chip" data-skill="sql">SQL</li>
-              <li id="skill-gherkin-chip"    data-testid="skill-chip" data-skill="gherkin">Gherkin</li>
-            </ul>
-          </article>
-
-          <article id="skills-frameworks-card" data-testid="skill-group-card" data-group="frameworks" class="card">
-            <h3 id="skills-frameworks-title">Frameworks &amp; patterns</h3>
-            <ul class="chips">
-              <li id="skill-testng-chip"   data-testid="skill-chip" data-skill="testng">TestNG</li>
-              <li id="skill-junit-chip"    data-testid="skill-chip" data-skill="junit">JUnit</li>
-              <li id="skill-cucumber-chip" data-testid="skill-chip" data-skill="cucumber">Cucumber BDD</li>
-              <li id="skill-pom-chip"      data-testid="skill-chip" data-skill="pom">Page Object Model</li>
-              <li id="skill-ddt-chip"      data-testid="skill-chip" data-skill="data-driven">Data-driven</li>
-              <li id="skill-hybrid-chip"   data-testid="skill-chip" data-skill="hybrid">Hybrid framework</li>
-            </ul>
-          </article>
-
-          <article id="skills-api-card" data-testid="skill-group-card" data-group="api" class="card">
-            <h3 id="skills-api-title">API testing</h3>
-            <ul class="chips">
-              <li id="skill-postman-chip"      data-testid="skill-chip" data-skill="postman">Postman</li>
-              <li id="skill-restassured-chip"  data-testid="skill-chip" data-skill="rest-assured">REST Assured</li>
-              <li id="skill-jsonschema-chip"   data-testid="skill-chip" data-skill="json-schema">JSON schema validation</li>
-              <li id="skill-swagger-chip"      data-testid="skill-chip" data-skill="swagger">Swagger / OpenAPI</li>
-            </ul>
-          </article>
-
-          <article id="skills-cicd-card" data-testid="skill-group-card" data-group="cicd" class="card">
-            <h3 id="skills-cicd-title">CI/CD &amp; build</h3>
-            <ul class="chips">
-              <li id="skill-jenkins-chip"  data-testid="skill-chip" data-skill="jenkins">Jenkins</li>
-              <li id="skill-actions-chip"  data-testid="skill-chip" data-skill="github-actions">GitHub Actions</li>
-              <li id="skill-git-chip"      data-testid="skill-chip" data-skill="git">Git</li>
-              <li id="skill-maven-chip"    data-testid="skill-chip" data-skill="maven">Maven</li>
-              <li id="skill-docker-chip"   data-testid="skill-chip" data-skill="docker">Docker</li>
-            </ul>
-          </article>
-
-          <article id="skills-process-card" data-testid="skill-group-card" data-group="process" class="card">
-            <h3 id="skills-process-title">Reporting &amp; process</h3>
-            <ul class="chips">
-              <li id="skill-extent-chip"   data-testid="skill-chip" data-skill="extent-reports">Extent Reports</li>
-              <li id="skill-allure-chip"   data-testid="skill-chip" data-skill="allure">Allure</li>
-              <li id="skill-jira-chip"     data-testid="skill-chip" data-skill="jira">JIRA</li>
-              <li id="skill-testrail-chip" data-testid="skill-chip" data-skill="testrail">TestRail</li>
-              <li id="skill-agile-chip"    data-testid="skill-chip" data-skill="agile">Agile / Scrum</li>
-              <li id="skill-stlc-chip"     data-testid="skill-chip" data-skill="stlc">STLC &amp; defect life cycle</li>
-            </ul>
-          </article>
-
+        <div class="headrow">
+          <div><p class="eyebrow">Skills</p><h2 id="skills-title" data-testid="skills-title">Tools I use every day</h2></div>
+          <button type="button" id="skills-add-group-btn" data-testid="skills-add-group-btn" class="btn solid edit-only" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add a skill group</span></button>
         </div>
+        <div id="skills-grid" data-testid="skills-grid" class="grid3"></div>
       </div>
     </section>
 
     <!-- ========================= EXPERIENCE ========================= -->
-    <section id="experience" data-testid="experience-section" class="band" aria-labelledby="experience-title">
+    <section id="experience" data-view="experience" data-testid="experience-section" class="view band" aria-labelledby="experience-title" hidden>
       <div class="wrap">
-        <h2 id="experience-title" data-testid="experience-title">From manual testing to framework design</h2>
-        <ol id="experience-list" data-testid="experience-list" class="timeline">
-
-          <li id="exp-senior-item" data-testid="experience-item" data-role="senior-automation" data-current="true">
-            <p class="when">2023 – present</p>
-            <div>
-              <h3 data-testid="experience-role-title">Senior QA automation engineer</h3>
-              <p class="org" data-testid="experience-org-text">Product company · E-commerce platform</p>
-              <ul>
-                <li>Designed a hybrid framework with Selenium WebDriver, Java, TestNG and the Page Object Model.</li>
-                <li>Added REST Assured API tests that run before the UI suite so broken endpoints fail fast.</li>
-                <li>Set up nightly Jenkins runs on Selenium Grid with Extent reports sent to the team channel.</li>
-                <li>Review automation pull requests and coach manual testers on writing their first scripts.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li id="exp-automation-item" data-testid="experience-item" data-role="automation" data-current="false">
-            <p class="when">2021 – 2023</p>
-            <div>
-              <h3 data-testid="experience-role-title">QA automation engineer</h3>
-              <p class="org" data-testid="experience-org-text">IT services · Banking client</p>
-              <ul>
-                <li>Automated customer onboarding and fund-transfer journeys with Cucumber BDD and Selenium.</li>
-                <li>Built data-driven tests reading Excel and JSON test data with Apache POI and Jackson.</li>
-                <li>Validated transactions in the database with SQL queries after each UI step.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li id="exp-qa-item" data-testid="experience-item" data-role="qa" data-current="false">
-            <p class="when">2019 – 2021</p>
-            <div>
-              <h3 data-testid="experience-role-title">QA engineer</h3>
-              <p class="org" data-testid="experience-org-text">Software startup · SaaS product</p>
-              <ul>
-                <li>Wrote and executed functional, regression and smoke test cases for each sprint.</li>
-                <li>Logged and tracked defects in JIRA through the full defect life cycle.</li>
-                <li>Automated the first smoke suite, which became the base of the team's regression pack.</li>
-              </ul>
-            </div>
-          </li>
-
-        </ol>
+        <div class="headrow">
+          <div><p class="eyebrow">Experience</p><h2 id="experience-title" data-testid="experience-title">Where I have worked</h2></div>
+          <button type="button" id="experience-add-btn" data-testid="experience-add-btn" class="btn solid edit-only" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add a job</span></button>
+        </div>
+        <ol id="experience-list" data-testid="experience-list" class="timeline"></ol>
+        <p id="experience-empty-text" data-testid="experience-empty-text" class="mediaempty" hidden>No jobs added yet.</p>
       </div>
     </section>
 
     <!-- ========================= PROJECTS ========================= -->
-    <section id="projects" data-testid="projects-section" class="band panel" aria-labelledby="projects-title">
+    <section id="projects" data-view="projects" data-testid="projects-section" class="view band panel" aria-labelledby="projects-title" hidden>
       <div class="wrap">
         <div class="headrow">
-          <h2 id="projects-title" data-testid="projects-title">Test suites I've built</h2>
-          <div id="projects-filter-group" data-testid="projects-filter-group" class="filters" role="group" aria-label="Filter projects by type">
-            <button type="button" id="projects-filter-all-btn"    data-testid="projects-filter-btn" data-filter="all"    aria-pressed="true">All</button>
-            <button type="button" id="projects-filter-web-btn"    data-testid="projects-filter-btn" data-filter="web"    aria-pressed="false">Web UI</button>
-            <button type="button" id="projects-filter-api-btn"    data-testid="projects-filter-btn" data-filter="api"    aria-pressed="false">API</button>
-            <button type="button" id="projects-filter-mobile-btn" data-testid="projects-filter-btn" data-filter="mobile" aria-pressed="false">Mobile</button>
-            <button type="button" id="projects-filter-cicd-btn"   data-testid="projects-filter-btn" data-filter="cicd"   aria-pressed="false">CI/CD</button>
-          </div>
+          <div><p class="eyebrow">Projects</p><h2 id="projects-title" data-testid="projects-title">Test suites I've built</h2></div>
+          <button type="button" id="projects-add-btn" data-testid="projects-add-btn" class="btn solid edit-only" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add a project</span></button>
         </div>
-        <p id="projects-count-text" data-testid="projects-count-text" class="count" aria-live="polite">Showing 5 of 5 projects</p>
-
-        <div id="projects-grid" data-testid="projects-grid" class="grid3">
-
-          <article id="project-ecommerce-card" data-testid="project-card" data-project="ecommerce" data-category="web" class="card proj wide">
-            <p class="kind">Web UI</p>
-            <h3 id="project-ecommerce-title" data-testid="project-title">E-commerce regression suite</h3>
-            <p>Search, cart, checkout and account flows automated end to end and run in parallel across Chrome, Firefox and Edge.</p>
-            <ul class="tags"><li>Selenium</li><li>Java</li><li>TestNG</li><li>POM</li></ul>
-            <button type="button" id="project-ecommerce-details-btn" data-testid="project-details-btn" data-project="ecommerce" aria-haspopup="dialog" class="btn small">View details</button>
-          </article>
-
-          <article id="project-banking-api-card" data-testid="project-card" data-project="banking-api" data-category="api" class="card proj">
-            <p class="kind">API</p>
-            <h3 id="project-banking-api-title" data-testid="project-title">Banking REST API suite</h3>
-            <p>Account, payee and transfer endpoints covered with positive, negative and authorisation checks plus schema validation.</p>
-            <ul class="tags"><li>REST Assured</li><li>TestNG</li><li>JSON schema</li></ul>
-            <button type="button" id="project-banking-api-details-btn" data-testid="project-details-btn" data-project="banking-api" aria-haspopup="dialog" class="btn small">View details</button>
-          </article>
-
-          <article id="project-bdd-card" data-testid="project-card" data-project="bdd" data-category="web" class="card proj">
-            <p class="kind">Web UI</p>
-            <h3 id="project-bdd-title" data-testid="project-title">BDD acceptance tests</h3>
-            <p>Business-readable Gherkin features that product owners review, backed by step definitions on Selenium.</p>
-            <ul class="tags"><li>Cucumber</li><li>Gherkin</li><li>Selenium</li></ul>
-            <button type="button" id="project-bdd-details-btn" data-testid="project-details-btn" data-project="bdd" aria-haspopup="dialog" class="btn small">View details</button>
-          </article>
-
-          <article id="project-mobile-card" data-testid="project-card" data-project="mobile" data-category="mobile" class="card proj">
-            <p class="kind">Mobile</p>
-            <h3 id="project-mobile-title" data-testid="project-title">Android app smoke pack</h3>
-            <p>Login, home feed and profile checks on Android emulators, run before every release build is shared.</p>
-            <ul class="tags"><li>Appium</li><li>Java</li><li>TestNG</li></ul>
-            <button type="button" id="project-mobile-details-btn" data-testid="project-details-btn" data-project="mobile" aria-haspopup="dialog" class="btn small">View details</button>
-          </article>
-
-          <article id="project-pipeline-card" data-testid="project-card" data-project="pipeline" data-category="cicd" class="card proj">
-            <p class="kind">CI/CD</p>
-            <h3 id="project-pipeline-title" data-testid="project-title">Nightly test pipeline</h3>
-            <p>Jenkins and GitHub Actions jobs that spin up Selenium Grid in Docker, run the suites and publish reports.</p>
-            <ul class="tags"><li>Jenkins</li><li>GitHub Actions</li><li>Docker</li></ul>
-            <button type="button" id="project-pipeline-details-btn" data-testid="project-details-btn" data-project="pipeline" aria-haspopup="dialog" class="btn small">View details</button>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Project details (inert templates: copied into the dialog when a "View details" button is clicked) -->
-    <template id="details-ecommerce">
-      <p>Goal: replace a two-day manual regression with an overnight automated run.</p>
-      <h4>What I automated</h4>
-      <ul><li>Product search with filters and sorting</li><li>Add to cart, update quantity, remove item</li><li>Guest and logged-in checkout with test cards</li><li>Account sign-up, login and password reset</li></ul>
-      <h4>How</h4>
-      <ul><li>Page Object Model with a BasePage holding explicit-wait helpers</li><li>ThreadLocal WebDriver for parallel runs from testng.xml</li><li>Screenshots on failure attached to Extent reports</li></ul>
-    </template>
-    <template id="details-banking-api">
-      <p>Goal: catch API breakages before the UI suite even starts.</p>
-      <h4>What I automated</h4>
-      <ul><li>OAuth token generation and reuse across requests</li><li>CRUD on accounts and payees, chained requests for transfers</li><li>Status codes, headers, response time and JSON schema checks</li><li>Negative tests: missing fields, wrong types, expired tokens</li></ul>
-      <h4>How</h4>
-      <ul><li>RequestSpecification builders per environment</li><li>POJO serialisation with Jackson</li><li>TestNG data providers for boundary values</li></ul>
-    </template>
-    <template id="details-bdd">
-      <p>Goal: let product owners read and review acceptance tests in plain language.</p>
-      <h4>What I automated</h4>
-      <ul><li>Feature files for onboarding, login and transfers</li><li>Scenario outlines with example tables</li><li>Tags for smoke, regression and work in progress</li></ul>
-      <h4>How</h4>
-      <ul><li>Step definitions calling page objects, no logic in steps</li><li>Hooks for driver setup, teardown and screenshots</li><li>Cucumber HTML reports published in CI</li></ul>
-    </template>
-    <template id="details-mobile">
-      <p>Goal: a fast go/no-go check before each Android build is shared with testers.</p>
-      <h4>What I automated</h4>
-      <ul><li>Login and logout</li><li>Home feed loading and pull to refresh</li><li>Profile edit and save</li></ul>
-      <h4>How</h4>
-      <ul><li>Appium UiAutomator2 driver on Android emulators</li><li>Accessibility ids agreed with developers as locators</li><li>Shared page-object structure with the web suite</li></ul>
-    </template>
-    <template id="details-pipeline">
-      <p>Goal: every build tested automatically, with results where the team already looks.</p>
-      <h4>What I set up</h4>
-      <ul><li>Pull request job running smoke tests</li><li>Nightly job running full regression across browsers</li><li>Selenium Grid in Docker Compose</li></ul>
-      <h4>How</h4>
-      <ul><li>Jenkinsfile and GitHub Actions workflow with Maven profiles</li><li>Parameterised browser and environment</li><li>Reports archived as build artifacts</li></ul>
-    </template>
-
-    <!-- ========================= FRAMEWORK ========================= -->
-    <section id="framework" data-testid="framework-section" class="band dark" aria-labelledby="framework-title">
-      <div class="wrap two">
-        <div>
-          <h2 id="framework-title" data-testid="framework-title">How my automation framework is layered</h2>
-          <p class="lead">Each layer only talks to the one below it, so a locator change touches one page object and nothing else.</p>
-          <ol id="framework-layer-list" data-testid="framework-layer-list" class="layers">
-            <li id="layer-tests-item"   data-testid="framework-layer" data-layer="tests"><b>Tests</b><span>TestNG classes or Cucumber features: what to check, never how</span></li>
-            <li id="layer-pages-item"   data-testid="framework-layer" data-layer="pages"><b>Page objects</b><span>Locators and actions for each screen</span></li>
-            <li id="layer-base-item"    data-testid="framework-layer" data-layer="base"><b>Base &amp; driver</b><span>DriverFactory, ThreadLocal driver, explicit waits</span></li>
-            <li id="layer-utils-item"   data-testid="framework-layer" data-layer="utils"><b>Utilities</b><span>Config reader, Excel and JSON test data, API clients</span></li>
-            <li id="layer-reports-item" data-testid="framework-layer" data-layer="reports"><b>Reports</b><span>Extent or Allure, screenshots and logs on failure</span></li>
-            <li id="layer-ci-item"      data-testid="framework-layer" data-layer="ci"><b>CI</b><span>Jenkins or GitHub Actions on Selenium Grid</span></li>
-          </ol>
-        </div>
-        <div class="codebox">
-          <div class="codehead">
-            <span>Project structure</span>
-            <button type="button" id="framework-copy-btn" data-testid="framework-copy-btn" class="copy" data-copy="framework-structure-code" data-state="idle">Copy</button>
-          </div>
-<pre id="framework-structure-code" data-testid="framework-structure-code"><code>automation-framework/
-├── pom.xml
-├── testng.xml
-└── src/
-    ├── main/java/com/qa/
-    │   ├── base/        BasePage.java, DriverFactory.java
-    │   ├── pages/       LoginPage.java, CartPage.java
-    │   ├── utils/       ConfigReader, ExcelUtil, WaitUtil
-    │   └── api/         ApiClient.java, specs/
-    └── test/
-        ├── java/com/qa/tests/   LoginTest.java, CartTest.java
-        └── resources/
-            ├── config.properties
-            ├── testdata/        users.json, products.xlsx
-            └── features/        login.feature</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================= LOCATORS ========================= -->
-    <section id="locators" data-testid="locators-section" class="band" aria-labelledby="locators-title">
-      <div class="wrap">
-        <h2 id="locators-title" data-testid="locators-title">Every element on this page has a stable locator</h2>
-        <p class="lead narrow">This site is built the way I ask developers to build theirs: unique ids, <code>data-testid</code> hooks, labelled form fields and visible state. Use it as a practice target for Selenium or Playwright.</p>
-
-        <div class="two top">
-          <div>
-            <h3 class="sub">Locator priority I follow</h3>
-            <ol id="locators-priority-list" data-testid="locators-priority-list" class="prio">
-              <li data-testid="locator-priority-item" data-strategy="id"         style="--w:100%"><b>id</b><code>#contact-email-input</code><span>Fastest and unique</span></li>
-              <li data-testid="locator-priority-item" data-strategy="data-testid" style="--w:88%"><b>data-testid</b><code>[data-testid="project-card"]</code><span>Built for tests, survives redesigns</span></li>
-              <li data-testid="locator-priority-item" data-strategy="name"       style="--w:72%"><b>name</b><code>[name="email"]</code><span>Good for form fields</span></li>
-              <li data-testid="locator-priority-item" data-strategy="css"        style="--w:56%"><b>CSS selector</b><code>#projects-grid article</code><span>Short structural paths only</span></li>
-              <li data-testid="locator-priority-item" data-strategy="xpath"      style="--w:40%"><b>XPath</b><code>//h3[text()='Banking REST API suite']</code><span>Last resort: text or axes</span></li>
-            </ol>
-          </div>
-          <div>
-            <h3 class="sub">Naming convention</h3>
-            <p class="pattern"><code>section</code> – <code>name</code> – <code>type</code></p>
-            <ul id="locators-rules-list" data-testid="locators-rules-list" class="rules">
-              <li>Unique elements use the same value for <code>id</code> and <code>data-testid</code>, such as <code>contact-submit-btn</code>.</li>
-              <li>Repeated elements share one <code>data-testid</code>, such as <code>project-card</code>, and add a key like <code>data-project="bdd"</code>.</li>
-              <li>Form fields have <code>id</code>, <code>name</code>, a <code>&lt;label for&gt;</code> and an error element named <code>…-error</code>.</li>
-              <li>State is readable: <code>aria-expanded</code>, <code>aria-pressed</code>, <code>aria-selected</code>, <code>aria-invalid</code>, <code>data-state</code>.</li>
-              <li>CSS classes are for styling only and never used as locators.</li>
-            </ul>
-          </div>
-        </div>
-
-        <h3 class="sub">Key elements</h3>
-        <div class="scroll tablewrap">
-          <table id="locators-table" data-testid="locators-table">
-            <thead>
-              <tr><th scope="col">Element</th><th scope="col">id / data-testid</th><th scope="col">CSS</th><th scope="col">XPath</th></tr>
-            </thead>
-            <tbody>
-              <tr data-testid="locator-row" data-element="menu-toggle"><td>Mobile menu button</td><td><code>nav-menu-toggle-btn</code></td><td><code>#nav-menu-toggle-btn</code></td><td><code>//button[@id='nav-menu-toggle-btn']</code></td></tr>
-              <tr data-testid="locator-row" data-element="nav-link"><td>Nav link (Projects)</td><td><code>nav-projects-link</code></td><td><code>a[data-section='projects']</code></td><td><code>//nav//a[text()='Projects']</code></td></tr>
-              <tr data-testid="locator-row" data-element="portrait"><td>Hero photo</td><td><code>hero-portrait-img</code></td><td><code>#hero-visual img</code></td><td><code>//img[@alt='Gopi Reddy smiling in warm evening light']</code></td></tr>
-              <tr data-testid="locator-row" data-element="filter-btn"><td>Project filter (API)</td><td><code>projects-filter-api-btn</code></td><td><code>button[data-filter='api']</code></td><td><code>//button[@data-filter='api']</code></td></tr>
-              <tr data-testid="locator-row" data-element="project-card"><td>Project card (any)</td><td><code>project-card</code></td><td><code>[data-testid='project-card']</code></td><td><code>//article[@data-testid='project-card']</code></td></tr>
-              <tr data-testid="locator-row" data-element="count"><td>Project count text</td><td><code>projects-count-text</code></td><td><code>#projects-count-text</code></td><td><code>//p[@id='projects-count-text']</code></td></tr>
-              <tr data-testid="locator-row" data-element="details-btn"><td>Details button (BDD)</td><td><code>project-bdd-details-btn</code></td><td><code>#project-bdd-details-btn</code></td><td><code>//article[@data-project='bdd']//button</code></td></tr>
-              <tr data-testid="locator-row" data-element="dialog"><td>Project dialog</td><td><code>project-dialog</code></td><td><code>dialog#project-dialog[open]</code></td><td><code>//dialog[@id='project-dialog']</code></td></tr>
-              <tr data-testid="locator-row" data-element="tab"><td>Snippet tab (Playwright)</td><td><code>snippet-playwright-tab</code></td><td><code>[role='tab'][aria-selected='true']</code></td><td><code>//button[@role='tab' and text()='Playwright']</code></td></tr>
-              <tr data-testid="locator-row" data-element="name-input"><td>Name field</td><td><code>contact-name-input</code></td><td><code>input[name='name']</code></td><td><code>//label[starts-with(normalize-space(),'Full name')]/following-sibling::input</code></td></tr>
-              <tr data-testid="locator-row" data-element="subject-select"><td>Subject dropdown</td><td><code>contact-subject-select</code></td><td><code>select[name='subject']</code></td><td><code>//select[@id='contact-subject-select']</code></td></tr>
-              <tr data-testid="locator-row" data-element="reply-radio"><td>Reply by phone radio</td><td><code>contact-reply-phone-radio</code></td><td><code>input[name='reply'][value='phone']</code></td><td><code>//input[@type='radio' and @value='phone']</code></td></tr>
-              <tr data-testid="locator-row" data-element="country-btn"><td>Country dropdown</td><td><code>contact-country-btn</code></td><td><code>button[aria-controls='contact-country-popup']</code></td><td><code>//button[@id='contact-country-btn']</code></td></tr>
-              <tr data-testid="locator-row" data-element="country-search"><td>Country search box</td><td><code>contact-country-search-input</code></td><td><code>input[name='countrySearch']</code></td><td><code>//input[@placeholder='Search country or code']</code></td></tr>
-              <tr data-testid="locator-row" data-element="country-option"><td>Country option (India)</td><td><code>contact-country-option-in</code></td><td><code>[data-testid='contact-country-option'][data-code='IN']</code></td><td><code>//li[@role='option' and @data-code='IN']</code></td></tr>
-              <tr data-testid="locator-row" data-element="phone-input"><td>Mobile number</td><td><code>contact-phone-input</code></td><td><code>input[name='phone']</code></td><td><code>//input[@type='tel']</code></td></tr>
-              <tr data-testid="locator-row" data-element="date-btn"><td>Call date picker</td><td><code>contact-call-date-btn</code></td><td><code>button[aria-controls='contact-date-popup']</code></td><td><code>//button[@id='contact-call-date-btn']</code></td></tr>
-              <tr data-testid="locator-row" data-element="date-option"><td>Date wheel row (day 19)</td><td><code>contact-date-day-option</code></td><td><code>[data-testid='contact-date-day-option'][data-value='19']</code></td><td><code>//ul[@id='contact-date-day-wheel']/li[@data-value='19']</code></td></tr>
-              <tr data-testid="locator-row" data-element="date-select"><td>Date Select button</td><td><code>contact-date-select-btn</code></td><td><code>#contact-date-popup button</code></td><td><code>//div[@id='contact-date-popup']//button[text()='Select']</code></td></tr>
-              <tr data-testid="locator-row" data-element="date-value"><td>Chosen date (yyyy-mm-dd)</td><td><code>contact-call-date-input</code></td><td><code>input[name='callDate']</code></td><td><code>//input[@name='callDate']</code></td></tr>
-              <tr data-testid="locator-row" data-element="time-select"><td>From hour</td><td><code>contact-time-from-hour-select</code></td><td><code>select[name='fromHour']</code></td><td><code>//select[@name='fromHour']</code></td></tr>
-              <tr data-testid="locator-row" data-element="error"><td>Email error</td><td><code>contact-email-error</code></td><td><code>#contact-email-error</code></td><td><code>//*[@id='contact-email-error']</code></td></tr>
-              <tr data-testid="locator-row" data-element="add-link"><td>Add link button</td><td><code>links-add-btn</code></td><td><code>#links button[aria-controls='add-link-dialog']</code></td><td><code>//button[normalize-space()='Add link']</code></td></tr>
-              <tr data-testid="locator-row" data-element="link-card"><td>Link card (GitHub)</td><td><code>link-card</code></td><td><code>[data-testid='link-card'][data-link='github']</code></td><td><code>//ul[@id='links-list']//button[.//*[text()='GitHub']]</code></td></tr>
-              <tr data-testid="locator-row" data-element="link-copy"><td>Copy link (pop-up)</td><td><code>link-dialog-copy-btn</code></td><td><code>#link-dialog button[data-state]</code></td><td><code>//dialog[@id='link-dialog']//button[normalize-space()='Copy link']</code></td></tr>
-              <tr data-testid="locator-row" data-element="submit"><td>Send button</td><td><code>contact-submit-btn</code></td><td><code>button[type='submit']</code></td><td><code>//button[text()='Send message']</code></td></tr>
-              <tr data-testid="locator-row" data-element="status"><td>Form status</td><td><code>contact-status</code></td><td><code>#contact-status[data-state='success']</code></td><td><code>//*[@role='status']</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 class="sub">Use them in a test</h3>
-        <div class="codebox light">
-          <div class="codehead">
-            <div id="snippet-tablist" data-testid="snippet-tablist" role="tablist" aria-label="Code samples">
-              <button type="button" role="tab" id="snippet-java-tab"       data-testid="snippet-java-tab"       aria-selected="true"  aria-controls="snippet-java-panel"       tabindex="0">Selenium Java</button>
-              <button type="button" role="tab" id="snippet-playwright-tab" data-testid="snippet-playwright-tab" aria-selected="false" aria-controls="snippet-playwright-panel" tabindex="-1">Playwright</button>
-            </div>
-            <button type="button" id="snippet-copy-btn" data-testid="snippet-copy-btn" class="copy" data-copy="snippet-java-code" data-state="idle">Copy</button>
-          </div>
-          <div id="snippet-java-panel" data-testid="snippet-java-panel" role="tabpanel" aria-labelledby="snippet-java-tab" tabindex="0">
-<pre id="snippet-java-code" data-testid="snippet-java-code"><code>public class ContactPage {
-    private final WebDriver driver;
-    private final WebDriverWait wait;
-
-    private final By nameInput     = By.id("contact-name-input");
-    private final By subject       = By.id("contact-subject-select");
-    private final By replyByEmail  = By.id("contact-reply-email-radio");
-    private final By replyByPhone  = By.id("contact-reply-phone-radio");
-    private final By emailInput    = By.id("contact-email-input");
-    private final By countryBtn    = By.id("contact-country-btn");
-    private final By countrySearch = By.id("contact-country-search-input");
-    private final By phoneInput    = By.id("contact-phone-input");
-    private final By dateBtn       = By.id("contact-call-date-btn");
-    private final By dateSelectBtn = By.id("contact-date-select-btn");
-    private final By message       = By.id("contact-message-textarea");
-    private final By submitBtn     = By.cssSelector("[data-testid='contact-submit-btn']");
-    private final By status        = By.id("contact-status");
-
-    public ContactPage(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-    }
-
-    public ContactPage fillBasics(String name, String topic, String text) {
-        driver.findElement(nameInput).sendKeys(name);
-        new Select(driver.findElement(subject)).selectByVisibleText(topic);
-        driver.findElement(message).sendKeys(text);
-        return this;
-    }
-
-    public ContactPage replyByEmail(String email) {
-        driver.findElement(replyByEmail).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput)).sendKeys(email);
-        return this;
-    }
-
-    public ContactPage replyByPhone(String searchText, String isoCode, String mobile) {
-        driver.findElement(replyByPhone).click();
-        wait.until(ExpectedConditions.elementToBeClickable(countryBtn)).click();
-        driver.findElement(countrySearch).sendKeys(searchText);
-        By option = By.cssSelector("[data-testid='contact-country-option'][data-code='" + isoCode + "']");
-        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
-        driver.findElement(phoneInput).sendKeys(mobile);
-        return this;
-    }
-
-    public ContactPage callOn(LocalDate date) {
-        // Wheel picker: open it, pick year, then month, then day, and press Select
-        driver.findElement(dateBtn).click();
-        pickDate("year", date.getYear());
-        pickDate("month", date.getMonthValue());
-        pickDate("day", date.getDayOfMonth());
-        driver.findElement(dateSelectBtn).click();
-        wait.until(ExpectedConditions.attributeToBe(dateBtn, "data-value", date.toString()));
-        return this;
-    }
-
-    private void pickDate(String wheel, int value) {
-        By option = By.cssSelector("[data-testid='contact-date-" + wheel + "-option'][data-value='" + value + "']");
-        wait.until(ExpectedConditions.elementToBeClickable(option)).click();
-        wait.until(ExpectedConditions.attributeToBe(option, "aria-selected", "true"));
-    }
-
-    public ContactPage between(String fromHour, String fromMin, String fromAmPm,
-                               String toHour, String toMin, String toAmPm) {
-        selectTime("from", fromHour, fromMin, fromAmPm);
-        selectTime("to", toHour, toMin, toAmPm);
-        return this;
-    }
-
-    private void selectTime(String part, String hour, String minute, String amPm) {
-        new Select(driver.findElement(By.id("contact-time-" + part + "-hour-select"))).selectByValue(hour);
-        new Select(driver.findElement(By.id("contact-time-" + part + "-minute-select"))).selectByValue(minute);
-        new Select(driver.findElement(By.id("contact-time-" + part + "-period-select"))).selectByValue(amPm);
-    }
-
-    public String submit() {
-        // Send stays disabled until every required field is valid
-        wait.until(ExpectedConditions.elementToBeClickable(submitBtn)).click();
-        wait.until(ExpectedConditions.attributeToBe(status, "data-state", "success"));
-        return driver.findElement(status).getText();
-    }
-}
-
-// Usage
-// String result = new ContactPage(driver)
-//     .fillBasics("Test User", "Job opportunity", "Hello, I would like to talk about a QA role.")
-//     .replyByPhone("ind", "IN", "9876543210")
-//     .callOn(LocalDate.now().plusDays(1))
-//     .between("10", "00", "AM", "11", "30", "AM")
-//     .submit();</code></pre>
-          </div>
-          <div id="snippet-playwright-panel" data-testid="snippet-playwright-panel" role="tabpanel" aria-labelledby="snippet-playwright-tab" tabindex="0" hidden>
-<pre id="snippet-playwright-code" data-testid="snippet-playwright-code"><code>import { test, expect } from '@playwright/test';
-
-test('reply by email shows the email field and succeeds', async ({ page }) => {
-  await page.goto('/#contact');
-  await page.getByTestId('contact-name-input').fill('Test User');
-  await page.getByTestId('contact-subject-select').selectOption('job');
-  await page.getByTestId('contact-reply-email-radio').check();
-  await expect(page.getByTestId('contact-email-panel')).toBeVisible();
-  await page.getByTestId('contact-email-input').fill('test.user@example.com');
-  await page.getByTestId('contact-message-textarea').fill('Hello, I would like to talk about a QA automation role.');
-  await page.getByTestId('contact-submit-btn').click();
-  await expect(page.getByTestId('contact-status')).toHaveAttribute('data-state', 'success');
-});
-
-test('request a call with country search, date and time range', async ({ page }) => {
-  const day = new Date();
-  day.setDate(day.getDate() + 1);
-  const tomorrow = day.toLocaleDateString('en-CA');          // yyyy-mm-dd
-
-  await page.goto('/#contact');
-  await page.getByTestId('contact-name-input').fill('Test User');
-  await page.getByTestId('contact-subject-select').selectOption('job');
-  await page.getByTestId('contact-reply-phone-radio').check();
-
-  await page.getByTestId('contact-country-btn').click();
-  await page.getByTestId('contact-country-search-input').fill('ind');
-  await page.locator('[data-testid="contact-country-option"][data-code="IN"]').click();
-  await expect(page.getByTestId('contact-dial-code-text')).toHaveText('+91');
-  await page.getByTestId('contact-phone-input').fill('9876543210');
-
-  await page.getByTestId('contact-call-date-btn').click();
-  await page.locator(`[data-testid="contact-date-year-option"][data-value="${day.getFullYear()}"]`).click();
-  await page.locator(`[data-testid="contact-date-month-option"][data-value="${day.getMonth() + 1}"]`).click();
-  await page.locator(`[data-testid="contact-date-day-option"][data-value="${day.getDate()}"]`).click();
-  await page.getByTestId('contact-date-select-btn').click();
-  await expect(page.getByTestId('contact-call-date-input')).toHaveValue(tomorrow);
-  await page.getByTestId('contact-time-from-hour-select').selectOption('10');
-  await page.getByTestId('contact-time-from-minute-select').selectOption('00');
-  await page.getByTestId('contact-time-from-period-select').selectOption('AM');
-  await page.getByTestId('contact-time-to-hour-select').selectOption('11');
-  await page.getByTestId('contact-time-to-minute-select').selectOption('30');
-  await page.getByTestId('contact-time-to-period-select').selectOption('AM');
-
-  await page.getByTestId('contact-message-textarea').fill('Hello, I would like to talk about a QA automation role.');
-  await page.getByTestId('contact-submit-btn').click();
-  await expect(page.getByTestId('contact-status')).toContainText('between 10:00 AM and 11:30 AM');
-});</code></pre>
-          </div>
-        </div>
+        <div id="projects-filter-group" data-testid="projects-filter-group" class="filters" role="group" aria-label="Filter projects by type"></div>
+        <p id="projects-count-text" data-testid="projects-count-text" class="count" aria-live="polite"></p>
+        <div id="projects-grid" data-testid="projects-grid" class="grid3"></div>
       </div>
     </section>
 
     <!-- ========================= LINKS ========================= -->
     <!-- Published links come from js/links.js. "Add link" saves extra links in the visitor's own browser.
          A link card is a button: it opens a pop-up with "Open link" and "Copy link", never the link itself. -->
-    <section id="links" data-testid="links-section" class="band dark linksband" aria-labelledby="links-title">
+    <section id="links" data-view="links" hidden data-testid="links-section" class="view band dark linksband" aria-labelledby="links-title">
       <div class="wrap">
         <div class="headrow">
           <div>
@@ -655,7 +172,7 @@ test('request a call with country search, date and time range', async ({ page })
     <!-- ========================= MEDIA ========================= -->
     <!-- Published media comes from js/media-items.js (files in the media/ folder). "Add media" keeps files in the
          visitor's own browser (IndexedDB) at full quality. Cards open the viewer; nothing opens a new page. -->
-    <section id="media" data-testid="media-section" class="band mediaband" aria-labelledby="media-title">
+    <section id="media" data-view="media" hidden data-testid="media-section" class="view band mediaband" aria-labelledby="media-title">
       <div class="wrap">
         <div class="headrow">
           <div>
@@ -679,7 +196,7 @@ test('request a call with country search, date and time range', async ({ page })
     </section>
 
     <!-- ========================= CONTACT ========================= -->
-    <section id="contact" data-testid="contact-section" class="band panel" aria-labelledby="contact-title">
+    <section id="contact" data-view="contact" hidden data-testid="contact-section" class="view band panel" aria-labelledby="contact-title">
       <div class="wrap two">
         <div>
           <h2 id="contact-title" data-testid="contact-title">Let's talk about your test automation</h2>
@@ -687,18 +204,17 @@ test('request a call with country search, date and time range', async ({ page })
           <dl id="contact-details-list" data-testid="contact-details-list" class="facts">
             <dt>Email</dt>
             <dd id="contact-email-text" data-testid="contact-email-text">gopireddy1426@gmail.com</dd>
-            <dt>LinkedIn</dt>
-            <dd><a href="https://www.linkedin.com/" id="contact-linkedin-link" data-testid="contact-linkedin-link" target="_blank" rel="noopener">linkedin.com/in/your-profile</a></dd>
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/" id="contact-github-link" data-testid="contact-github-link" target="_blank" rel="noopener">github.com/your-username</a></dd>
+            <dt id="contact-phone-term" hidden>Phone</dt>
+            <dd id="contact-phone-text" data-testid="contact-phone-text" hidden></dd>
+            <dt id="contact-location-term">Location</dt>
+            <dd id="contact-location-text" data-testid="contact-location-text">Hyderabad, India</dd>
+            <dt id="contact-linkedin-term" hidden>LinkedIn</dt>
+            <dd id="contact-linkedin-item" hidden><a href="#" id="contact-linkedin-link" data-testid="contact-linkedin-link" target="_blank" rel="noopener"></a></dd>
+            <dt id="contact-github-term">GitHub</dt>
+            <dd id="contact-github-item"><a href="https://github.com/gopireddy146" id="contact-github-link" data-testid="contact-github-link" target="_blank" rel="noopener">github.com/gopireddy146</a></dd>
           </dl>
           <h3 class="sub">Roles I'm open to</h3>
-          <ul id="contact-roles-list" data-testid="contact-roles-list" class="chips onpanel">
-            <li data-testid="contact-role-item" data-role="qa-automation">QA automation engineer</li>
-            <li data-testid="contact-role-item" data-role="sdet">SDET</li>
-            <li data-testid="contact-role-item" data-role="test-lead">Automation test lead</li>
-            <li data-testid="contact-role-item" data-role="api-tester">API test engineer</li>
-          </ul>
+          <ul id="contact-roles-list" data-testid="contact-roles-list" class="chips onpanel"></ul>
           <h3 class="sub">What happens after you send a message</h3>
           <ol id="contact-next-list" data-testid="contact-next-list" class="flow">
             <li data-testid="contact-next-step" data-step="read"><b>I read it</b><span>Usually within two working days.</span></li>
@@ -880,17 +396,286 @@ test('request a call with country search, date and time range', async ({ page })
         </form>
       </div>
     </section>
+
+    <!-- ========================= EDIT PORTFOLIO ========================= -->
+    <section id="edit" data-view="edit" data-testid="edit-section" class="view band" aria-labelledby="edit-title" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Edit portfolio</p>
+        <h2 id="edit-title" data-testid="edit-title">Change what your portfolio shows</h2>
+        <p class="lead">Edit your details below, and switch on editing to add, change or delete skills, jobs and projects on their own pages. Changes show straight away in this browser. Publish them so every visitor sees them.</p>
+
+        <div class="editgrid">
+          <div class="editcol">
+            <!-- Publish -->
+            <div id="publish-card" data-testid="publish-card" class="card publishcard" data-state="clean">
+              <h3 id="publish-title" data-testid="publish-title">Publish</h3>
+              <p id="publish-state-text" data-testid="publish-state-text" class="pubstate">No unpublished changes. Everyone sees what you see.</p>
+              <div class="actions pubactions">
+                <button type="button" id="publish-btn" data-testid="publish-btn" class="btn solid" disabled>Publish to the live site</button>
+                <button type="button" id="publish-download-btn" data-testid="publish-download-btn" class="btn line small">Download the data file</button>
+                <button type="button" id="publish-discard-btn" data-testid="publish-discard-btn" class="btn line small danger" data-state="idle" disabled>Discard my changes</button>
+              </div>
+              <p id="publish-status" data-testid="publish-status" class="pubstatus" role="status" aria-live="polite"></p>
+              <details id="github-settings" data-testid="github-settings" class="ghset">
+                <summary id="github-settings-summary" data-testid="github-settings-summary">GitHub connection (needed to publish)</summary>
+                <div class="ghbody">
+                  <p class="hint">Publishing saves your changes to your GitHub repository, and GitHub Pages updates the live site about a minute later. It needs a <b>fine-grained personal access token</b> that can only write to this one repository:</p>
+                  <ol class="steps">
+                    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" id="github-token-help-link" data-testid="github-token-help-link" target="_blank" rel="noopener">GitHub → New fine-grained token</a>.</li>
+                    <li>Repository access: <b>Only select repositories</b> → your portfolio repository.</li>
+                    <li>Permissions → Repository → <b>Contents: Read and write</b>. Generate, then paste it below.</li>
+                  </ol>
+                  <p class="hint">Never share the token or put it in a message. It stays in this browser only.</p>
+                  <div class="field">
+                    <label for="github-repo-input" id="github-repo-label">Repository <span class="optl">(owner/name)</span></label>
+                    <input type="text" id="github-repo-input" data-testid="github-repo-input" name="githubRepo" autocomplete="off" spellcheck="false" aria-describedby="github-repo-error">
+                    <p class="error" id="github-repo-error" data-testid="github-repo-error" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="github-branch-input" id="github-branch-label">Branch</label>
+                    <input type="text" id="github-branch-input" data-testid="github-branch-input" name="githubBranch" autocomplete="off" spellcheck="false">
+                  </div>
+                  <div class="field">
+                    <label for="github-token-input" id="github-token-label">Access token</label>
+                    <input type="password" id="github-token-input" data-testid="github-token-input" name="githubToken" autocomplete="off" spellcheck="false" aria-describedby="github-token-error">
+                    <p class="error" id="github-token-error" data-testid="github-token-error" aria-live="polite"></p>
+                  </div>
+                  <label class="check" for="github-remember-checkbox"><input type="checkbox" id="github-remember-checkbox" data-testid="github-remember-checkbox" name="githubRemember"> Remember the token on this device</label>
+                  <button type="button" id="github-forget-btn" data-testid="github-forget-btn" class="textbtn">Forget the token</button>
+                </div>
+              </details>
+            </div>
+
+            <!-- Edit mode -->
+            <div id="edit-mode-card" data-testid="edit-mode-card" class="card">
+              <h3 id="edit-mode-title">Skills, experience and projects</h3>
+              <label class="switch" for="edit-mode-checkbox">
+                <input type="checkbox" role="switch" id="edit-mode-checkbox" data-testid="edit-mode-checkbox" name="editMode">
+                <span class="track" aria-hidden="true"></span>
+                <span>Show edit buttons on the pages</span>
+              </label>
+              <p class="hint">With this on, the Skills page lets you add and delete skills and groups, and Experience and Projects let you add, edit and delete entries.</p>
+              <p class="hint" id="edit-sample-note" data-testid="edit-sample-note"><b>Note:</b> the jobs and projects that came with the site are samples. Replace them with your own.</p>
+              <ul class="quicklinks">
+                <li><a href="#skills" id="edit-skills-link" data-testid="edit-skills-link">Edit skills →</a></li>
+                <li><a href="#experience" id="edit-experience-link" data-testid="edit-experience-link">Edit experience →</a></li>
+                <li><a href="#projects" id="edit-projects-link" data-testid="edit-projects-link">Edit projects →</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <form id="profile-form" data-testid="profile-form" class="card form profileform" novalidate aria-labelledby="profile-form-title">
+            <h3 id="profile-form-title" data-testid="profile-form-title">Your details</h3>
+
+            <div class="photoedit">
+              <img id="profile-photo-preview" data-testid="profile-photo-preview" src="img/gopi-portrait.jpg" alt="Your photo">
+              <div class="photobtns">
+                <label class="btn line small filebtn" for="profile-photo-input" id="profile-photo-label">Change photo
+                  <input type="file" id="profile-photo-input" data-testid="profile-photo-input" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="profile-photo-error">
+                </label>
+                <button type="button" id="profile-photo-reset-btn" data-testid="profile-photo-reset-btn" class="textbtn" hidden>Use the published photo</button>
+                <p class="hint">JPG, PNG or WebP. Shown up to 1200 px wide.</p>
+                <p class="error" id="profile-photo-error" data-testid="profile-photo-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="profile-name-input">Name <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="profile-name-input" data-testid="profile-name-input" name="name" maxlength="60" autocomplete="name" required aria-describedby="profile-name-error">
+              <p class="error" id="profile-name-error" data-testid="profile-name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="profile-role-input">Role <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="profile-role-input" data-testid="profile-role-input" name="role" maxlength="80" required aria-describedby="profile-role-error" placeholder="e.g. Automation test engineer · SDET">
+              <p class="error" id="profile-role-error" data-testid="profile-role-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="profile-summary-input">Short description <span class="optl">(home page)</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="profile-summary-input" data-testid="profile-summary-input" name="summary" rows="4" maxlength="400" required aria-describedby="profile-summary-error profile-summary-count"></textarea>
+              <p class="hint" id="profile-summary-count" data-testid="profile-summary-count">0 / 400</p>
+              <p class="error" id="profile-summary-error" data-testid="profile-summary-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="profile-key-skills-input">Key skills <span class="optl">(home page, separate with commas)</span></label>
+              <input type="text" id="profile-key-skills-input" data-testid="profile-key-skills-input" name="keySkills" maxlength="300">
+            </div>
+            <div class="fieldrow">
+              <div class="field">
+                <label for="profile-email-input">Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="profile-email-input" data-testid="profile-email-input" name="email" maxlength="100" autocomplete="email" required aria-describedby="profile-email-error">
+                <p class="error" id="profile-email-error" data-testid="profile-email-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="profile-phone-input">Phone <span class="optl">(shown on Contact)</span></label>
+                <input type="tel" id="profile-phone-input" data-testid="profile-phone-input" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="profile-phone-error">
+                <p class="error" id="profile-phone-error" data-testid="profile-phone-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="profile-location-input">Location</label>
+              <input type="text" id="profile-location-input" data-testid="profile-location-input" name="location" maxlength="60">
+            </div>
+            <div class="fieldrow">
+              <div class="field">
+                <label for="profile-linkedin-input">LinkedIn URL</label>
+                <input type="url" id="profile-linkedin-input" data-testid="profile-linkedin-input" name="linkedin" maxlength="200" spellcheck="false" placeholder="https://www.linkedin.com/in/your-name" aria-describedby="profile-linkedin-error">
+                <p class="error" id="profile-linkedin-error" data-testid="profile-linkedin-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="profile-github-input">GitHub URL</label>
+                <input type="url" id="profile-github-input" data-testid="profile-github-input" name="github" maxlength="200" spellcheck="false" aria-describedby="profile-github-error">
+                <p class="error" id="profile-github-error" data-testid="profile-github-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="profile-about-title-input">About: heading</label>
+              <input type="text" id="profile-about-title-input" data-testid="profile-about-title-input" name="aboutTitle" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="profile-about-text-input">About: text</label>
+              <textarea id="profile-about-text-input" data-testid="profile-about-text-input" name="aboutText" rows="5" maxlength="1200"></textarea>
+            </div>
+            <div class="field">
+              <label for="profile-testing-types-input">Testing I cover <span class="optl">(separate with commas)</span></label>
+              <input type="text" id="profile-testing-types-input" data-testid="profile-testing-types-input" name="testingTypes" maxlength="400">
+            </div>
+            <div class="field">
+              <label for="profile-open-to-input">Roles I'm open to <span class="optl">(separate with commas)</span></label>
+              <input type="text" id="profile-open-to-input" data-testid="profile-open-to-input" name="openTo" maxlength="300">
+            </div>
+            <div class="actions">
+              <button type="submit" id="profile-save-btn" data-testid="profile-save-btn" class="btn solid" disabled>Save changes</button>
+              <button type="button" id="profile-undo-btn" data-testid="profile-undo-btn" class="btn line" disabled>Undo edits in this form</button>
+            </div>
+            <p id="profile-status" data-testid="profile-status" class="pubstatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ========================= PROJECT DIALOG ========================= -->
   <dialog id="project-dialog" data-testid="project-dialog" aria-labelledby="project-dialog-title" data-project="">
     <div class="dlg-head">
       <h3 id="project-dialog-title" data-testid="project-dialog-title">Project</h3>
-      <button type="button" id="project-dialog-close-btn" data-testid="project-dialog-close-btn" class="x" aria-label="Close project details">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
+      <button type="button" id="project-dialog-close-btn" data-testid="project-dialog-close-btn" class="x" aria-label="Close project details"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </div>
     <div id="project-dialog-body" data-testid="project-dialog-body" class="dlg-body"></div>
+  </dialog>
+
+  <!-- ========================= EDIT DIALOGS (skills group, job, project) ========================= -->
+  <dialog id="group-dialog" data-testid="group-dialog" aria-labelledby="group-dialog-title">
+    <form id="group-form" data-testid="group-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="group-dialog-title" data-testid="group-dialog-title">Add a skill group</h3>
+        <button type="button" id="group-close-btn" data-testid="group-close-btn" class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="dlg-body formbody">
+        <div class="field">
+          <label for="group-name-input">Group name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="group-name-input" data-testid="group-name-input" name="groupName" maxlength="40" autocomplete="off" required aria-describedby="group-name-error" placeholder="e.g. Performance testing">
+          <p class="error" id="group-name-error" data-testid="group-name-error" aria-live="polite"></p>
+        </div>
+        <div class="field" id="group-skills-field">
+          <label for="group-skills-input">Skills <span class="optl">(separate with commas)</span></label>
+          <input type="text" id="group-skills-input" data-testid="group-skills-input" name="groupSkills" maxlength="300" autocomplete="off" placeholder="e.g. JMeter, Gatling">
+        </div>
+        <div class="actions">
+          <button type="submit" id="group-save-btn" data-testid="group-save-btn" class="btn solid">Save</button>
+          <button type="button" id="group-cancel-btn" data-testid="group-cancel-btn" class="btn line">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="job-dialog" data-testid="job-dialog" aria-labelledby="job-dialog-title">
+    <form id="job-form" data-testid="job-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="job-dialog-title" data-testid="job-dialog-title">Add a job</h3>
+        <button type="button" id="job-close-btn" data-testid="job-close-btn" class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="dlg-body formbody">
+        <div class="field">
+          <label for="job-title-input">Job title <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="job-title-input" data-testid="job-title-input" name="jobTitle" maxlength="80" required aria-describedby="job-title-error" placeholder="e.g. QA automation engineer">
+          <p class="error" id="job-title-error" data-testid="job-title-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="job-company-input">Company <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="job-company-input" data-testid="job-company-input" name="jobCompany" maxlength="100" required aria-describedby="job-company-error" placeholder="e.g. Cixcent · Retail jewellery ERP">
+          <p class="error" id="job-company-error" data-testid="job-company-error" aria-live="polite"></p>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label for="job-from-input">From <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="job-from-input" data-testid="job-from-input" name="jobFrom" maxlength="20" required aria-describedby="job-from-error" placeholder="e.g. Jan 2025">
+            <p class="error" id="job-from-error" data-testid="job-from-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="job-to-input">To</label>
+            <input type="text" id="job-to-input" data-testid="job-to-input" name="jobTo" maxlength="20" aria-describedby="job-to-error" placeholder="e.g. Mar 2026">
+            <p class="error" id="job-to-error" data-testid="job-to-error" aria-live="polite"></p>
+          </div>
+        </div>
+        <label class="check" for="job-current-checkbox"><input type="checkbox" id="job-current-checkbox" data-testid="job-current-checkbox" name="jobCurrent"> I work here now</label>
+        <div class="field">
+          <label for="job-points-input">What you did <span class="optl">(one point per line)</span></label>
+          <textarea id="job-points-input" data-testid="job-points-input" name="jobPoints" rows="6" maxlength="2000"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" id="job-save-btn" data-testid="job-save-btn" class="btn solid">Save</button>
+          <button type="button" id="job-cancel-btn" data-testid="job-cancel-btn" class="btn line">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="project-edit-dialog" data-testid="project-edit-dialog" aria-labelledby="project-edit-dialog-title">
+    <form id="project-edit-form" data-testid="project-edit-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="project-edit-dialog-title" data-testid="project-edit-dialog-title">Add a project</h3>
+        <button type="button" id="project-edit-close-btn" data-testid="project-edit-close-btn" class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="dlg-body formbody">
+        <div class="field">
+          <label for="project-name-input">Project name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="project-name-input" data-testid="project-name-input" name="projectName" maxlength="80" required aria-describedby="project-name-error">
+          <p class="error" id="project-name-error" data-testid="project-name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="project-type-select">Type</label>
+          <select id="project-type-select" data-testid="project-type-select" name="projectType">
+            <option>Web UI</option><option>API</option><option>Mobile</option><option>CI/CD</option><option>Performance</option><option>Database</option><option>Manual</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="project-summary-input">Short description <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="project-summary-input" data-testid="project-summary-input" name="projectSummary" rows="3" maxlength="300" required aria-describedby="project-summary-error"></textarea>
+          <p class="error" id="project-summary-error" data-testid="project-summary-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="project-tools-input">Tools <span class="optl">(separate with commas)</span></label>
+          <input type="text" id="project-tools-input" data-testid="project-tools-input" name="projectTools" maxlength="200" placeholder="e.g. Selenium, Java, TestNG">
+        </div>
+        <div class="field">
+          <label for="project-goal-input">Goal</label>
+          <input type="text" id="project-goal-input" data-testid="project-goal-input" name="projectGoal" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="project-did-input">What I tested or automated <span class="optl">(one per line)</span></label>
+          <textarea id="project-did-input" data-testid="project-did-input" name="projectDid" rows="4" maxlength="1500"></textarea>
+        </div>
+        <div class="field">
+          <label for="project-how-input">How <span class="optl">(one per line)</span></label>
+          <textarea id="project-how-input" data-testid="project-how-input" name="projectHow" rows="4" maxlength="1500"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" id="project-save-btn" data-testid="project-save-btn" class="btn solid">Save</button>
+          <button type="button" id="project-cancel-btn" data-testid="project-cancel-btn" class="btn line">Cancel</button>
+        </div>
+      </div>
+    </form>
   </dialog>
 
   <!-- ========================= LINK DIALOGS ========================= -->
@@ -1055,11 +840,11 @@ test('request a call with country search, date and time range', async ({ page })
   <!-- ========================= FOOTER ========================= -->
   <footer id="site-footer" data-testid="site-footer" class="band dark foot">
     <div class="wrap footrow">
-      <p id="footer-copyright-text" data-testid="footer-copyright-text">© <span id="footer-year-text" data-testid="footer-year-text">2026</span> Gopi Reddy · Automation test engineer</p>
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© <span id="footer-year-text" data-testid="footer-year-text">2026</span> <span id="footer-name-text" data-testid="footer-name-text">Gopi Reddy</span> · <span id="footer-role-text" data-testid="footer-role-text">Automation test engineer</span></p>
       <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
-        <li><a href="https://www.linkedin.com/" id="footer-linkedin-link" data-testid="footer-linkedin-link" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/"       id="footer-github-link"   data-testid="footer-github-link"   target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="#locators"                 id="footer-locators-link" data-testid="footer-locators-link">Locator guide</a></li>
+        <li id="footer-linkedin-item" hidden><a href="#" id="footer-linkedin-link" data-testid="footer-linkedin-link" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li id="footer-github-item"><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="resume/" id="footer-resume-link" data-testid="footer-resume-link">Resume builder</a></li>
       </ul>
     </div>
   </footer>
@@ -1068,10 +853,12 @@ test('request a call with country search, date and time range', async ({ page })
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 
+  <script src="js/profile-data.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/portfolio.js"></script>
   <script src="js/links.js"></script>
   <script src="js/main.js"></script>
   <script src="js/media-items.js"></script>
   <script src="js/media.js"></script>
-  <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
