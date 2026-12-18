@@ -2,9 +2,9 @@
   {
     "slug": "manual-testing",
     "title": "Manual Testing: Beginner to Advanced",
-    "level": "Start here · No experience needed",
+    "level": "Beginner friendly · No experience needed",
     "color": "#e8251a",
-    "summary": "Everything a tester needs before automation: what testing is, how real IT teams test, how to design test cases, report bugs and work in Agile, explained with real-time examples from real projects.",
+    "summary": "Everything a manual tester needs: what testing is, how real IT teams test, how to design test cases, report bugs and work in Agile, explained with real-time examples from real projects.",
     "covers": [
       "SDLC & STLC",
       "Testing types",
@@ -28,7 +28,7 @@
       "Freshers who want their first job as a software tester",
       "People moving into IT from another field",
       "Developers or support staff who need to test properly",
-      "Testers who learned on the job and want the complete picture before learning automation"
+      "Testers who learned on the job and want the complete picture of testing"
     ],
     "parts": {
       "Part 1 · Foundations": "Start from zero. Install the free tools a tester uses, learn what testing really is and why companies pay for it, how software is built (SDLC), the six phases of testing (STLC), and the basic words every tester must use correctly.",
@@ -41,9 +41,9 @@
   {
     "slug": "selenium-java",
     "title": "Selenium with Java: Zero to Framework",
-    "level": "Automation · After manual testing",
+    "level": "Automation · Java · Start any time",
     "color": "#2e7d32",
-    "soon": "Next · being written now",
+    "soon": "Lessons being written now",
     "summary": "Install Java, Eclipse and Maven step by step, learn the Java you need for Selenium, then WebDriver, TestNG, Page Object Model, data-driven and hybrid frameworks, SQL with JDBC, REST Assured, Jenkins and interview preparation.",
     "covers": [
       "Setup & downloads",
@@ -67,7 +67,7 @@
     ],
     "who": [
       "Manual testers moving into automation",
-      "Freshers who finished the Manual Testing course",
+      "Freshers starting straight with automation: no other course needed first",
       "Anyone who wants an automation testing job with Java",
       "Testers who use Selenium at work but never built a framework themselves"
     ],
@@ -385,9 +385,9 @@
   {
     "slug": "playwright-typescript",
     "title": "Playwright with TypeScript: Zero to Senior",
-    "level": "Automation · Modern stack",
+    "level": "Automation · TypeScript · Start any time",
     "color": "#2f5fbf",
-    "soon": "Coming after Selenium",
+    "soon": "Lessons being written now",
     "summary": "Install Node.js, VS Code and Playwright, learn the TypeScript you need, then locators, auto-waiting, fixtures, API testing, network mocking, visual and accessibility checks, a full framework, CI with GitHub Actions and AI-assisted testing.",
     "covers": [
       "Setup & downloads",
@@ -412,7 +412,7 @@
     "who": [
       "Selenium testers moving to a modern tool",
       "Manual testers starting automation with JavaScript or TypeScript",
-      "Freshers who finished the Manual Testing course",
+      "Freshers starting straight with automation: no other course needed first",
       "Developers who want to write reliable end-to-end tests"
     ],
     "parts": {

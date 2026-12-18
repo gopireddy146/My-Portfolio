@@ -249,6 +249,8 @@ npx serve .
 | Languages: Java, TypeScript, JavaScript, Python | Being written |
 | Notes | 8 notes ready to sell, 4 being written |
 
+No course is locked behind another. Each one stands on its own, so a learner can start with Manual Testing, Selenium or Playwright, whichever they need.
+
 ### The Manual Testing course
 
 | Part | Modules |

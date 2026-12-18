@@ -281,7 +281,7 @@ def build_track(kind, label):
     intro = {'courses': ('Testing courses, from zero to job-ready',
                          'Free, step-by-step courses that take a complete beginner to the level of an experienced tester: '
                          'every topic with a real-time example from real IT projects, installation guides with download buttons, '
-                         'practice tasks and interview questions.'),
+                         'practice tasks and interview questions. Every course stands on its own: start with whichever one you need.'),
              'languages': ('Programming languages for testers',
                            'Each language taught for testing: what a topic is, why a tester needs it, when to use it, '
                            'and how it looks in real Selenium or Playwright code.')}[kind]
