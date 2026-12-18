@@ -674,6 +674,7 @@ test('request a call with country search, date and time range', async ({ page })
         <ul id="media-grid" data-testid="media-grid" class="mediagrid" aria-label="Photos and videos" aria-busy="true"></ul>
         <p id="media-empty-text" data-testid="media-empty-text" class="mediaempty" hidden>Nothing here yet. Use Add media to add photos and videos.</p>
         <p id="media-note-text" data-testid="media-note-text" class="note">Media added with “Add media” is kept in this browser, at full quality.</p>
+        <p id="media-hidden-text" data-testid="media-hidden-text" class="note mediahidden" hidden><span id="media-hidden-count-text" data-testid="media-hidden-count-text"></span> <button type="button" id="media-restore-btn" data-testid="media-restore-btn" class="textbtn">Show them again</button></p>
       </div>
     </section>
 
@@ -957,7 +958,8 @@ test('request a call with country search, date and time range', async ({ page })
         <button type="button" id="media-share-btn" data-testid="media-share-btn" class="vbtn" aria-haspopup="true" aria-expanded="false" aria-controls="media-share-panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button>
         <button type="button" id="media-pip-btn" data-testid="media-pip-btn" class="vbtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"/></svg><span>Mini player</span></button>
         <button type="button" id="media-fullscreen-btn" data-testid="media-fullscreen-btn" class="vbtn" data-state="off"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
-        <button type="button" id="media-remove-btn" data-testid="media-remove-btn" class="vbtn danger" data-state="idle" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Remove</span></button>
+        <button type="button" id="media-edit-btn" data-testid="media-edit-btn" class="vbtn" aria-haspopup="dialog" aria-controls="edit-media-dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Edit</span></button>
+        <button type="button" id="media-delete-btn" data-testid="media-delete-btn" class="vbtn danger" data-state="idle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete</span></button>
         <button type="button" id="media-viewer-close-btn" data-testid="media-viewer-close-btn" class="vbtn icon" aria-label="Close viewer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
@@ -1000,6 +1002,52 @@ test('request a call with country search, date and time range', async ({ page })
           <button type="submit" id="add-media-save-btn" data-testid="add-media-save-btn" class="btn solid" disabled>Add media</button>
           <button type="button" id="add-media-cancel-btn" data-testid="add-media-cancel-btn" class="btn line">Cancel</button>
         </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-media-dialog" data-testid="edit-media-dialog" aria-labelledby="edit-media-dialog-title">
+    <form id="edit-media-form" data-testid="edit-media-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="edit-media-dialog-title" data-testid="edit-media-dialog-title">Edit media</h3>
+        <button type="button" id="edit-media-close-btn" data-testid="edit-media-close-btn" class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="dlg-body">
+        <div class="editcur" id="edit-media-current" data-testid="edit-media-current">
+          <span class="editthumb" id="edit-media-thumb" data-testid="edit-media-thumb"></span>
+          <span class="editinfo">
+            <b id="edit-media-file-name" data-testid="edit-media-file-name"></b>
+            <span id="edit-media-file-meta" data-testid="edit-media-file-meta"></span>
+          </span>
+        </div>
+        <div class="field">
+          <label for="edit-media-title-input" id="edit-media-title-label">Title <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="edit-media-title-input" data-testid="edit-media-title-input" name="mediaTitle" maxlength="80" autocomplete="off"
+                 required aria-describedby="edit-media-title-error" aria-invalid="false">
+          <p class="error" id="edit-media-title-error" data-testid="edit-media-title-error" aria-live="polite"></p>
+        </div>
+        <label class="dropzone compact" id="edit-media-dropzone" data-testid="edit-media-dropzone" data-state="idle">
+          <b>Change the photo or video</b>
+          <span>Optional. Choose a new file to put in its place, in full quality (up to 500 MB).</span>
+          <input type="file" id="edit-media-file-input" data-testid="edit-media-file-input" name="mediaFile"
+                 accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" aria-describedby="edit-media-new-file">
+        </label>
+        <p class="newfile" id="edit-media-new-file" data-testid="edit-media-new-file" data-state="ok" hidden>
+          <span id="edit-media-new-file-text" data-testid="edit-media-new-file-text"></span>
+          <button type="button" id="edit-media-keep-btn" data-testid="edit-media-keep-btn" class="textbtn">Keep the current file</button>
+        </p>
+        <p class="editnote" id="edit-media-site-note" data-testid="edit-media-site-note" hidden>
+          This item is part of the site, so changes here are kept in this browser only. Other visitors still see the original.
+          <button type="button" id="edit-media-reset-btn" data-testid="edit-media-reset-btn" class="textbtn" hidden>Restore the original</button>
+        </p>
+        <p class="error" id="edit-media-error" data-testid="edit-media-error" aria-live="polite"></p>
+        <div class="progress" id="edit-media-progress" data-testid="edit-media-progress" hidden><span></span></div>
+        <div class="actions editactions">
+          <button type="submit" id="edit-media-save-btn" data-testid="edit-media-save-btn" class="btn solid" disabled>Save changes</button>
+          <button type="button" id="edit-media-cancel-btn" data-testid="edit-media-cancel-btn" class="btn line">Cancel</button>
+          <button type="button" id="edit-media-delete-btn" data-testid="edit-media-delete-btn" class="btn line danger" data-state="idle">Delete</button>
+        </div>
+        <p class="editmore"><button type="button" id="edit-media-add-btn" data-testid="edit-media-add-btn" class="textbtn">+ Add more photos or videos</button></p>
       </div>
     </form>
   </dialog>

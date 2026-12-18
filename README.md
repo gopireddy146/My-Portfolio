@@ -44,7 +44,7 @@ The site is also built as a **practice target for test automation**: every eleme
 | **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
 | **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
 | **Links** (`#links`) | "Find me online": my profile links (LinkedIn, GitHub, YouTube, Facebook…). Clicking a link opens a pop-up with **Open link** and **Copy link**. An **Add link** button adds more |
-| **Media** (`#media`) | Photos and videos in a grid with All / Photos / Videos filters. Clicking one opens a full-screen viewer: previous and next (buttons, arrow keys, swipe, scroll wheel, thumbnail strip), **Download** in the original quality, **Share**, **Full screen**, and a **Mini player** for videos. An **Add media** button adds files in full quality |
+| **Media** (`#media`) | Photos and videos in a grid with All / Photos / Videos filters. Clicking one opens a full-screen viewer: previous and next (buttons, arrow keys, swipe, scroll wheel, thumbnail strip), **Download** in the original quality, **Share**, **Full screen**, **Edit**, **Delete**, and for videos the site's own player with a ⋮ menu (Download, Playback speed, Mini player). An **Add media** button adds files in full quality |
 | **Contact** | Contact details and a contact form that emails the message to me |
 | **Courses** (`courses/`) | Free courses from zero to job-ready. **Manual Testing: Beginner to Advanced** is live (22 modules); **Selenium with Java** and **Playwright with TypeScript** are being written |
 | **Languages** (`languages/`) | Java, TypeScript, JavaScript and Python taught for testers (being written) |
@@ -278,13 +278,37 @@ Clicking a card opens it on a full-screen dark viewer, sized to fit the screen w
 
 | Action | How |
 |---|---|
-| Previous / next | **‹ ›** buttons, **← →** keys, swipe on a phone, mouse wheel or trackpad, or a click on the thumbnail strip at the bottom. It wraps round from the last item to the first |
+| Previous / next | **‹ ›** buttons, **← →** keys, swipe left or right (on photos **and** videos; the picture follows your finger, and a short drag springs back), drag with the mouse, mouse wheel or trackpad, or a tap on the thumbnail strip at the bottom. It wraps round from the last item to the first |
 | **Download** | Downloads the **original file**, byte for byte, with its own name. Nothing is re-encoded, so a 4K video downloads as 4K |
 | **Share** | On phones (and browsers that have a system share menu) it opens the device's own share sheet, which lists every app installed that can take it: WhatsApp, Telegram, Gmail, Instagram, Nearby Share/AirDrop and so on. The photo file itself is shared, with its link. Where the browser has no share sheet, a panel shows **WhatsApp, Telegram, Facebook, X, LinkedIn, Email** and **Copy link** |
 | **Full screen** (maximise) | Fills the whole screen; press again or **Esc** to come back. Arrow keys still move between items |
 | **Mini player** (minimise) | Videos only, in browsers that support picture-in-picture. The video keeps playing in a small floating window while the visitor scrolls the page. The small window's "back to tab" button opens it in the viewer again, still playing; its ✕ stops it |
-| **Remove** | Only for items added in this browser; asks for a second click to confirm |
-| Close | **✕** or **Esc** |
+| **Edit** | Opens the Edit pop-up (below) for this photo or video |
+| **Delete** | For every item. The first press turns the button red and asks again; the second press deletes |
+| Close | **✕** or **Esc** (Esc first closes an open menu or share list) |
+
+### The video player
+
+Videos use the site's own controls instead of the phone's built-in ones, so they behave the same on every phone and computer:
+
+- **Big ▶ button** in the middle, and a bottom bar with **play/pause**, **mute**, the time (`0:03 / 0:05`), a red **seek bar**, and **⋮**.
+- **Tap the video** to play or pause. While a video plays, the controls fade out after a few seconds; on a phone the first tap only brings them back, the next tap pauses.
+- **⋮ menu:** **Download** (original file), **Playback speed** (0.25× to 2×), **Mini player**. A tap **anywhere outside the menu closes it**, and that tap does nothing else (it doesn't pause or play the video). Esc also closes it.
+- Keys: **Space** or **K** play/pause, **M** mute, **F** full screen, **← →** on the seek bar jump 5 seconds.
+
+### Edit
+
+**Edit** opens a pop-up showing the current file (picture, name, type, size and resolution) with:
+
+| Part | What it does |
+|---|---|
+| **Title** | Required. Spaces only are not allowed ("Enter a title.") |
+| **Change the photo or video** | Optional. Choose a new file to put in its place, in full quality. Same rules as Add media; a wrong file shows the reason, and **Keep the current file** undoes the choice |
+| **Save changes** | Turns on only when something has changed and the title is valid |
+| **Delete** | Press twice to delete this item |
+| **+ Add more photos or videos** | Closes Edit and opens Add media |
+
+**Published items** (from `js/media-items.js`) can be edited and deleted too, but only **in this browser**: other visitors still see the original, and the card says "Changed in this browser". **Restore the original** (in Edit) undoes the changes. A deleted published item leaves a line under the grid, "1 item of the site is deleted in this browser", with **Show them again**. To change or remove a published item for everyone, edit `js/media-items.js`.
 
 Every item shown to everyone has its own link, for example `…/My-Portfolio/#media-gopi-portrait`. Opening that link opens the viewer on that item.
 
@@ -327,7 +351,11 @@ Size limits: GitHub warns above 50 MB and refuses files above **100 MB**, and a 
 | Media card | `media-card` with `data-media` (id), `data-type` (`image`/`video`), `data-source` (`site`/`browser`); published items also have id `media-<id>-card` |
 | Viewer | `media-viewer`; full-screen box `media-viewer-box`; title `media-viewer-title`; details `media-viewer-meta`; status `media-viewer-status` |
 | Shown item | `media-image` or `media-video` inside `media-frame` |
-| Viewer buttons | `media-prev-btn`, `media-next-btn`, `media-download-link`, `media-share-btn`, `media-pip-btn`, `media-fullscreen-btn` (`data-state` on/off), `media-remove-btn` (`data-state` idle/confirm), `media-viewer-close-btn` |
+| Viewer buttons | `media-prev-btn`, `media-next-btn`, `media-download-link`, `media-share-btn`, `media-pip-btn`, `media-fullscreen-btn` (`data-state` on/off), `media-edit-btn`, `media-delete-btn` (`data-state` idle/confirm), `media-viewer-close-btn` |
+| Video player | `media-player` (`data-state` paused/playing/ended; class `idle` when the controls are hidden), `media-big-play-btn`, `media-controls`, `media-play-btn`, `media-mute-btn`, `media-time-text`, `media-seek-input` (0 to 1000), `media-more-btn` (`aria-expanded`) |
+| ⋮ menu | `media-more-menu`; `media-menu-download-link`, `media-menu-speed-btn`, `media-menu-pip-btn`; speeds `media-speed-option` with `data-speed` and `aria-checked`; `media-menu-back-btn` |
+| Edit pop-up | `edit-media-dialog`, `edit-media-thumb`, `edit-media-file-name`, `edit-media-file-meta`, `edit-media-title-input`, `edit-media-title-error`, `edit-media-file-input`, `edit-media-new-file` (`data-state` ok/error), `edit-media-new-file-text`, `edit-media-keep-btn`, `edit-media-site-note`, `edit-media-reset-btn`, `edit-media-error`, `edit-media-save-btn`, `edit-media-cancel-btn`, `edit-media-delete-btn` (`data-state` idle/confirm), `edit-media-add-btn`, `edit-media-close-btn` |
+| Deleted published items | `media-hidden-text`, `media-hidden-count-text`, `media-restore-btn` |
 | Thumbnail strip | `media-strip`; buttons `media-strip-btn` with `data-media` |
 | Share panel | `media-share-panel`; app links `media-share-site-link` with `data-site` (`whatsapp`, `telegram`, `facebook`, `x`, `linkedin`, `email`); `media-copy-link-btn` |
 | Add media form | `add-media-dialog`, `add-media-file-input`, `add-media-file-item` (one per chosen file), `add-media-title-input`, `add-media-error`, `add-media-progress`, `add-media-save-btn`, `add-media-cancel-btn` |
@@ -633,9 +661,17 @@ test('pick tomorrow in the date wheel', async ({ page }) => {
 - A 4000 × 3000 photo shows the `12 MP` badge; a 1920 × 1080 video shows `1080p` and its length
 - Downloaded file has the same name and the same SHA-256 hash as the original (no quality loss)
 - ‹ on the first item goes to the last; › on the last goes to the first; ← → keys, swipe and wheel all move
+- Swipe left/right works on a video as well as a photo; an up-down swipe or a short drag does not move
+- Tap the video: plays; tap again: pauses. While playing, the controls hide; on a phone the first tap only shows them
+- Open ⋮, then tap the video: the menu closes and the video does **not** start or stop
+- Playback speed 1.5× sets the speed and closes the menu; ⋮ then shows "1.5×"
 - Full screen turns on and off and the viewer stays open; Esc in the viewer closes it
-- Share with a share sheet receives the file; without one, the panel shows the app links and Copy link copies the item's URL
-- Remove asks for a second click; added items survive a reload
+- Share with a share sheet receives the file; without one, the panel shows the app links and Copy link copies the item's URL; a tap outside closes the list
+- Delete asks for a second press; deleting the last item shows the one before it
+- Edit: blank or spaces-only title is refused; Save stays off until something changes; a `.txt` as the new file is refused; a new photo replaces the old one and Download gives the new file
+- Edit a published item: "Changed in this browser" appears; Restore the original brings it back
+- Delete a published item: it disappears, the "deleted in this browser" line appears, its `#media-…` link no longer opens it; Show them again brings it back
+- Added, edited and deleted items stay that way after a reload
 - Opening `#media-gopi-portrait` opens the viewer on that photo
 
 **Other sections**
