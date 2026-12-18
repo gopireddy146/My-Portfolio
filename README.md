@@ -21,13 +21,14 @@ The site is also built as a **practice target for test automation**: every eleme
 6. [Courses, Languages and Notes](#courses-languages-and-notes)
 7. [Selling the notes with Instamojo](#selling-the-notes-with-instamojo)
 8. [Links: Find me online](#links-find-me-online)
-9. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
-10. [Form rules (validation)](#form-rules-validation)
-11. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
-12. [Test scenarios to practise](#test-scenarios-to-practise)
-13. [Customising the content](#customising-the-content)
-14. [Accessibility and browser support](#accessibility-and-browser-support)
-15. [Author](#author)
+9. [Media: photos and videos](#media-photos-and-videos)
+10. [Contact form: how messages reach me](#contact-form-how-messages-reach-me)
+11. [Form rules (validation)](#form-rules-validation)
+12. [Testing guide: locators and sample tests](#testing-guide-locators-and-sample-tests)
+13. [Test scenarios to practise](#test-scenarios-to-practise)
+14. [Customising the content](#customising-the-content)
+15. [Accessibility and browser support](#accessibility-and-browser-support)
+16. [Author](#author)
 
 ---
 
@@ -43,6 +44,7 @@ The site is also built as a **practice target for test automation**: every eleme
 | **Framework** | How my automation framework is layered, with the project folder structure and a Copy button |
 | **Locators** | Locator priority, naming convention, a table of key locators, and Selenium Java and Playwright samples in tabs |
 | **Links** (`#links`) | "Find me online": my profile links (LinkedIn, GitHub, YouTube, Facebook…). Clicking a link opens a pop-up with **Open link** and **Copy link**. An **Add link** button adds more |
+| **Media** (`#media`) | Photos and videos in a grid with All / Photos / Videos filters. Clicking one opens a full-screen viewer: previous and next (buttons, arrow keys, swipe, scroll wheel, thumbnail strip), **Download** in the original quality, **Share**, **Full screen**, and a **Mini player** for videos. An **Add media** button adds files in full quality |
 | **Contact** | Contact details and a contact form that emails the message to me |
 | **Courses** (`courses/`) | Free courses from zero to job-ready. **Manual Testing: Beginner to Advanced** is live (22 modules); **Selenium with Java** and **Playwright with TypeScript** are being written |
 | **Languages** (`languages/`) | Java, TypeScript, JavaScript and Python taught for testers (being written) |
@@ -59,6 +61,7 @@ Other features: sticky navigation that highlights the current section, mobile me
 - **Contact form delivery:** [FormSubmit](https://formsubmit.co), a free form-to-email service (no account, no server code)
 - **Courses and lessons:** written in Markdown, turned into static pages by `tools/build.py` (Python, with the `markdown` and `pygments` packages)
 - **Notes payments:** [Instamojo](https://www.instamojo.com) payment links
+- **Media added in the browser:** kept in IndexedDB (the browser's own storage), as the original file
 - **Hosting:** GitHub Pages (free)
 
 ---
@@ -86,9 +89,12 @@ My-Portfolio/
 │   ├── main.js                Portfolio: menu, filters, dialog, tabs, contact form
 │   ├── learn.js               Courses and notes: menu, copy buttons, filters, unlock pop-up
 │   ├── payment-links.js       Instamojo links for each notes (edit this to start selling)
-│   └── links.js               The links shown to everyone in "Find me online"
+│   ├── links.js               The links shown to everyone in "Find me online"
+│   ├── media.js               Media: grid, viewer, download, share, full screen, mini player, Add media
+│   └── media-items.js         The photos and videos shown to everyone in Media
+├── media/                     Photo and video files shown to everyone (listed in js/media-items.js)
 ├── img/
-│   └── gopi-portrait.jpg      Photo in the hero section
+│   └── gopi-portrait.jpg      Photo in the hero section (also the first item in Media)
 └── README.md
 ```
 
@@ -259,6 +265,74 @@ window.SITE_LINKS = [
 | Pop-up | `link-dialog`; title `link-dialog-title`; URL `link-dialog-url` |
 | Open / Copy / Remove | `link-dialog-open-link`, `link-dialog-copy-btn` (`data-state` idle/copied/selected), `link-dialog-remove-btn` |
 | Add link form | `add-link-dialog`, `add-link-name-input`, `add-link-url-input`, `add-link-name-error`, `add-link-url-error`, `add-link-save-btn`, `add-link-cancel-btn` |
+
+---
+
+## Media: photos and videos
+
+The **Media** section shows photos and videos as cards. Each card has a badge with its quality: megapixels for photos (e.g. `12 MP`), resolution and length for videos (e.g. `1080p · 0:05`, `4K · 2:10`). The **All / Photos / Videos** buttons filter the grid and show a count.
+
+### The viewer
+
+Clicking a card opens it on a full-screen dark viewer, sized to fit the screen without cropping. The top bar shows the title and the details: position (`2 of 5`), width × height, quality, length and file size.
+
+| Action | How |
+|---|---|
+| Previous / next | **‹ ›** buttons, **← →** keys, swipe on a phone, mouse wheel or trackpad, or a click on the thumbnail strip at the bottom. It wraps round from the last item to the first |
+| **Download** | Downloads the **original file**, byte for byte, with its own name. Nothing is re-encoded, so a 4K video downloads as 4K |
+| **Share** | On phones (and browsers that have a system share menu) it opens the device's own share sheet, which lists every app installed that can take it: WhatsApp, Telegram, Gmail, Instagram, Nearby Share/AirDrop and so on. The photo file itself is shared, with its link. Where the browser has no share sheet, a panel shows **WhatsApp, Telegram, Facebook, X, LinkedIn, Email** and **Copy link** |
+| **Full screen** (maximise) | Fills the whole screen; press again or **Esc** to come back. Arrow keys still move between items |
+| **Mini player** (minimise) | Videos only, in browsers that support picture-in-picture. The video keeps playing in a small floating window while the visitor scrolls the page. The small window's "back to tab" button opens it in the viewer again, still playing; its ✕ stops it |
+| **Remove** | Only for items added in this browser; asks for a second click to confirm |
+| Close | **✕** or **Esc** |
+
+Every item shown to everyone has its own link, for example `…/My-Portfolio/#media-gopi-portrait`. Opening that link opens the viewer on that item.
+
+### Add media
+
+**Add media** opens a pop-up to choose one or many files (or drop them on the box):
+
+- **Photos:** JPEG, PNG, WebP, GIF, AVIF. **Videos:** MP4, WebM, MOV (MOV only if the browser can play it).
+- Up to **500 MB per file**. Files that aren't photos or videos, are too large or can't be played are listed with the reason and skipped.
+- With one file, an optional **Title** field appears; otherwise the file name is used.
+- **Quality is never reduced.** The file is stored exactly as chosen, so the viewer and Download give the full resolution. Only the small grid picture is a reduced copy (640 px wide), so the grid stays fast.
+- If the browser doesn't have enough free space, it says how much is needed and how much is free.
+
+Media added this way is saved **in that browser only** (IndexedDB) and marked "Added in this browser". It survives reloads but other visitors don't see it, because a GitHub Pages site has no server to upload to. These items can't be shared as a link either (they have no web address), so Share sends the file itself where the browser allows it, and otherwise says to download it and share the file.
+
+### Show a photo or video to every visitor
+
+1. Put the file in the `media/` folder of the repository (on GitHub: **Add file → Upload files**).
+2. Add a line to `js/media-items.js`, then commit. No rebuild needed:
+
+```js
+window.SITE_MEDIA = [
+  { type: 'image', title: 'Gopi Reddy', src: 'img/gopi-portrait.jpg', width: 698, height: 554, size: 55807 },
+  { type: 'image', title: 'Team outing', src: 'media/team-outing.jpg', width: 4000, height: 3000 },
+  { type: 'video', title: 'Framework demo', src: 'media/framework-demo.mp4', thumb: 'media/framework-demo.jpg',
+    width: 1920, height: 1080, duration: 95 },
+];
+```
+
+`src` is the full-quality file (what Download gives); `thumb` is an optional smaller picture for the grid (for videos, a still frame). `width`, `height`, `duration` (seconds) and `size` (bytes) are optional; they fill in the badges and the details line.
+
+Size limits: GitHub warns above 50 MB and refuses files above **100 MB**, and a GitHub Pages site should stay under 1 GB in total. For longer videos, export MP4 (H.264 + AAC, which plays everywhere) at a sensible bitrate, or post them on YouTube and add the link in **Links**.
+
+### Locators
+
+| Element | id / data-testid |
+|---|---|
+| Add media button | `media-add-btn` |
+| Filters | `media-filter-btn` with `data-filter` (`all`, `image`, `video`) and `aria-pressed` |
+| Media card | `media-card` with `data-media` (id), `data-type` (`image`/`video`), `data-source` (`site`/`browser`); published items also have id `media-<id>-card` |
+| Viewer | `media-viewer`; full-screen box `media-viewer-box`; title `media-viewer-title`; details `media-viewer-meta`; status `media-viewer-status` |
+| Shown item | `media-image` or `media-video` inside `media-frame` |
+| Viewer buttons | `media-prev-btn`, `media-next-btn`, `media-download-link`, `media-share-btn`, `media-pip-btn`, `media-fullscreen-btn` (`data-state` on/off), `media-remove-btn` (`data-state` idle/confirm), `media-viewer-close-btn` |
+| Thumbnail strip | `media-strip`; buttons `media-strip-btn` with `data-media` |
+| Share panel | `media-share-panel`; app links `media-share-site-link` with `data-site` (`whatsapp`, `telegram`, `facebook`, `x`, `linkedin`, `email`); `media-copy-link-btn` |
+| Add media form | `add-media-dialog`, `add-media-file-input`, `add-media-file-item` (one per chosen file), `add-media-title-input`, `add-media-error`, `add-media-progress`, `add-media-save-btn`, `add-media-cancel-btn` |
+
+Upload in a test with Selenium `sendKeys(path)` on `add-media-file-input`, or Playwright `setInputFiles()`.
 
 ---
 
@@ -554,6 +628,16 @@ test('pick tomorrow in the date wheel', async ({ page }) => {
 - `www.linkedin.com/in/x` is saved as `https://www.linkedin.com/in/x`
 - Added links survive a page reload; Remove deletes only browser-added links
 
+**Media**
+- Add a JPEG, a PNG, an MP4 and a `.txt` together: the text file is listed as "Not a photo or video" and the button reads "Add 3 files"
+- A 4000 × 3000 photo shows the `12 MP` badge; a 1920 × 1080 video shows `1080p` and its length
+- Downloaded file has the same name and the same SHA-256 hash as the original (no quality loss)
+- ‹ on the first item goes to the last; › on the last goes to the first; ← → keys, swipe and wheel all move
+- Full screen turns on and off and the viewer stays open; Esc in the viewer closes it
+- Share with a share sheet receives the file; without one, the panel shows the app links and Copy link copies the item's URL
+- Remove asks for a second click; added items survive a reload
+- Opening `#media-gopi-portrait` opens the viewer on that photo
+
 **Other sections**
 - Project filters show the right cards and count
 - Project dialog opens, shows the right project, closes with ✕, Esc and backdrop click
@@ -580,7 +664,7 @@ Colours, fonts and spacing are set at the top of `css/style.css` (`:root` variab
 ## Accessibility and browser support
 
 - Every field has a label and an error message linked with `aria-describedby`
-- Full keyboard support, including the country list and the date wheels
+- Full keyboard support, including the country list, the date wheels and the media viewer (← → to move, Esc to close)
 - Visible focus outlines; animations are turned off for people who prefer reduced motion
 - Light and dark themes follow the device setting
 - Works in current Chrome, Edge, Firefox and Safari, on desktop and mobile

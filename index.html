@@ -51,6 +51,7 @@
         <li><a href="courses/"    id="nav-courses-link"    data-testid="nav-courses-link">Courses</a></li>
         <li><a href="languages/"  id="nav-languages-link"  data-testid="nav-languages-link">Languages</a></li>
         <li><a href="notes/"      id="nav-notes-link"      data-testid="nav-notes-link">Notes</a></li>
+        <li><a href="#media"      id="nav-media-link"      data-testid="nav-media-link"      data-section="media">Media</a></li>
         <li><a href="#links"      id="nav-links-link"      data-testid="nav-links-link"      data-section="links">Links</a></li>
         <li><a href="#contact"    id="nav-contact-link"    data-testid="nav-contact-link"    data-section="contact" class="cta">Contact</a></li>
       </ul>
@@ -651,6 +652,31 @@ test('request a call with country search, date and time range', async ({ page })
       </div>
     </section>
 
+    <!-- ========================= MEDIA ========================= -->
+    <!-- Published media comes from js/media-items.js (files in the media/ folder). "Add media" keeps files in the
+         visitor's own browser (IndexedDB) at full quality. Cards open the viewer; nothing opens a new page. -->
+    <section id="media" data-testid="media-section" class="band mediaband" aria-labelledby="media-title">
+      <div class="wrap">
+        <div class="headrow">
+          <div>
+            <h2 id="media-title" data-testid="media-title">Photos and videos</h2>
+            <p id="media-lead-text" data-testid="media-lead-text" class="lead">Open any photo or video to see it large, move through them, download it in full quality or share it.</p>
+          </div>
+          <button type="button" id="media-add-btn" data-testid="media-add-btn" class="btn solid" aria-haspopup="dialog" aria-controls="add-media-dialog">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add media</span>
+          </button>
+        </div>
+        <div class="filters mediafilters" role="group" aria-label="Show photos or videos" id="media-filter-group" data-testid="media-filter-group">
+          <button type="button" data-testid="media-filter-btn" data-filter="all" aria-pressed="true">All <span class="fcount" data-count="all">0</span></button>
+          <button type="button" data-testid="media-filter-btn" data-filter="image" aria-pressed="false">Photos <span class="fcount" data-count="image">0</span></button>
+          <button type="button" data-testid="media-filter-btn" data-filter="video" aria-pressed="false">Videos <span class="fcount" data-count="video">0</span></button>
+        </div>
+        <ul id="media-grid" data-testid="media-grid" class="mediagrid" aria-label="Photos and videos" aria-busy="true"></ul>
+        <p id="media-empty-text" data-testid="media-empty-text" class="mediaempty" hidden>Nothing here yet. Use Add media to add photos and videos.</p>
+        <p id="media-note-text" data-testid="media-note-text" class="note">Media added with “Add media” is kept in this browser, at full quality.</p>
+      </div>
+    </section>
+
     <!-- ========================= CONTACT ========================= -->
     <section id="contact" data-testid="contact-section" class="band panel" aria-labelledby="contact-title">
       <div class="wrap two">
@@ -918,6 +944,66 @@ test('request a call with country search, date and time range', async ({ page })
     </form>
   </dialog>
 
+  <!-- ========================= MEDIA DIALOGS ========================= -->
+  <dialog id="media-viewer" data-testid="media-viewer" class="viewer" aria-labelledby="media-viewer-title" data-media="" data-type="">
+   <div class="vbox" id="media-viewer-box" data-testid="media-viewer-box">
+    <div class="vbar">
+      <div class="vinfo">
+        <p id="media-viewer-title" data-testid="media-viewer-title" class="vtitle">Media</p>
+        <p id="media-viewer-meta" data-testid="media-viewer-meta" class="vmeta"></p>
+      </div>
+      <div class="vtools" role="toolbar" aria-label="Media actions">
+        <a id="media-download-link" data-testid="media-download-link" class="vbtn" href="#" download><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Download</span></a>
+        <button type="button" id="media-share-btn" data-testid="media-share-btn" class="vbtn" aria-haspopup="true" aria-expanded="false" aria-controls="media-share-panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share</span></button>
+        <button type="button" id="media-pip-btn" data-testid="media-pip-btn" class="vbtn" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"/></svg><span>Mini player</span></button>
+        <button type="button" id="media-fullscreen-btn" data-testid="media-fullscreen-btn" class="vbtn" data-state="off"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full screen</span></button>
+        <button type="button" id="media-remove-btn" data-testid="media-remove-btn" class="vbtn danger" data-state="idle" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Remove</span></button>
+        <button type="button" id="media-viewer-close-btn" data-testid="media-viewer-close-btn" class="vbtn icon" aria-label="Close viewer"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div class="vshare" id="media-share-panel" data-testid="media-share-panel" hidden>
+      <p id="media-share-text" class="vsharetext">Share to</p>
+      <div class="vsharelinks" id="media-share-links" data-testid="media-share-links"></div>
+    </div>
+    <div class="vstage" id="media-stage" data-testid="media-stage">
+      <button type="button" class="vnav prev" id="media-prev-btn" data-testid="media-prev-btn" aria-label="Previous"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="vframe" id="media-frame" data-testid="media-frame"></div>
+      <button type="button" class="vnav next" id="media-next-btn" data-testid="media-next-btn" aria-label="Next"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <ul class="vstrip" id="media-strip" data-testid="media-strip" aria-label="All media"></ul>
+    <p class="vstatus" id="media-viewer-status" data-testid="media-viewer-status" role="status" aria-live="polite"></p>
+   </div>
+  </dialog>
+
+  <dialog id="add-media-dialog" data-testid="add-media-dialog" aria-labelledby="add-media-dialog-title">
+    <form id="add-media-form" data-testid="add-media-form" novalidate>
+      <div class="dlg-head">
+        <h3 id="add-media-dialog-title" data-testid="add-media-dialog-title">Add photos and videos</h3>
+        <button type="button" id="add-media-close-btn" data-testid="add-media-close-btn" class="x" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="dlg-body">
+        <label class="dropzone" id="add-media-dropzone" data-testid="add-media-dropzone" data-state="idle">
+          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <b>Choose files, or drop them here</b>
+          <span>Photos (JPG, PNG, WebP, GIF, AVIF) and videos (MP4, WebM, MOV), up to 500 MB each. Saved exactly as they are: full resolution, no compression.</span>
+          <input type="file" id="add-media-file-input" data-testid="add-media-file-input" name="mediaFiles" multiple
+                 accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" aria-describedby="add-media-error">
+        </label>
+        <ul class="filelist" id="add-media-file-list" data-testid="add-media-file-list"></ul>
+        <div class="field" id="add-media-title-field" hidden>
+          <label for="add-media-title-input" id="add-media-title-label">Title <span class="optl">(optional)</span></label>
+          <input type="text" id="add-media-title-input" data-testid="add-media-title-input" name="mediaTitle" maxlength="80" autocomplete="off" placeholder="e.g. Team outing, Hyderabad">
+        </div>
+        <p class="error" id="add-media-error" data-testid="add-media-error" aria-live="polite"></p>
+        <div class="progress" id="add-media-progress" data-testid="add-media-progress" hidden><span></span></div>
+        <div class="actions">
+          <button type="submit" id="add-media-save-btn" data-testid="add-media-save-btn" class="btn solid" disabled>Add media</button>
+          <button type="button" id="add-media-cancel-btn" data-testid="add-media-cancel-btn" class="btn line">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
   <!-- ========================= FOOTER ========================= -->
   <footer id="site-footer" data-testid="site-footer" class="band dark foot">
     <div class="wrap footrow">
@@ -936,6 +1022,8 @@ test('request a call with country search, date and time range', async ({ page })
 
   <script src="js/links.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/media-items.js"></script>
+  <script src="js/media.js"></script>
   <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
