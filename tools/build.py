@@ -153,11 +153,11 @@ def load_track(kind):
     return items
 
 
-def module_list(track, current, depth, kind):
+def module_list(track, current, depth, kind, mods=None):
     """Sidebar list of modules grouped by part."""
     p = '../' * depth
     out, part = [], None
-    for m in track['modules']:
+    for m in (mods or track['modules']):
         if m.get('part') != part:
             if part is not None:
                 out.append('</ol>')
@@ -207,8 +207,8 @@ def outline_html(t, modules, live):
                 row = (f'<a href="{m["slug"]}.html" data-testid="course-module-link" data-module="{m["slug"]}">{head}'
                        f'<span class="omin">{m.get("minutes", "")} min</span></a>')
             else:
-                row = (f'<div class="orow" data-testid="planned-module" data-module="{m["n"]}">{head}'
-                       f'<span class="omin">Being written</span></div>')
+                row = (f'<a href="{m["slug"]}.html" class="orow" data-testid="planned-module" data-module="{m["n"]}">{head}'
+                       f'<span class="omin">Being written</span></a>')
             rows.append(f'<li class="omod" id="module-{m["n"]}">{row}<div class="otopics"><p class="otlabel">Topics you will learn</p>'
                         f'<ul data-testid="module-topics-list" data-module="{m["n"]}">{topics}</ul>{extras}</div></li>')
         n_topics = sum(len(m['topics']) for m in mods)
@@ -233,7 +233,8 @@ def planned_modules(t):
     for part in t.get('plan', []):
         for m in part['modules']:
             n += 1
-            mods.append(dict(m, n=n, part=part['part'], extras=[]))
+            slug = re.sub(r'[^a-z0-9]+', '-', m['title'].lower()).strip('-')
+            mods.append(dict(m, n=n, part=part['part'], extras=[], slug=slug))
     return mods
 
 
@@ -254,7 +255,7 @@ def build_track(kind, label):
             mods = t['modules'] if live else planned_modules(t)
             chips = []
             for i, m in enumerate(mods):
-                to = f'{t["slug"]}/{m["slug"]}.html' if live else f'{t["slug"]}/#module-{m["n"]}'
+                to = f'{t["slug"]}/{m["slug"]}.html'
                 more = ' class="more" hidden' if i >= 5 else ''
                 chips.append(f'<li{more}><a href="{to}" data-testid="{kind[:-1]}-topic-link" data-module="{m["n"]}">'
                              f'<span class="cnum">{m["n"]}</span>{esc(short_title(m))}</a></li>')
@@ -329,7 +330,7 @@ def build_track(kind, label):
     <ul class="facts-row" id="track-facts" data-testid="track-facts">
       <li><b>{len(t["plan"])}</b> parts</li><li><b>{len(plan)}</b> modules</li><li><b>{n_topics}</b> topics</li><li><b>Free</b> to read</li>
     </ul>
-    <a class="btn solid" href="#outline-title" id="track-outline-link" data-testid="track-outline-link">See the course outline</a>
+    <a class="btn solid" href="{plan[0]["slug"]}.html" id="track-start-link" data-testid="track-start-link">Open module 1</a>
   </div>
 </section>
 {about}
@@ -341,6 +342,7 @@ def build_track(kind, label):
             write(f'{kind}/{t["slug"]}/index.html',
                   page(title=t['title'], desc=t['summary'], body=body, depth=2, active=kind,
                        search=f'{t["title"]}: full outline of a free course being written on a QA portfolio. {t["summary"]}'))
+            write_lessons(t, plan, kind, label, planned=True)
             continue
         mods = t['modules']
         for m in mods:
@@ -373,27 +375,47 @@ def build_track(kind, label):
               page(title=t['title'], desc=t['summary'], body=body, depth=2, active=kind,
                    search=f'{t["title"]}: a free course on a QA portfolio. {t["summary"]}'))
 
-        for i, m in enumerate(mods):
-            html_body, toc = render_md(m['text'])
-            prev_m = mods[i - 1] if i > 0 else None
-            next_m = mods[i + 1] if i + 1 < len(mods) else None
-            in_lesson = ''.join(f'<li><a href="#{x["id"]}">{esc(x["name"])}</a></li>' for x in toc)
-            pager = '<nav class="pager" aria-label="Previous and next module">'
-            pager += (f'<a href="{prev_m["slug"]}.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>{esc(prev_m["title"])}</b></a>'
-                      if prev_m else '<span></span>')
-            pager += (f'<a href="{next_m["slug"]}.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>{esc(next_m["title"])}</b></a>'
-                      if next_m else f'<a href="../" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Finished →</span><b>Back to all {label.lower()}</b></a>')
-            pager += '</nav>'
-            body = f'''<div class="lesson wrap" style="--c:{t.get("color", "#e8251a")}">
+        write_lessons(t, mods, kind, label)
+    return tracks
+
+
+def planned_lesson_md(t, m):
+    """Page text for a module whose lesson is still being written: what it will teach."""
+    topics = '\n'.join(f'- {x}' for x in m['topics'])
+    steps = '\n'.join(f'{i}. {x}' for i, x in enumerate(t.get('method', []), 1))
+    text = (f'!!! info "This lesson is being written"\n'
+            f'    Here is everything Module {m["n"]} will teach. The full lesson, with the theory, a real-time example '
+            f'and the code for every topic, is being written. Use **Previous** and **Next** at the bottom of the page '
+            f'to move through the modules.\n\n'
+            f'## Topics in this module\n\n{topics}\n')
+    if steps:
+        text += f'\n## How each topic will be taught\n\n{steps}\n'
+    return text
+
+
+def write_lessons(t, mods, kind, label, planned=False):
+    """One page per module, with the module list beside it and Previous / Next at the bottom."""
+    for i, m in enumerate(mods):
+        html_body, toc = render_md(planned_lesson_md(t, m) if planned else m['text'])
+        prev_m = mods[i - 1] if i > 0 else None
+        next_m = mods[i + 1] if i + 1 < len(mods) else None
+        in_lesson = ''.join(f'<li><a href="#{x["id"]}">{esc(x["name"])}</a></li>' for x in toc)
+        pager = '<nav class="pager" aria-label="Previous and next module">'
+        pager += (f'<a href="{prev_m["slug"]}.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>{esc(prev_m["title"])}</b></a>'
+                  if prev_m else '<span></span>')
+        pager += (f'<a href="{next_m["slug"]}.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>{esc(next_m["title"])}</b></a>'
+                  if next_m else f'<a href="../" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Finished →</span><b>Back to all {label.lower()}</b></a>')
+        pager += '</nav>'
+        body = f'''<div class="lesson wrap" style="--c:{t.get("color", "#e8251a")}">
   <aside class="side" aria-label="{esc(t["title"])} modules">
     <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
       <summary><span>{esc(t["title"])}</span><span class="side-count">{len(mods)} modules</span></summary>
-      {module_list(t, m, 2, kind)}
+      {module_list(t, m, 2, kind, mods)}
     </details>
   </aside>
   <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="{m["slug"]}">
     {crumbs([("Home", "index.html"), (label, f"{kind}/"), (t["title"], f"{kind}/{t['slug']}/"), (f"Module {m['n']}", None)], 2)}
-    <p class="kicker">Module {m["n"]} of {len(mods)} · {esc(m.get("part", ""))} · {m.get("minutes", "")} min read</p>
+    <p class="kicker">Module {m["n"]} of {len(mods)} · {esc(m.get("part", ""))} · {"Lesson being written" if planned else f'{m.get("minutes", "")} min read'}</p>
     <h1 id="lesson-title" data-testid="lesson-title">{esc(m["title"])}</h1>
     <p class="lesson-sum">{esc(m.get("summary", ""))}</p>
     {f'<nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc">{in_lesson}</ul></nav>' if in_lesson else ''}
@@ -403,10 +425,9 @@ def build_track(kind, label):
     {pager}
   </article>
 </div>'''
-            write(f'{kind}/{t["slug"]}/{m["slug"]}.html',
-                  page(title=f'{m["title"]} · {t["title"]}', desc=m.get('summary', ''), body=body, depth=2, active=kind,
-                       search=f'Module {m["n"]} of the free {t["title"]} course: {m["title"]}. {m.get("summary", "")}'))
-    return tracks
+        write(f'{kind}/{t["slug"]}/{m["slug"]}.html',
+              page(title=f'{m["title"]} · {t["title"]}', desc=m.get('summary', ''), body=body, depth=2, active=kind,
+                   search=f'Module {m["n"]} of the free {t["title"]} course: {m["title"]}. {m.get("summary", "")}'))
 
 
 # ---------------------------------------------------------------- notes

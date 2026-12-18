@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network mocking · Playwright with TypeScript: Zero to Senior · Gopi Reddy</title>
+  <meta name="claude:search" content="Module 14 of the free Playwright with TypeScript: Zero to Senior course: Network mocking. Test error states and slow servers without touching the backend.">
+  <meta name="description" content="Test error states and slow servers without touching the backend.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/learn.css">
+  <link rel="stylesheet" href="../../css/code.css">
+</head>
+<body id="page-body" data-testid="page-body" data-section="courses">
+  <a href="#main-content" id="skip-link" data-testid="skip-link" class="skip">Skip to main content</a>
+  <header id="site-header" data-testid="site-header" class="head">
+    <nav id="main-nav" data-testid="main-nav" class="nav wrap" aria-label="Main">
+      <a href="../../index.html#home" id="nav-logo-link" data-testid="nav-logo-link" class="logo" aria-label="Home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#e8251a"/><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="nav-logo-text" data-testid="nav-logo-text">Gopi Reddy</span>
+      </a>
+      <div class="navright">
+        <a href="../../index.html#contact" id="nav-contact-btn" data-testid="nav-contact-btn" class="btn solid navcta">Contact me</a>
+        <button type="button" id="nav-menu-toggle-btn" data-testid="nav-menu-toggle-btn" class="menubtn"
+                aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu-dialog">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="mlabel">Menu</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <dialog id="site-menu-dialog" data-testid="site-menu-dialog" class="drawer" aria-labelledby="site-menu-title">
+    <div class="drawerhead">
+      <p id="site-menu-title" data-testid="site-menu-title" class="drawertitle">Menu</p>
+      <button type="button" id="site-menu-close-btn" data-testid="site-menu-close-btn" class="x" aria-label="Close menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav id="site-menu-nav" data-testid="site-menu-nav" aria-label="Site"><p class="mgroup" id="menu-group-portfolio-text">Portfolio</p><ul class="mlist" aria-labelledby="menu-group-portfolio-text"><li><a href="../../index.html#home" id="nav-home-link" data-testid="nav-home-link" data-view="home">Home</a></li><li><a href="../../index.html#about" id="nav-about-link" data-testid="nav-about-link" data-view="about">About</a></li><li><a href="../../index.html#skills" id="nav-skills-link" data-testid="nav-skills-link" data-view="skills">Skills</a></li><li><a href="../../index.html#experience" id="nav-experience-link" data-testid="nav-experience-link" data-view="experience">Experience</a></li><li><a href="../../index.html#projects" id="nav-projects-link" data-testid="nav-projects-link" data-view="projects">Projects</a></li><li><a href="../../index.html#contact" id="nav-contact-link" data-testid="nav-contact-link" data-view="contact">Contact</a></li></ul><p class="mgroup" id="menu-group-career-text">Career</p><ul class="mlist" aria-labelledby="menu-group-career-text"><li><a href="../../resume/" id="nav-resume-link" data-testid="nav-resume-link" data-view="resume">Resume builder</a></li></ul><p class="mgroup" id="menu-group-learn-text">Learn</p><ul class="mlist" aria-labelledby="menu-group-learn-text"><li><a href="../../courses/" id="nav-courses-link" data-testid="nav-courses-link" data-view="courses" aria-current="page">Courses</a></li><li><a href="../../languages/" id="nav-languages-link" data-testid="nav-languages-link" data-view="languages">Languages</a></li><li><a href="../../notes/" id="nav-notes-link" data-testid="nav-notes-link" data-view="notes">Notes</a></li></ul><p class="mgroup" id="menu-group-more-text">More</p><ul class="mlist" aria-labelledby="menu-group-more-text"><li><a href="../../index.html#media" id="nav-media-link" data-testid="nav-media-link" data-view="media">Media</a></li><li><a href="../../index.html#links" id="nav-links-link" data-testid="nav-links-link" data-view="links">Links</a></li></ul><ul class="mlist medit"><li><a href="../../index.html#edit" id="nav-edit-link" data-testid="nav-edit-link" data-view="edit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Edit portfolio</a></li></ul></nav>
+  </dialog>
+  <main id="main-content" data-testid="main-content">
+<div class="lesson wrap" style="--c:#2f5fbf">
+  <aside class="side" aria-label="Playwright with TypeScript: Zero to Senior modules">
+    <details class="side-box" id="lesson-modules" data-testid="lesson-modules" open>
+      <summary><span>Playwright with TypeScript: Zero to Senior</span><span class="side-count">21 modules</span></summary>
+      <p class="side-part">Part 1 · Setup and TypeScript for testers</p><ol><li><a href="../../courses/playwright-typescript/set-up-your-playwright-toolkit.html" data-testid="side-module-link" data-module="set-up-your-playwright-toolkit"><span class="num">1</span><span>Set up your Playwright toolkit</span></a></li><li><a href="../../courses/playwright-typescript/javascript-and-typescript-basics.html" data-testid="side-module-link" data-module="javascript-and-typescript-basics"><span class="num">2</span><span>JavaScript and TypeScript basics</span></a></li><li><a href="../../courses/playwright-typescript/async-and-await.html" data-testid="side-module-link" data-module="async-and-await"><span class="num">3</span><span>Async and await</span></a></li></ol><p class="side-part">Part 2 · Playwright core</p><ol><li><a href="../../courses/playwright-typescript/how-playwright-works.html" data-testid="side-module-link" data-module="how-playwright-works"><span class="num">4</span><span>How Playwright works</span></a></li><li><a href="../../courses/playwright-typescript/locators.html" data-testid="side-module-link" data-module="locators"><span class="num">5</span><span>Locators</span></a></li><li><a href="../../courses/playwright-typescript/actions-and-assertions.html" data-testid="side-module-link" data-module="actions-and-assertions"><span class="num">6</span><span>Actions and assertions</span></a></li><li><a href="../../courses/playwright-typescript/real-pages-frames-tabs-dialogs-and-files.html" data-testid="side-module-link" data-module="real-pages-frames-tabs-dialogs-and-files"><span class="num">7</span><span>Real pages: frames, tabs, dialogs and files</span></a></li><li><a href="../../courses/playwright-typescript/debugging-and-reports.html" data-testid="side-module-link" data-module="debugging-and-reports"><span class="num">8</span><span>Debugging and reports</span></a></li></ol><p class="side-part">Part 3 · Framework design</p><ol><li><a href="../../courses/playwright-typescript/hooks-fixtures-and-test-structure.html" data-testid="side-module-link" data-module="hooks-fixtures-and-test-structure"><span class="num">9</span><span>Hooks, fixtures and test structure</span></a></li><li><a href="../../courses/playwright-typescript/page-object-model-in-typescript.html" data-testid="side-module-link" data-module="page-object-model-in-typescript"><span class="num">10</span><span>Page Object Model in TypeScript</span></a></li><li><a href="../../courses/playwright-typescript/test-data-and-configuration.html" data-testid="side-module-link" data-module="test-data-and-configuration"><span class="num">11</span><span>Test data and configuration</span></a></li><li><a href="../../courses/playwright-typescript/log-in-once-authentication.html" data-testid="side-module-link" data-module="log-in-once-authentication"><span class="num">12</span><span>Log in once: authentication</span></a></li></ol><p class="side-part">Part 4 · API, mocking, UI/UX and database</p><ol><li><a href="../../courses/playwright-typescript/api-testing-with-playwright.html" data-testid="side-module-link" data-module="api-testing-with-playwright"><span class="num">13</span><span>API testing with Playwright</span></a></li><li><a href="../../courses/playwright-typescript/network-mocking.html" data-testid="side-module-link" data-module="network-mocking" aria-current="page"><span class="num">14</span><span>Network mocking</span></a></li><li><a href="../../courses/playwright-typescript/visual-responsive-and-accessibility-checks.html" data-testid="side-module-link" data-module="visual-responsive-and-accessibility-checks"><span class="num">15</span><span>Visual, responsive and accessibility checks</span></a></li><li><a href="../../courses/playwright-typescript/sql-and-database-checks-from-node-js.html" data-testid="side-module-link" data-module="sql-and-database-checks-from-node-js"><span class="num">16</span><span>SQL and database checks from Node.js</span></a></li></ol><p class="side-part">Part 5 · CI, AI and career</p><ol><li><a href="../../courses/playwright-typescript/ci-with-github-actions.html" data-testid="side-module-link" data-module="ci-with-github-actions"><span class="num">17</span><span>CI with GitHub Actions</span></a></li><li><a href="../../courses/playwright-typescript/ai-assisted-testing.html" data-testid="side-module-link" data-module="ai-assisted-testing"><span class="num">18</span><span>AI-assisted testing</span></a></li><li><a href="../../courses/playwright-typescript/from-selenium-to-playwright.html" data-testid="side-module-link" data-module="from-selenium-to-playwright"><span class="num">19</span><span>From Selenium to Playwright</span></a></li><li><a href="../../courses/playwright-typescript/capstone-a-complete-framework.html" data-testid="side-module-link" data-module="capstone-a-complete-framework"><span class="num">20</span><span>Capstone: a complete framework</span></a></li><li><a href="../../courses/playwright-typescript/playwright-interview-preparation.html" data-testid="side-module-link" data-module="playwright-interview-preparation"><span class="num">21</span><span>Playwright interview preparation</span></a></li></ol>
+    </details>
+  </aside>
+  <article class="prose" id="lesson-article" data-testid="lesson-article" data-module="network-mocking">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol id="breadcrumb-list" data-testid="breadcrumb-list"><li><a href="../../index.html">Home</a></li><li><a href="../../courses/">Courses</a></li><li><a href="../../courses/playwright-typescript/">Playwright with TypeScript: Zero to Senior</a></li><li aria-current="page">Module 14</li></ol></nav>
+    <p class="kicker">Module 14 of 21 · Part 4 · API, mocking, UI/UX and database · Lesson being written</p>
+    <h1 id="lesson-title" data-testid="lesson-title">Network mocking</h1>
+    <p class="lesson-sum">Test error states and slow servers without touching the backend.</p>
+    <nav class="inlesson" aria-label="In this module"><p>In this module</p><ul id="lesson-toc" data-testid="lesson-toc"><li><a href="#topics-in-this-module">Topics in this module</a></li><li><a href="#how-each-topic-will-be-taught">How each topic will be taught</a></li></ul></nav>
+    <div id="lesson-content" data-testid="lesson-content">
+<div class="admonition info">
+<p class="admonition-title">This lesson is being written</p>
+<p>Here is everything Module 14 will teach. The full lesson, with the theory, a real-time example and the code for every topic, is being written. Use <strong>Previous</strong> and <strong>Next</strong> at the bottom of the page to move through the modules.</p>
+</div>
+<h2 id="topics-in-this-module">Topics in this module</h2>
+<ul>
+<li>page.route: intercept requests</li>
+<li>Mock a response</li>
+<li>Simulate errors (500) and slow responses</li>
+<li>Block images and third-party scripts</li>
+<li>Record and replay with HAR files</li>
+</ul>
+<h2 id="how-each-topic-will-be-taught">How each topic will be taught</h2>
+<ol>
+<li>Theory first: what the topic is and why a tester needs it, in plain words</li>
+<li>A real-time example from a real project, before any code</li>
+<li>The code, explained line by line, with a Copy button</li>
+<li>The output you should see, and the common mistakes and errors</li>
+<li>A practice task and the interview questions on that topic</li>
+</ol>
+    </div>
+    <nav class="pager" aria-label="Previous and next module"><a href="api-testing-with-playwright.html" id="lesson-prev-link" data-testid="lesson-prev-link" class="prev"><span>← Previous</span><b>API testing with Playwright</b></a><a href="visual-responsive-and-accessibility-checks.html" id="lesson-next-link" data-testid="lesson-next-link" class="next"><span>Next →</span><b>Visual, responsive and accessibility checks</b></a></nav>
+  </article>
+</div>
+  </main>
+  <footer id="site-footer" data-testid="site-footer" class="band dark foot">
+    <div class="wrap footrow">
+      <p id="footer-copyright-text" data-testid="footer-copyright-text">© 2026 <span id="footer-name-text" data-testid="footer-name-text">Gopi Reddy</span> · Automation test engineer</p>
+      <ul id="footer-links-list" data-testid="footer-links-list" class="footlinks">
+        <li><a href="../../courses/" id="footer-courses-link" data-testid="footer-courses-link">Courses</a></li>
+        <li><a href="../../notes/" id="footer-notes-link" data-testid="footer-notes-link">Notes</a></li>
+        <li><a href="https://github.com/gopireddy146" id="footer-github-link" data-testid="footer-github-link" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script src="../../js/profile-data.js"></script>
+  <script src="../../js/menu.js"></script>
+  <script src="../../js/payment-links.js"></script>
+  <script src="../../js/learn.js"></script>
+</body>
+</html>
