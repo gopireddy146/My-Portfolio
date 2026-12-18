@@ -917,7 +917,7 @@
     if (typeof sentDialog.showModal === 'function') sentDialog.showModal(); else sentDialog.setAttribute('open', '');
     byId('contact-sent-ok-btn').focus();
   };
-  byId('contact-sent-ok-btn').addEventListener('click', () => sentDialog.close());
+  byId('contact-sent-ok-btn').addEventListener('click', () => { sentDialog.close(); fields.name.el.focus({ preventScroll: true }); });
   sentDialog.addEventListener('click', e => { if (e.target === sentDialog) sentDialog.close(); });
   sentDialog.addEventListener('close', () => fields.name.el.focus({ preventScroll: true }));
   let sending = false;

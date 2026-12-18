@@ -485,7 +485,7 @@ When a visitor presses **Send message**:
 ### Recommended: Web3Forms (no activation link)
 
 1. Open [web3forms.com](https://web3forms.com), enter **gopireddy1426@gmail.com** and press **Create Access Key**.
-2. The access key arrives by email. Put it in `js/contact-settings.js` (`web3formsKey: '…'`) and commit.
+2. The access key arrives by email. Put it in `js/contact-settings.js` (`web3formsKey: '…'`) and commit. **Done:** the key is set, so the live form sends through Web3Forms.
 3. From then on the form sends through Web3Forms (250 free messages a month). The key is meant to be public: it only lets people send you messages.
 
 With no key in `js/contact-settings.js`, the form uses FormSubmit, below.
