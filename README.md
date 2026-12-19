@@ -5,7 +5,7 @@ The home page is a short brief (name, role, summary, key skills, selected projec
 
 The site is also built as a **practice target for test automation**: every element has a stable `id` and `data-testid`, so you can point Selenium or Playwright at it and write real tests.
 
-- **Live site:** https://gopireddy146.github.io/My-Portfolio/ (after GitHub Pages is turned on, see [Deploy](#deploy-to-github-pages))
+- **Live site:** https://gopireddy146.github.io/qaportfolio/ (after GitHub Pages is turned on, see [Deploy](#deploy-to-github-pages))
 - **Email:** gopireddy1426@gmail.com
 - **GitHub:** https://github.com/gopireddy146
 
@@ -79,6 +79,8 @@ Each item opens one page at a time; the address shows it (`#about`, `#skills` �
 
 ## Editing your portfolio
 
+**Only you see Edit portfolio.** It appears in the menu on a phone or computer after you open the site once with `#owner` at the end of the address, for example https://gopireddy146.github.io/qaportfolio/#owner. Visitors never see it, and typing `#edit` takes them to the home page. On the Edit page, **Hide Edit portfolio on this device** removes it again. This only keeps the menu tidy: nothing reaches the live site without your GitHub token.
+
 Open **Menu → Edit portfolio**.
 
 **Your details** (one form): photo, name, role, short description (home page), key skills, email, phone, location, LinkedIn, GitHub, about heading and text, testing you cover, roles you're open to. **Save changes** turns on only when something changed and every field is valid (name of at least 2 letters, a valid email, a phone with 7 to 15 digits, web addresses that start with `https://`, added for you if missing). **Undo edits in this form** puts the saved values back. **Change photo** takes a JPG, PNG or WebP photo; it is resized to at most 1200 px for the page. **Use the published photo** undoes it.
@@ -100,9 +102,9 @@ The **Publish** box says whether you have unpublished changes.
 - **Publish to the live site** saves `js/profile-data.js` (and a new photo as `img/profile-<date>.jpg`) to your GitHub repository through the GitHub API. GitHub Pages updates the live site about a minute later.
 - It needs a **fine-grained personal access token** that can only write to this repository. Under *GitHub connection*:
   1. Open GitHub → **Settings → Developer settings → Fine-grained tokens → Generate new token**.
-  2. **Repository access:** *Only select repositories* → `My-Portfolio`.
+  2. **Repository access:** *Only select repositories* → `qaportfolio`.
   3. **Permissions → Repository permissions → Contents: Read and write**. Generate it and paste it into **Access token**.
-  4. Repository (`gopireddy146/My-Portfolio`) and branch (`main`) are filled in for you.
+  4. Repository (`gopireddy146/qaportfolio`) and branch (`main`) are filled in for you.
 - The token stays in this browser only: for this tab, or on this device if you tick **Remember the token on this device**. **Forget the token** removes it. Never put the token in a file, a commit or a message.
 - Clear messages for a wrong or expired token (401), a token without write access (403), a wrong repository or branch (404), and network problems.
 - **Download the data file** is the manual way: it downloads `profile-data.js` (and the new photo). Upload them on GitHub into `js/` and `img/` and commit.
@@ -167,7 +169,7 @@ They follow what recruiters and applicant tracking systems (ATS) look for:
 ## Project structure
 
 ```
-My-Portfolio/
+qaportfolio/
 ├── index.html                 The portfolio: the brief home page and every menu page (views)
 ├── resume/index.html          The resume builder
 ├── drafts/
@@ -244,7 +246,7 @@ npx serve .
 1. The repository must be **public** (GitHub Pages is free only for public repositories).
 2. On GitHub, open **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and folder `/ (root)`. Click **Save**.
-4. After a minute or two the site is live at **https://gopireddy146.github.io/My-Portfolio/**.
+4. After a minute or two the site is live at **https://gopireddy146.github.io/qaportfolio/**.
 5. Every new push to `main` updates the live site automatically.
 
 ---
@@ -255,22 +257,22 @@ Changes are made and checked on a **testing site** first. The **live site** chan
 
 | | Repo | Address |
 |---|---|---|
-| Testing site | `gopireddy146/testing-portfolio` | https://gopireddy146.github.io/testing-portfolio/ |
-| Live site | `gopireddy146/qa-portfolio` | https://gopireddy146.github.io/qa-portfolio/ (later www.qaportfolio.com) |
+| Testing site | `gopireddy146/testingportfolio` | https://gopireddy146.github.io/testingportfolio/ |
+| Live site | `gopireddy146/qaportfolio` | https://gopireddy146.github.io/qaportfolio/ (later www.qaportfolio.com) |
 
-Both repos hold **the same code**. On the testing address only, `js/menu.js` shows a yellow strip ("Testing site: changes here are not live yet"), adds "[Testing]" to the tab title, and asks search engines not to list the page. The live site never shows it.
+Both repos hold **the same code**. On the testing address only (a path starting with `/testingportfolio/`), `js/menu.js` shows a yellow strip ("Testing site: changes here are not live yet"), adds "[Testing]" to the tab title, and asks search engines not to list the page. The live site never shows it.
 
 How a change goes live:
 
 ```bash
-git remote add testing https://github.com/gopireddy146/testing-portfolio.git   # once
-git remote add live    https://github.com/gopireddy146/qa-portfolio.git        # once
+git remote add testing https://github.com/gopireddy146/testingportfolio.git   # once
+git remote add live    https://github.com/gopireddy146/qaportfolio.git        # once
 
 git push testing main      # 1. every change: check it on the testing site
 git push live main         # 2. only after "make it live": the same version goes live
 ```
 
-To switch on the testing site once: in `testing-portfolio`, **Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save**.
+To switch on the testing site once: in `testingportfolio`, **Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save**.
 
 ## Courses, Languages and Notes
 
@@ -497,7 +499,7 @@ Videos use the site's own controls instead of the phone's built-in ones, so they
 
 **Published items** (from `js/media-items.js`) can be edited and deleted too, but only **in this browser**: other visitors still see the original, and the card says "Changed in this browser". **Restore the original** (in Edit) undoes the changes. A deleted published item leaves a line under the grid, "1 item of the site is deleted in this browser", with **Show them again**. To change or remove a published item for everyone, edit `js/media-items.js`.
 
-Every item shown to everyone has its own link, for example `…/My-Portfolio/#media-gopi-portrait`. Opening that link opens the viewer on that item.
+Every item shown to everyone has its own link, for example `…/qaportfolio/#media-gopi-portrait`. Opening that link opens the viewer on that item.
 
 ### Add media
 

@@ -107,6 +107,7 @@
   const PEN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const BIN = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const editing = () => document.body.dataset.edit === 'on';
+  const isOwner = () => document.documentElement.dataset.owner === 'on';
   const setText = (id, t) => { const n = byId(id); if (n) n.textContent = t; };
   const fillChips = (id, items, testid, key) => {
     byId(id).replaceChildren(...items.map(t => el('li', { 'data-testid': testid, [`data-${key}`]: slug(t) }, t)));
@@ -392,6 +393,13 @@
     const h = decodeURIComponent(location.hash.slice(1));
     if (h === 'main-content') return view || 'home';
     if (h.startsWith('media-')) return 'media';
+    if (h === 'owner') {  // the owner's own link: turns on Edit portfolio on this device
+      try { localStorage.setItem('portfolio-owner-v1', '1'); } catch {}
+      document.documentElement.dataset.owner = 'on';
+      history.replaceState(null, '', '#edit');
+      return 'edit';
+    }
+    if (h === 'edit') return isOwner() ? 'edit' : 'home';
     return VIEWS.includes(h) ? h : 'home';
   };
   const setTitle = () => {
@@ -724,7 +732,7 @@ window.PROFILE = ${JSON.stringify(normalize(p), null, 2)};
   const defaultRepo = () => {
     const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
     const first = location.pathname.split('/').filter(Boolean)[0];
-    return m && first ? `${m[1]}/${first}` : 'gopireddy146/My-Portfolio';
+    return m && first ? `${m[1]}/${first}` : 'gopireddy146/qaportfolio';
   };
   const gh = store.get(GH_KEY, {}) || {};
   byId('github-repo-input').value = gh.repo || defaultRepo();
@@ -772,7 +780,7 @@ window.PROFILE = ${JSON.stringify(normalize(p), null, 2)};
     const repo = byId('github-repo-input').value.trim();
     const branch = byId('github-branch-input').value.trim() || 'main';
     const token = byId('github-token-input').value.trim();
-    setText('github-repo-error', /^[\w.-]+\/[\w.-]+$/.test(repo) ? '' : 'Enter the repository as owner/name, e.g. gopireddy146/My-Portfolio.');
+    setText('github-repo-error', /^[\w.-]+\/[\w.-]+$/.test(repo) ? '' : 'Enter the repository as owner/name, e.g. gopireddy146/qaportfolio.');
     setText('github-token-error', token ? '' : 'Paste your GitHub access token first.');
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) {
       byId('github-settings').open = true;
@@ -856,8 +864,14 @@ window.PROFILE = ${JSON.stringify(normalize(p), null, 2)};
   });
 
   /* ---------- Start ---------- */
-  document.body.dataset.edit = store.get(EDIT_KEY) ? 'on' : 'off';
+  document.body.dataset.edit = isOwner() && store.get(EDIT_KEY) ? 'on' : 'off';
   editCheck.checked = editing();
+  byId('owner-off-btn')?.addEventListener('click', () => {
+    setEditing(false);
+    try { localStorage.removeItem('portfolio-owner-v1'); } catch {}
+    delete document.documentElement.dataset.owner;
+    location.hash = '#home';
+  });
   renderAll();
   showView(viewFromHash(), false);
 }

@@ -3,6 +3,18 @@
    Also puts the current name into the header and footer, so a
    renamed portfolio shows the new name everywhere.
    ============================================================ */
+/* Edit portfolio shows only on the owner's devices: open the site once with #owner
+   at the end of the address. Visitors never see it. (Publishing still needs the
+   owner's GitHub token, so this only keeps the menu tidy for visitors.) */
+{
+  const OWNER = 'portfolio-owner-v1';
+  let owner = false;
+  try {
+    if (location.hash === '#owner') localStorage.setItem(OWNER, '1');
+    owner = localStorage.getItem(OWNER) === '1';
+  } catch {}
+  if (owner) document.documentElement.dataset.owner = 'on';
+}
 {
   const btn = document.getElementById('nav-menu-toggle-btn');
   const drawer = document.getElementById('site-menu-dialog');
@@ -40,7 +52,7 @@
    not to list the page. The live site never shows it.
    ============================================================ */
 {
-  const testing = /^\/testing-portfolio(\/|$)/i.test(location.pathname) || /(^|\.)testingportfolio\.com$/i.test(location.hostname);
+  const testing = /^\/testing-?portfolio(\/|$)/i.test(location.pathname) || /(^|\.)testingportfolio\.com$/i.test(location.hostname);
   if (testing) {
     document.documentElement.dataset.site = 'testing';
     const robots = document.createElement('meta');
